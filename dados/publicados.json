@@ -1,1 +1,17 @@
-{}
+{
+  "https://imoplace.com.br/imoveis/reservas-do-lago-sobrado-4-suites-vaga-carro-eletrico-nsr-1011": {
+    "codigo": "1011",
+    "titulo": "Reservas do Lago | Sobrado com 4 Suítes em Nova Santa Rita | ImoPlace",
+    "preco": "R$ 2.790.000",
+    "data": "2026-12-07",
+    "video": "imovel-1011.mp4",
+    "musica": "kontraa-water-afro-pop-music-445661.mp3",
+    "redes": [
+      {
+        "rede": "instagram",
+        "id": "18112621697256556",
+        "data": "2026-12-07"
+      }
+    ]
+  }
+}
