@@ -47,7 +47,8 @@ def gerar_um(imovel, fotos, config, saida, sem_voz=False):
     imovel["etiquetas"] = textos.etiquetas(imovel)
     imovel["preco_tela"] = textos.preco_tela(imovel)
     imovel["linhas_ficha"] = textos.linhas_ficha(imovel)
-    fala = textos.texto_narracao(imovel, config.get("pronuncia"))
+    trocas_voz = config.get("pronuncia_so_voz")
+    fala = textos.so_voz(textos.texto_narracao(imovel, config.get("pronuncia")), trocas_voz)
     print(f"  narração: {fala}")
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -60,6 +61,7 @@ def gerar_um(imovel, fotos, config, saida, sem_voz=False):
             palavras, dur_voz = narracao.gerar_narracao(
                 fala, config.get("voz", "pt-BR-FranciscaNeural"), config.get("velocidade_voz", "+5%"), str(mp3))
             arquivo_voz = str(mp3)
+        palavras = textos.legenda_escrita(palavras, trocas_voz)
 
         inicio_voz = 1.0
         video = render.Video(imovel, fotos, palavras, inicio_voz, dur_voz, config)

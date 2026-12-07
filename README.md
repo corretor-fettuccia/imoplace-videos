@@ -62,6 +62,7 @@ Em `config.json`:
 - `logo_url`: o logo usado no último quadro (ou coloque um `assets/logo.png`);
 - `foto_corretor`: a foto do corretor no último quadro (padrão `assets/corretor.jpg`);
 - `pronuncia`: siglas que a narração lê por extenso, como POA → Porto Alegre;
+- `pronuncia_so_voz`: como a voz fala uma palavra sem mudar a escrita na tela (Imoplace → Imopleice);
 - `voz` e `velocidade_voz`: a voz da narração;
 - `max_fotos`, `dias_para_repetir` e `hashtags`.
 

@@ -29,5 +29,8 @@
     "Dorms": "dormitórios",
     "c/": "com"
   },
+  "pronuncia_so_voz": {
+    "Imoplace": "Imopleice"
+  },
   "foto_corretor": "assets/corretor.jpg"
 }

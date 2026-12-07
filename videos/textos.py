@@ -53,6 +53,23 @@ def para_fala(texto, pronuncia):
     return texto
 
 
+def so_voz(texto, trocas):
+    """Troca palavras só no áudio (Imoplace -> Imopleice), sem diferenciar maiúsculas."""
+    for escrita, falada in (trocas or {}).items():
+        texto = re.sub(rf"\b{re.escape(escrita)}\b", falada, texto, flags=re.IGNORECASE)
+    return texto
+
+
+def legenda_escrita(palavras, trocas):
+    """Na legenda da tela, volta a palavra falada para a escrita certa."""
+    volta = {falada.lower(): escrita for escrita, falada in (trocas or {}).items()}
+    for p in palavras:
+        nucleo = p["texto"].strip(".,!?;:")
+        if nucleo.lower() in volta:
+            p["texto"] = p["texto"].replace(nucleo, volta[nucleo.lower()])
+    return palavras
+
+
 def texto_narracao(imovel, pronuncia=None):
     titulo = para_fala(limpar_titulo(imovel.get("titulo_seo", "")), pronuncia)
     n = valor_numerico(imovel.get("preco"))
