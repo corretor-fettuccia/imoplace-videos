@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Conectar YouTube e TikTok · Imoplace</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 580px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.5; }
+  h1 { font-size: 1.4rem; } h2 { font-size: 1.1rem; margin-top: 28px; }
+  label { display: block; font-weight: 600; margin-top: 12px; }
+  input, textarea { width: 100%; box-sizing: border-box; padding: 10px; font-size: .95rem; border: 1px solid #ccc; border-radius: 8px; }
+  textarea { font-family: monospace; font-size: .8rem; height: 90px; }
+  button { display: block; width: 100%; padding: 13px; margin: 14px 0; border-radius: 10px; border: 0;
+    font-size: 1rem; font-weight: 600; color: #fff; cursor: pointer; }
+  .yt { background: #d00; } .tt { background: #111; } .ok { background: #F5B700; color: #222; }
+  .caixa { background: #f6f6f6; border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+  .erro { color: #b00; font-weight: 600; } .pequeno { font-size: .85rem; color: #555; }
+  code { background: #eee; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>Conectar YouTube e TikTok</h1>
+<p class="pequeno">Esta página não tem servidor: tudo acontece no seu navegador e nada é gravado.
+Endereço de retorno para cadastrar no Google e no TikTok: <code id="volta-url"></code></p>
+
+<div id="inicio">
+  <h2>YouTube</h2>
+  <label for="yt-id">YT_CLIENT_ID (ID do cliente OAuth do Google)</label>
+  <input id="yt-id" autocomplete="off" spellcheck="false">
+  <button class="yt" id="btn-yt">Entrar com o Google</button>
+
+  <h2>TikTok</h2>
+  <label for="tt-key">TIKTOK_CLIENT_KEY (Client key do app do TikTok)</label>
+  <input id="tt-key" autocomplete="off" spellcheck="false">
+  <button class="tt" id="btn-tt">Entrar com o TikTok</button>
+</div>
+
+<div id="volta" hidden>
+  <p id="msg"></p>
+  <div id="pedir-segredo" hidden>
+    <label for="segredo" id="segredo-rotulo"></label>
+    <input id="segredo" type="password" autocomplete="off" spellcheck="false">
+    <p class="pequeno">Usado só agora, para pedir a autorização direto ao Google/TikTok. Não sai do seu navegador para nenhum outro lugar.</p>
+    <button class="ok" id="btn-trocar">Gerar refresh token</button>
+  </div>
+  <div id="resultado" hidden>
+    <p><b>Pronto!</b> Copie o valor abaixo e cole no Secret <code id="nome-secret"></code> do GitHub
+      (<b>Settings → Secrets and variables → Actions</b>).</p>
+    <textarea id="token" readonly></textarea>
+    <button class="ok" id="btn-copiar">Copiar</button>
+    <p class="pequeno">Não envie esse valor para ninguém. Depois de colar no GitHub, feche esta aba.</p>
+  </div>
+  <p><a href="./">Voltar ao início</a></p>
+</div>
+
+<script>
+  const VOLTA = location.origin + location.pathname;
+  const ESCOPO_YT = "https://www.googleapis.com/auth/youtube.upload";
+  const ESCOPO_TT = "user.info.basic,video.upload";
+  document.getElementById("volta-url").textContent = VOLTA;
+  const $ = id => document.getElementById(id);
+
+  function aleatorio() { const a = new Uint8Array(16); crypto.getRandomValues(a); return Array.from(a, b => b.toString(16).padStart(2, "0")).join(""); }
+
+  function entrar(rede) {
+    const id = (rede === "youtube" ? $("yt-id") : $("tt-key")).value.trim();
+    if (!id) { alert("Cole primeiro o " + (rede === "youtube" ? "YT_CLIENT_ID" : "TIKTOK_CLIENT_KEY") + "."); return; }
+    const estado = rede + "-" + aleatorio();
+    sessionStorage.setItem("conectar", JSON.stringify({ rede, id, estado }));
+    if (rede === "youtube") {
+      location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({
+        client_id: id, redirect_uri: VOLTA, response_type: "code", scope: ESCOPO_YT,
+        access_type: "offline", prompt: "consent", state: estado });
+    } else {
+      location.href = "https://www.tiktok.com/v2/auth/authorize/?" + new URLSearchParams({
+        client_key: id, redirect_uri: VOLTA, response_type: "code", scope: ESCOPO_TT, state: estado });
+    }
+  }
+  $("btn-yt").onclick = () => entrar("youtube");
+  $("btn-tt").onclick = () => entrar("tiktok");
+
+  const q = new URLSearchParams(location.search);
+  if (q.has("code") || q.has("error")) {
+    $("inicio").hidden = true; $("volta").hidden = false;
+    const codigo = q.get("code"), erro = q.get("error_description") || q.get("error"), estado = q.get("state");
+    history.replaceState(null, "", VOLTA);  // tira o código da barra de endereço
+    let salvo = null; try { salvo = JSON.parse(sessionStorage.getItem("conectar")); } catch (e) {}
+    sessionStorage.removeItem("conectar");
+    const nome = salvo && salvo.rede === "youtube" ? "YouTube" : "TikTok";
+    if (erro) { $("msg").className = "erro"; $("msg").textContent = "A autorização não foi concluída: " + erro; }
+    else if (!salvo || salvo.estado !== estado) {
+      $("msg").className = "erro"; $("msg").textContent = "Este retorno não começou nesta página. Volte ao início e tente de novo.";
+    } else {
+      $("msg").textContent = nome + " autorizado! Falta um passo (faça logo, o código vence em poucos minutos):";
+      $("segredo-rotulo").textContent = salvo.rede === "youtube" ? "YT_CLIENT_SECRET (chave secreta do cliente)" : "TIKTOK_CLIENT_SECRET (Client secret do app)";
+      $("pedir-segredo").hidden = false;
+      $("btn-trocar").onclick = async () => {
+        const segredo = $("segredo").value.trim();
+        if (!segredo) { alert("Cole o client secret."); return; }
+        $("btn-trocar").disabled = true; $("btn-trocar").textContent = "Gerando...";
+        try {
+          let r, dados;
+          if (salvo.rede === "youtube") {
+            r = await fetch("https://oauth2.googleapis.com/token", { method: "POST",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: new URLSearchParams({ code: codigo, client_id: salvo.id, client_secret: segredo,
+                redirect_uri: VOLTA, grant_type: "authorization_code" }) });
+          } else {
+            r = await fetch("https://open.tiktokapis.com/v2/oauth/token/", { method: "POST",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: new URLSearchParams({ client_key: salvo.id, client_secret: segredo, code: codigo,
+                grant_type: "authorization_code", redirect_uri: VOLTA }) });
+          }
+          dados = await r.json();
+          $("segredo").value = "";
+          if (!dados.refresh_token) throw new Error(dados.error_description || dados.error || ("HTTP " + r.status));
+          $("pedir-segredo").hidden = true; $("resultado").hidden = false;
+          $("nome-secret").textContent = salvo.rede === "youtube" ? "YT_REFRESH_TOKEN" : "TIKTOK_REFRESH_TOKEN";
+          $("token").value = dados.refresh_token;
+          $("msg").textContent = nome + " conectado.";
+        } catch (e) {
+          $("msg").className = "erro";
+          $("msg").textContent = "Não deu certo: " + e.message + ". Volte ao início e tente de novo (o código só vale uma vez).";
+          $("pedir-segredo").hidden = true;
+        }
+      };
+    }
+  }
+  $("btn-copiar").onclick = () => {
+    navigator.clipboard.writeText($("token").value).then(() => $("btn-copiar").textContent = "Copiado ✓");
+  };
+</script>
+</body>
+</html>
