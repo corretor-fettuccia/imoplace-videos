@@ -172,23 +172,39 @@ class Video:
         self._ultimo = {}
         self._preparar_logo(config.get("_logo"))
 
+    def _circulo(self, img, diametro, fundo=None, folga=0):
+        """Recorta em círculo com anel na cor da marca."""
+        d = diametro
+        base = Image.new("RGBA", (d, d), fundo or (0, 0, 0, 0))
+        if folga:
+            img = img.copy()
+            img.thumbnail((d - 2 * folga, d - 2 * folga), Image.LANCZOS)
+            base.alpha_composite(img, ((d - img.width) // 2, (d - img.height) // 2))
+        else:
+            base = ImageOps.fit(img, (d, d), Image.LANCZOS)
+        mascara = Image.new("L", (d * 4, d * 4), 0)
+        ImageDraw.Draw(mascara).ellipse((0, 0, d * 4 - 1, d * 4 - 1), fill=255)
+        base.putalpha(mascara.resize((d, d), Image.LANCZOS))
+        anel = Image.new("RGBA", (d + 20, d + 20), (0, 0, 0, 0))
+        ImageDraw.Draw(anel).ellipse((0, 0, d + 19, d + 19), fill=(255, 255, 255, 255))
+        anel.alpha_composite(base, (10, 10))
+        return anel
+
     def _preparar_logo(self, caminho):
-        """Splash final no laranja da marca, com o logo numa placa branca."""
-        self.logo = None
+        """Fechamento: logo e foto do corretor em círculos que se cruzam."""
         self.fundo_fim, self.tinta_fim = self.destaque[:3], self.texto_destaque[:3]
-        if not caminho:
-            return
-        logo = Image.open(caminho).convert("RGBA")
-        logo.thumbnail((620, 220), Image.LANCZOS)
-        if logo.width < 420:
-            escala = 420 / logo.width
-            logo = logo.resize((420, round(logo.height * escala)), Image.LANCZOS)
-        folga = 44
-        placa = Image.new("RGBA", (logo.width + 2 * folga, logo.height + 2 * folga), (0, 0, 0, 0))
-        ImageDraw.Draw(placa).rounded_rectangle((0, 0, placa.width - 1, placa.height - 1), 36,
-                                                fill=(255, 255, 255, 255))
-        placa.alpha_composite(logo, (folga, folga))
-        self.logo = placa
+        self.circ_logo = self.circ_foto = None
+        if caminho:
+            logo = Image.open(caminho).convert("RGBA")
+            self.circ_logo = self._circulo(logo, 300, fundo=(255, 255, 255, 255), folga=42)
+        foto_cfg = self.cfg.get("foto_corretor") or ""
+        foto_arq = Path(foto_cfg)
+        if foto_cfg and not foto_arq.is_absolute():
+            foto_arq = PASTA_FONTES.parent.parent / foto_arq
+        if foto_cfg and foto_arq.exists():
+            foto = ImageOps.exif_transpose(Image.open(foto_arq)).convert("RGBA")
+            self.circ_foto = self._circulo(foto, 300)
+        self.cartao = self.circ_logo or self.circ_foto  # há algo para animar?
 
     # legenda palavra por palavra, em grupos curtos
     def _agrupar_legenda(self):
@@ -250,7 +266,7 @@ class Video:
         else:
             self._fechamento(d, u)
         self._progresso(d, t, cena["tipo"] == "fim")
-        if cena["tipo"] == "fim" and self.logo is not None:
+        if cena["tipo"] == "fim" and self.cartao is not None:
             self._colar_logo(quadro, u)
         quadro.alpha_composite(camada)
         return quadro.convert("RGB")
@@ -361,45 +377,54 @@ class Video:
             d.text((cx, y + i * 82 + int(20 * (1 - a))), linha, font=f,
                    fill=(255, 255, 255, int(235 * a)), anchor="mm")
 
+    CENTRO_Y = 620
+
     def _colar_logo(self, quadro, u):
-        a = suave((u - 0.15) / 0.4)
-        if a <= 0:
+        """Logo vem da direita, foto vem da esquerda; cruzam no meio e param lado a lado."""
+        p = suave((u - 0.1) / 1.0)
+        if p <= 0:
             return
-        logo = self.logo
-        if a < 1:
-            logo = logo.copy()
-            logo.putalpha(logo.getchannel("A").point(lambda v: int(v * a)))
-        escala = 0.94 + 0.06 * a
-        if escala < 1:
-            logo = logo.resize((round(logo.width * escala), round(logo.height * escala)), Image.BILINEAR)
-        quadro.alpha_composite(logo, (round((W - logo.width) / 2), round(610 - logo.height / 2)))
+        dois = self.circ_logo is not None and self.circ_foto is not None
+        alvo_logo = W / 2 - 175 if dois else W / 2
+        alvo_foto = W / 2 + 175 if dois else W / 2
+        desenhos = []
+        if self.circ_logo is not None:
+            x = (W + 260) + (alvo_logo - (W + 260)) * p
+            desenhos.append((self.circ_logo, x))
+        if self.circ_foto is not None:
+            x = -260 + (alvo_foto + 260) * p
+            desenhos.append((self.circ_foto, x))
+        for img, cx in desenhos:  # a foto passa por cima do logo no cruzamento
+            quadro.alpha_composite(img, (round(cx - img.width / 2), round(self.CENTRO_Y - img.height / 2)))
 
     def _fechamento(self, d, u):
         def entra(ordem):
-            return suave((u - 0.35 - ordem * 0.18) / 0.35)
+            return suave((u - 0.9 - ordem * 0.15) / 0.35)
 
         tinta = self.tinta_fim
         cx = W / 2
-        topo = 860 if self.logo is not None else 720
-        itens = [
-            (self.site, fonte("extra", 88), topo, 255),
-            (self.cfg.get("corretor", ""), fonte("bold", 50), topo + 140, 235),
-        ]
-        if self.cfg.get("creci"):
-            itens.append((f"CRECI {self.cfg['creci']}", fonte("medio", 40), topo + 200, 200))
-        itens += [
-            ("Simule seu financiamento", fonte("extra", 56), topo + 370, 255),
-            (f"Código do imóvel: {self.codigo}" if self.codigo else "", fonte("semi", 44), topo + 448, 225),
-        ]
+        y = 880 if self.cartao is not None else 700
+        itens = [(self.site, fonte("extra", 84), y, 255)]
+        y += 115
+        itens.append((self.cfg.get("corretor", ""), fonte("bold", 52), y, 255))
         if self.cfg.get("whatsapp"):
-            itens.append((f"WhatsApp {self.cfg['whatsapp']}", fonte("bold", 50), topo + 528, 255))
-        for ordem, (texto, f, y, alfa) in enumerate(itens):
+            y += 66
+            itens.append((f"WhatsApp {self.cfg['whatsapp']}", fonte("bold", 46), y, 255))
+        if self.cfg.get("creci"):
+            y += 58
+            itens.append((f"CRECI {self.cfg['creci']}", fonte("medio", 38), y, 200))
+        linha_div = y + 52
+        y += 140
+        itens.append(("Simule seu financiamento", fonte("extra", 56), y, 255))
+        if self.codigo:
+            itens.append((f"Código do imóvel: {self.codigo}", fonte("semi", 44), y + 78, 225))
+        for ordem, (texto, f, yy, alfa) in enumerate(itens):
             if not texto:
                 continue
             a = entra(ordem)
-            d.text((cx, y + int(26 * (1 - a))), texto, font=f, fill=tinta + (int(alfa * a),), anchor="mm")
-        a = entra(2)
-        d.rounded_rectangle((cx - 60, topo + 280, cx + 60, topo + 286), 3, fill=tinta + (int(130 * a),))
+            d.text((cx, yy + int(26 * (1 - a))), texto, font=f, fill=tinta + (int(alfa * a),), anchor="mm")
+        a = entra(3)
+        d.rounded_rectangle((cx - 60, linha_div, cx + 60, linha_div + 6), 3, fill=tinta + (int(130 * a),))
 
 
 def renderizar(video, saida_mudo):
