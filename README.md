@@ -1,8 +1,37 @@
 # imoplace-videos
 
-Gera vídeos verticais (Reels, TikTok, Facebook) dos imóveis publicados no
-[imoplace.com.br](https://imoplace.com.br), sem trabalho manual. O site é só
-lido, nada é alterado nele.
+Gera vídeos verticais (Reels, TikTok, Facebook, Shorts) dos imóveis e das
+notícias publicados no [imoplace.com.br](https://imoplace.com.br), sem trabalho
+manual. O site é só lido, nada é alterado nele.
+
+## Automático (Imoplace 5.0.0)
+
+No painel (CORE), cada imóvel e cada notícia têm a seção **Vídeo para redes
+sociais**: **Gerar vídeo de postagem** e **Quando publicar** (*Publicar agora*
+ou *Agendado*, com data e hora de Brasília). Desmarcado = sem vídeo.
+
+- O site publica a página e lista a opção nos catálogos públicos
+  (`/catalogo.json` e `/noticias/catalogo.json`).
+- No fim da publicação, o site avisa este repositório (Secret
+  `VIDEOS_DISPATCH_TOKEN` no repositório IMOPLACE). Sem o aviso, este
+  repositório confere sozinho a cada 30 minutos.
+- Entra só o que está marcado, já está no site e chegou a hora. Vendido não entra.
+- **Imóvel:** publica de novo a cada 30 dias, ou antes se o preço mudar.
+- **Notícia:** uma vez só (de novo apenas se for reagendada para depois da
+  última postagem). Precisa ter imagem de capa.
+- No máximo 4 vídeos por execução; o resto sai na seguinte.
+
+**Vídeo da notícia** (`videos/noticia.py`): só a imagem de capa; barra laranja
+de abertura, título palavra por palavra, capa que vira miniatura com a
+descrição em destaque, pergunta de gancho (o primeiro subtítulo `##` da
+matéria, se houver) e fechamento com o slogan "Os melhores negócios nascem de
+análises minuciosas. Se informe mais no Imoplace.", o logo e o site. Sem
+telefone: notícia é fonte de informação. Trilha da pasta `musicas/noticias/`
+(estilo breaking news; vazia = músicas gerais) e narração Edge TTS.
+
+**Legendas:** curtas, sem avisos. Imóvel: título, dados, link e hashtags de
+tipo, cidade, bairro e grupo/empreendimento. Notícia: título, resumo, link da
+matéria e hashtags das palavras-chave (campo TAGS) e da categoria.
 
 ## Como o vídeo fica
 
@@ -34,8 +63,8 @@ junto com a voz.
    link direto de cada vídeo e do `-legenda.txt` com o texto do post. Se gerar
    de novo o vídeo do mesmo imóvel, o arquivo é substituído.
 
-Para rodar sozinho todo dia, tire o `#` das linhas de `schedule` no arquivo
-`.github/workflows/gerar-videos.yml`. A execução agendada gera, registra e publica.
+Com o link vazio, a execução manual usa a agenda (o que o CORE marcou para
+vídeo e já chegou a hora). As execuções automáticas geram, registram e publicam.
 
 ## Publicar no Facebook e no Instagram
 
@@ -109,15 +138,16 @@ Para usar a voz escolhida, copie o nome dela para o campo **Voz** do
 
 ## Músicas
 
-Coloque arquivos `.mp3` na pasta `musicas/`, só com músicas liberadas para uso
+Coloque arquivos `.mp3` na pasta `musicas/` (imóveis) e em `musicas/noticias/`
+(notícias, estilo breaking news), só com músicas liberadas para uso
 comercial (por exemplo, da biblioteca gratuita do Pixabay). O script sorteia
 uma por vídeo, sem repetir as últimas. Sem nenhuma música, o vídeo sai só
 com a narração.
 
 ## Controle
 
-`dados/publicados.json` guarda cada imóvel que já virou vídeo, com a data e o
-preço. `dados/musicas.json` guarda as últimas músicas usadas.
+`dados/publicados.json` guarda cada imóvel e notícia que já virou vídeo, com a
+data, o momento da postagem e (imóvel) o preço. `dados/musicas.json` guarda as últimas músicas usadas.
 
 ## Rodar no computador
 

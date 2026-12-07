@@ -1,6 +1,7 @@
 """Textos do vídeo: título limpo, valor falado, narração, etiquetas e legenda do post."""
 
 import re
+import unicodedata
 
 
 def limpar_titulo(titulo):
@@ -166,9 +167,46 @@ def legenda_post(imovel, config):
     if config.get("whatsapp"):
         linhas.append(f"WhatsApp: {config['whatsapp']}")
     linhas.append("")
-    tags = list(config.get("hashtags", []))
-    tipo = re.sub(r"\W+", "", (imovel.get("tipo") or "").lower())
-    if tipo and f"#{tipo}" not in tags:
-        tags.insert(0, f"#{tipo}")
-    linhas.append(" ".join(tags))
+    linhas.append(" ".join(hashtags_imovel(imovel, config)))
+    return "\n".join(linhas).strip() + "\n"
+
+
+def hashtag(texto):
+    """'Mercado imobiliário' -> '#mercadoimobiliario' (sem acento, espaço ou símbolo)."""
+    s = "".join(c for c in unicodedata.normalize("NFD", str(texto or "")) if unicodedata.category(c) != "Mn")
+    s = re.sub(r"[^0-9a-zA-Z]+", "", s).lower()
+    return f"#{s}" if 2 <= len(s) <= 40 and not s.isdigit() else ""
+
+
+def _juntar(*grupos, limite=12):
+    vistas, saida = set(), []
+    for grupo in grupos:
+        for t in grupo:
+            h = t if str(t).startswith("#") else hashtag(t)
+            if h and h not in vistas:
+                vistas.add(h)
+                saida.append(h)
+    return saida[:limite]
+
+
+def hashtags_imovel(imovel, config):
+    """Tipo, cidade, bairro e grupos (condomínio, empreendimento…) do imóvel + as fixas do config."""
+    cat = imovel.get("catalogo") or {}
+    loc = cat.get("localizacao") or {}
+    especificas = [imovel.get("tipo") or cat.get("tipo"), loc.get("cidade") or imovel.get("cidade"),
+                   loc.get("bairro") or imovel.get("bairro")] + [g.get("nome") for g in cat.get("grupos") or []]
+    return _juntar([x for x in especificas if x], config.get("hashtags", []))
+
+
+def legenda_noticia(artigo, config):
+    """Post da notícia: título, chamada curta, link da matéria e hashtags das palavras-chave. Sem contato."""
+    base = (config.get("site_url") or "https://imoplace.com.br").rstrip("/")
+    url = artigo.get("url") or f"{base}/noticias/{artigo['codigo']}/"
+    resumo = (artigo.get("resumo") or artigo.get("seoDescricao") or "").strip()
+    linhas = [artigo.get("titulo", "").strip(), ""]
+    if resumo:
+        linhas += [resumo, ""]
+    linhas += ["Leia a matéria completa:", url, ""]
+    linhas.append(" ".join(_juntar(artigo.get("tags") or [], [artigo.get("categoria") or ""],
+                                   config.get("hashtags_noticias", ["#imoplace", "#mercadoimobiliario"]))))
     return "\n".join(linhas).strip() + "\n"

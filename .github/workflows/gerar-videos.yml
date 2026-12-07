@@ -1,16 +1,16 @@
-name: Gerar vídeos dos imóveis
+name: Gerar vídeos dos imóveis e notícias
 
 on:
   workflow_dispatch:
     inputs:
       url:
-        description: "Link de um imóvel (deixe vazio para pegar os próximos do site)"
+        description: "Link de um imóvel (vazio = agenda: o que o CORE marcou para vídeo e já chegou a hora)"
         required: false
         default: ""
       limite:
         description: "Quantos vídeos gerar"
         required: false
-        default: "1"
+        default: "4"
       voz:
         description: "Voz da narração (vazio = sorteia entre Francisca e Antonio)"
         required: false
@@ -35,9 +35,12 @@ on:
           - Só TikTok
           - YouTube e TikTok
         default: Todas
-  # Para rodar sozinho todo dia, tire o # das duas linhas abaixo (12:00 UTC = 9h em Brasília).
-  # schedule:
-  #   - cron: "0 12 * * *"
+  # 5.0.0: automático. O site avisa quando termina de publicar (repository_dispatch) e, para os
+  # agendados, confere a cada 30 minutos. Só entra o que tem "Gerar vídeo" marcado no CORE.
+  repository_dispatch:
+    types: [imoplace-publicado]
+  schedule:
+    - cron: "7,37 * * * *"
 
 permissions:
   contents: write
@@ -59,33 +62,45 @@ jobs:
       # conflito no controle quando duas execuções rodam uma depois da outra.
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ github.ref_name || github.event.repository.default_branch }}
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
 
+      # Verificação rápida, sem instalar nada: se a agenda estiver vazia, a execução para aqui.
+      - name: Conferir agenda (flag de vídeo e horário)
+        id: agenda
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "tem=sim" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python videos/agenda.py
+
       - name: Instalar FFmpeg
+        if: steps.agenda.outputs.tem == 'sim'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Instalar dependências
+        if: steps.agenda.outputs.tem == 'sim'
         run: pip install -r requirements.txt
 
       - name: Gerar vídeos
+        if: steps.agenda.outputs.tem == 'sim'
         env:
           URL: ${{ inputs.url }}
           VOZ: ${{ inputs.voz }}
-          LIMITE: ${{ inputs.limite || '1' }}
-          REGISTRAR: ${{ github.event_name == 'schedule' || inputs.registrar || inputs.publicar }}
+          LIMITE: ${{ inputs.limite || '4' }}
+          AUTOMATICO: ${{ github.event_name == 'schedule' || github.event_name == 'repository_dispatch' }}
+          REGISTRAR: ${{ github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || inputs.registrar || inputs.publicar }}
         run: |
           args=(--limite "$LIMITE")
-          if [ -n "$URL" ]; then args+=(--url "$URL"); fi
+          if [ -n "$URL" ]; then args+=(--url "$URL"); else args+=(--agenda); fi
           if [ -n "$VOZ" ]; then args+=(--voz "$VOZ"); fi
           if [ "$REGISTRAR" = "true" ]; then args+=(--registrar); fi
           python gerar_videos.py "${args[@]}"
 
       - name: Colocar os vídeos em MP4 na página de downloads (sem zip)
+        if: steps.agenda.outputs.tem == 'sim'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -107,7 +122,7 @@ jobs:
 
       - name: Preparar link público dos vídeos
         id: site
-        if: github.event_name == 'schedule' || inputs.publicar
+        if: steps.agenda.outputs.tem == 'sim' && (github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || inputs.publicar)
         run: |
           mkdir -p site/v site/conectar
           cp saida/*.mp4 site/v/ 2>/dev/null || true
@@ -152,7 +167,7 @@ jobs:
           python publicar.py --base-url "${BASE_URL%/}/v" --redes "$redes"
 
       - name: Salvar controle no repositório
-        if: always() && (github.event_name == 'schedule' || inputs.registrar || inputs.publicar)
+        if: always() && steps.agenda.outputs.tem == 'sim' && (github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || inputs.registrar || inputs.publicar)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
