@@ -7,6 +7,7 @@
   "logo_url": "https://imoplace.com.br/assets/img/logo.png",
   "cor_destaque": "#F5B700",
   "cor_texto_destaque": "#FFFFFF",
+  "cor_fundo_final": "auto",
   "voz": "pt-BR-FranciscaNeural",
   "velocidade_voz": "+5%",
   "max_fotos": 8,

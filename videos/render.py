@@ -192,7 +192,11 @@ class Video:
 
     def _preparar_logo(self, caminho):
         """Fechamento: logo e foto do corretor em círculos que se cruzam."""
-        self.fundo_fim, self.tinta_fim = self.destaque[:3], self.texto_destaque[:3]
+        fundo = self.cfg.get("cor_fundo_final")
+        self.fundo_fim = cor(fundo)[:3] if fundo and fundo != "auto" else self.destaque[:3]
+        claro = 0.299 * self.fundo_fim[0] + 0.587 * self.fundo_fim[1] + 0.114 * self.fundo_fim[2] > 150
+        self.tinta_fim = (28, 28, 30) if claro and not fundo else (255, 255, 255)
+        self.fundo_fim_claro = claro
         self.circ_logo = self.circ_foto = None
         if caminho:
             logo = Image.open(caminho).convert("RGBA")
@@ -276,7 +280,7 @@ class Video:
     def _progresso(self, d, t, sobre_cor):
         y, x0, x1 = 120, MARGEM, W - MARGEM
         if sobre_cor:
-            trilho, cheio = self.tinta_fim + (50,), self.tinta_fim + (255,)
+            trilho, cheio = self.tinta_fim + (50,), self.destaque
         else:
             trilho, cheio = (255, 255, 255, 70), self.destaque
         d.rounded_rectangle((x0, y, x1, y + 6), 3, fill=trilho)
@@ -423,11 +427,11 @@ class Video:
                 continue
             a = entra(ordem)
             pos = (cx, yy + int(26 * (1 - a)))
-            if tinta == (255, 255, 255):  # sombra bem leve, só para o branco ler no laranja
+            if tinta == (255, 255, 255) and self.fundo_fim_claro:  # sombra leve só em fundo claro
                 d.text((pos[0], pos[1] + 2), texto, font=f, fill=(120, 70, 0, int(70 * a)), anchor="mm")
             d.text(pos, texto, font=f, fill=tinta + (int(alfa * a),), anchor="mm")
         a = entra(3)
-        d.rounded_rectangle((cx - 60, linha_div, cx + 60, linha_div + 6), 3, fill=tinta + (int(130 * a),))
+        d.rounded_rectangle((cx - 60, linha_div, cx + 60, linha_div + 6), 3, fill=self.destaque[:3] + (int(255 * a),))
 
 
 def renderizar(video, saida_mudo):
