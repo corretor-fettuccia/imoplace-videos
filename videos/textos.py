@@ -136,7 +136,10 @@ def legenda_post(imovel, config):
         linhas.append(f"Valor: {valor_curto(n)}")
     for l in linhas_ficha(imovel):
         linhas.append(l)
-    linhas += ["", "Veja todas as fotos e simule o financiamento:", imovel["url"], ""]
+    linhas += ["", "Veja todas as fotos e simule o financiamento:", imovel["url"]]
+    if config.get("whatsapp"):
+        linhas.append(f"WhatsApp: {config['whatsapp']}")
+    linhas.append("")
     tags = list(config.get("hashtags", []))
     tipo = re.sub(r"\W+", "", (imovel.get("tipo") or "").lower())
     if tipo and f"#{tipo}" not in tags:

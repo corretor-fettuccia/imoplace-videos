@@ -139,6 +139,8 @@ class Video:
         self.cfg = config
         self.destaque = cor(config.get("cor_destaque", "#F5B700"))
         self.texto_destaque = cor(config.get("cor_texto_destaque", "#111111"))
+        # tom mais claro da cor da marca, para texto sobre fundo escuro
+        self.destaque_claro = tuple(round(c + (255 - c) * 0.5) for c in self.destaque[:3]) + (255,)
         self.titulo = imovel["titulo_limpo"]
         self.etiquetas = imovel["etiquetas"]
         self.preco = imovel["preco_tela"]
@@ -287,7 +289,7 @@ class Video:
         for p, larg in zip(grupo, larguras):
             ativa = p["inicio"] <= t < max(p["fim"], p["inicio"] + 0.12)
             falada = t >= p["inicio"]
-            preenche = self.destaque if ativa else (255, 255, 255)
+            preenche = self.destaque_claro if ativa else (255, 255, 255)
             alfa = int(255 * surge * (1.0 if falada or ativa else 0.55))
             yy = y - (6 if ativa else 0)
             texto_sombra(d, (x, yy), p["texto"], f, preenche, alfa, anchor="lm")
@@ -311,7 +313,7 @@ class Video:
         a = entra(1)
         f_preco = fonte("extra", 104 if len(self.preco) <= 12 else 78)
         d.text((cx, 870 + int(20 * (1 - a))), self.preco, font=f_preco,
-               fill=self.destaque[:3] + (int(255 * a),), anchor="mm")
+               fill=self.destaque_claro[:3] + (int(255 * a),), anchor="mm")
         f = fonte("semi", 46)
         y = 1010
         for i, linha in enumerate(self.linhas_ficha[:3]):
@@ -335,6 +337,8 @@ class Video:
             ("Simule seu financiamento", fonte("extra", 56), 1150, 255),
             (self.cfg.get("site_exibido", "imoplace.com.br"), fonte("semi", 46), 1235, 220),
         ]
+        if self.cfg.get("whatsapp"):
+            itens.append((f"WhatsApp {self.cfg['whatsapp']}", fonte("bold", 50), 1320, 255))
         for ordem, (texto, f, y, alfa) in enumerate(itens):
             if not texto:
                 continue

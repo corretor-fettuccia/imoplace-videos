@@ -38,7 +38,7 @@ Para rodar sozinho todo dia, tire o `#` das linhas de `schedule` no arquivo
 
 Em `config.json`:
 
-- `creci`: o número do seu CRECI (em branco, a linha não aparece no vídeo);
+- `creci` e `whatsapp`: aparecem no fechamento do vídeo e na legenda (em branco, a linha não aparece);
 - `cor_destaque` e `cor_texto_destaque`: as cores da marca;
 - `voz` e `velocidade_voz`: a voz da narração;
 - `max_fotos`, `dias_para_repetir` e `hashtags`.
