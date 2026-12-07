@@ -409,7 +409,7 @@ class Video:
         itens.append((self.cfg.get("corretor", ""), fonte("bold", 52), y, 255))
         if self.cfg.get("whatsapp"):
             y += 66
-            itens.append((f"WhatsApp {self.cfg['whatsapp']}", fonte("bold", 46), y, 255))
+            itens.append((self.cfg["whatsapp"], fonte("bold", 46), y, 255))
         if self.cfg.get("creci"):
             y += 58
             itens.append((f"CRECI {self.cfg['creci']}", fonte("medio", 38), y, 200))
