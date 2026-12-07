@@ -165,6 +165,8 @@ def legenda_post(imovel, config):
     linhas += ["", "Veja todas as fotos e simule o financiamento:", imovel["url"]]
     if config.get("whatsapp"):
         linhas.append(f"WhatsApp: {config['whatsapp']}")
+    if config.get("aviso_valores"):
+        linhas += ["", config["aviso_valores"]]
     linhas.append("")
     tags = list(config.get("hashtags", []))
     tipo = re.sub(r"\W+", "", (imovel.get("tipo") or "").lower())
