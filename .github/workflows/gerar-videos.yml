@@ -1,0 +1,72 @@
+name: Gerar vídeos dos imóveis
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Link de um imóvel (deixe vazio para pegar os próximos do site)"
+        required: false
+        default: ""
+      limite:
+        description: "Quantos vídeos gerar"
+        required: false
+        default: "1"
+      registrar:
+        description: "Registrar como feito (não repete por 30 dias, salvo se o preço mudar)"
+        type: boolean
+        default: false
+  # Para rodar sozinho todo dia, tire o # das duas linhas abaixo (12:00 UTC = 9h em Brasília).
+  # schedule:
+  #   - cron: "0 12 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gerar-videos
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Gerar vídeos
+        env:
+          URL: ${{ inputs.url }}
+          LIMITE: ${{ inputs.limite || '1' }}
+          REGISTRAR: ${{ github.event_name == 'schedule' || inputs.registrar }}
+        run: |
+          args=(--limite "$LIMITE")
+          if [ -n "$URL" ]; then args+=(--url "$URL"); fi
+          if [ "$REGISTRAR" = "true" ]; then args+=(--registrar); fi
+          python gerar_videos.py "${args[@]}"
+
+      - name: Guardar vídeos para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: saida/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Salvar controle no repositório
+        if: github.event_name == 'schedule' || inputs.registrar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/
+          git diff --cached --quiet || (git commit -m "Registra vídeos gerados" && git push)

@@ -1,0 +1,13 @@
+{
+  "sitemap": "https://imoplace.com.br/sitemap.xml",
+  "site_exibido": "imoplace.com.br",
+  "corretor": "Roberto Fettuccia",
+  "creci": "",
+  "cor_destaque": "#F5B700",
+  "cor_texto_destaque": "#111111",
+  "voz": "pt-BR-FranciscaNeural",
+  "velocidade_voz": "+5%",
+  "max_fotos": 8,
+  "dias_para_repetir": 30,
+  "hashtags": ["#imoveis", "#imoveisavenda", "#corretordeimoveis", "#portoalegre", "#imoplace"]
+}

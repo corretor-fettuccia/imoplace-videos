@@ -1,0 +1,66 @@
+# imoplace-videos
+
+Gera vídeos verticais (Reels, TikTok, Facebook) dos imóveis publicados no
+[imoplace.com.br](https://imoplace.com.br), sem trabalho manual. O site é só
+lido, nada é alterado nele.
+
+## Como o vídeo fica
+
+1. **Gancho:** o título do anúncio, grande, sobre a melhor foto.
+2. **Tour:** cada foto desliza devagar na horizontal e, perto do fim, troca
+   rápido para a próxima, com um desfoque de movimento. Foto em pé ganha um
+   zoom leve, sem esticar. Uma etiqueta por foto mostra um dado só, como
+   "2 dormitórios" ou "Mobiliado".
+3. **Ficha:** valor em destaque, mais tipo, área, cômodos e local.
+4. **Fechamento:** Imoplace, nome do corretor, CRECI e "Simule seu financiamento".
+
+**Áudio:** a música toca sozinha no primeiro segundo. Depois entra a narração
+(Edge TTS, voz Francisca), que lê o título de SEO da página sem o "| ImoPlace",
+e a música baixa para 20% do volume. A legenda aparece palavra por palavra,
+junto com a voz.
+
+## Como gerar pelo GitHub
+
+1. Abra a aba **Actions**, depois **Gerar vídeos dos imóveis** e **Run workflow**.
+2. Preencha os campos e clique no botão verde:
+   - **Link de um imóvel:** deixe vazio para pegar o próximo imóvel sem vídeo.
+   - **Quantos vídeos gerar:** padrão 1.
+   - **Registrar como feito:** marque para o imóvel não se repetir por 30 dias,
+     a não ser que o preço mude.
+3. No fim da execução, baixe os vídeos em **Artifacts > videos**. Cada vídeo
+   vem com um arquivo `-legenda.txt`, com o texto pronto do post. Eles ficam
+   guardados por 7 dias.
+
+Para rodar sozinho todo dia, tire o `#` das linhas de `schedule` no arquivo
+`.github/workflows/gerar-videos.yml`.
+
+## Ajustes
+
+Em `config.json`:
+
+- `creci`: o número do seu CRECI (em branco, a linha não aparece no vídeo);
+- `cor_destaque` e `cor_texto_destaque`: as cores da marca;
+- `voz` e `velocidade_voz`: a voz da narração;
+- `max_fotos`, `dias_para_repetir` e `hashtags`.
+
+## Músicas
+
+Coloque arquivos `.mp3` na pasta `musicas/`, só com músicas liberadas para uso
+comercial (por exemplo, da biblioteca gratuita do Pixabay). O script sorteia
+uma por vídeo, sem repetir as últimas. Sem nenhuma música, o vídeo sai só
+com a narração.
+
+## Controle
+
+`dados/publicados.json` guarda cada imóvel que já virou vídeo, com a data e o
+preço. `dados/musicas.json` guarda as últimas músicas usadas.
+
+## Rodar no computador
+
+```bash
+pip install -r requirements.txt   # e o FFmpeg instalado
+python gerar_videos.py --demo     # vídeo de teste com fotos fictícias
+python gerar_videos.py --url https://imoplace.com.br/imoveis/...-1052/
+```
+
+As fontes (Inter, licença OFL) ficam em `assets/fonts/`.
