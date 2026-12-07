@@ -285,7 +285,7 @@ class Video:
     def _faixa(self):
         partes = []
         if self.cfg.get("whatsapp"):
-            partes.append(f"WhatsApp {self.cfg['whatsapp']}")
+            partes.append(self.cfg["whatsapp"])
         if self.codigo:
             partes.append(f"Cód. {self.codigo}")
         partes.append(self.site)
@@ -345,7 +345,7 @@ class Video:
         for p, larg in zip(grupo, larguras):
             ativa = p["inicio"] <= t < max(p["fim"], p["inicio"] + 0.12)
             falada = t >= p["inicio"]
-            preenche = self.destaque_claro if ativa else (255, 255, 255)
+            preenche = (255, 255, 255)
             alfa = int(255 * surge * (1.0 if falada or ativa else 0.55))
             yy = y - (6 if ativa else 0)
             texto_sombra(d, (x, yy), p["texto"], f, preenche, alfa, anchor="lm")
@@ -369,7 +369,7 @@ class Video:
         a = entra(1)
         f_preco = fonte("extra", 104 if len(self.preco) <= 12 else 78)
         d.text((cx, 870 + int(20 * (1 - a))), self.preco, font=f_preco,
-               fill=self.destaque_claro[:3] + (int(255 * a),), anchor="mm")
+               fill=(255, 255, 255, int(255 * a)), anchor="mm")
         f = fonte("semi", 46)
         y = 1010
         for i, linha in enumerate(self.linhas_ficha[:3]):
@@ -422,7 +422,10 @@ class Video:
             if not texto:
                 continue
             a = entra(ordem)
-            d.text((cx, yy + int(26 * (1 - a))), texto, font=f, fill=tinta + (int(alfa * a),), anchor="mm")
+            pos = (cx, yy + int(26 * (1 - a)))
+            if tinta == (255, 255, 255):  # sombra bem leve, só para o branco ler no laranja
+                d.text((pos[0], pos[1] + 2), texto, font=f, fill=(120, 70, 0, int(70 * a)), anchor="mm")
+            d.text(pos, texto, font=f, fill=tinta + (int(alfa * a),), anchor="mm")
         a = entra(3)
         d.rounded_rectangle((cx - 60, linha_div, cx + 60, linha_div + 6), 3, fill=tinta + (int(130 * a),))
 
