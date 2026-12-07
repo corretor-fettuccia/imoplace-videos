@@ -6,6 +6,7 @@ Exemplos:
   python gerar_videos.py --url https://imoplace.com.br/imoveis/...-1052/
   python gerar_videos.py --registrar          # anota no controle para não repetir por 30 dias
   python gerar_videos.py --demo               # vídeo de teste com fotos fictícias, sem internet
+  python gerar_videos.py --agenda --registrar  # 5.0.0: o que o CORE marcou para vídeo e já chegou a hora
 """
 
 import argparse
@@ -16,7 +17,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from videos import audio, coleta, controle, marca, narracao, render, textos
+from videos import agenda, audio, coleta, controle, marca, narracao, noticia, render, textos
 
 RAIZ = Path(__file__).resolve().parent
 MAX_FOTOS_PADRAO = 8
@@ -106,6 +107,55 @@ def escolher_imoveis(config, urls, limite):
             yield imovel
 
 
+def _voz(config):
+    return config.get("voz") or random.choice(config.get("vozes") or ["pt-BR-FranciscaNeural"])
+
+
+def rodar_agenda(config, saida, limite, registrar, sem_voz=False):
+    """5.0.0: só o que tem a opção de vídeo marcada no CORE, já está no site e chegou a hora."""
+    site = config.get("site_url", "https://imoplace.com.br").rstrip("/")
+    imoveis, noticias = agenda.tem_pendencia(site, controle.ler_publicados(), config.get("dias_para_repetir", 30))
+    fila = [("noticia", a, m) for a, m in noticias] + [("imovel", i, m) for i, m in imoveis]
+    print(f"Agenda: {len(noticias)} notícia(s) e {len(imoveis)} imóvel(is) liberados; limite {limite}.")
+    gerados = 0
+    for tipo, item, motivo in fila:
+        if gerados >= limite:
+            print("Limite desta execução atingido; o restante sai na próxima.")
+            break
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                tmp = Path(tmp)
+                if tipo == "noticia":
+                    print(f"Notícia {item['codigo']} ({motivo}): {item.get('titulo')}")
+                    capa = baixar_fotos([item["capa"]], tmp, 1)
+                    if not capa:
+                        print("  capa não baixou, pulando")
+                        continue
+                    musica = controle.sortear_musica(controle.PASTA_MUSICAS / "noticias")
+                    print(f"  música: {musica.name if musica else 'nenhuma'}")
+                    arquivo = noticia.gerar(item, capa[0], config, saida, musica=musica, sem_voz=sem_voz, voz=_voz(config))
+                    if registrar:
+                        controle.registrar_noticia(item, arquivo.name, musica.name if musica else None)
+                else:
+                    print(f"Imóvel {item['id']} ({motivo}): {item.get('titulo')}")
+                    fotos_url = [f"{site}/{img['arquivo']}" for img in item.get("imagens") or [] if img.get("arquivo")]
+                    imovel = coleta.ler_imovel(item["url"], fotos_url)
+                    imovel["catalogo"] = item
+                    imovel["preco"] = imovel.get("preco") or agenda.preco_txt(item)
+                    fotos = baixar_fotos(imovel["imagens"], tmp, config.get("max_fotos", MAX_FOTOS_PADRAO))
+                    if not fotos:
+                        print("  nenhuma foto baixou, pulando")
+                        continue
+                    arquivo, musica = gerar_um(imovel, fotos, config, saida, sem_voz=sem_voz)
+                    if registrar:
+                        controle.registrar(imovel, arquivo.name, musica)
+            gerados += 1
+        except Exception as erro:   # um item com problema não segura os outros
+            print(f"  erro, pulando: {erro}")
+    print(f"{gerados} vídeo(s) gerado(s) pela agenda")
+    return 0
+
+
 def demo(config, saida, sem_voz):
     from PIL import Image, ImageDraw
 
@@ -146,6 +196,7 @@ def main():
     ap.add_argument("--demo", action="store_true", help="vídeo de teste com fotos fictícias")
     ap.add_argument("--sem-voz", action="store_true", help="não chama o Edge TTS (só para teste)")
     ap.add_argument("--voz", help="força uma voz do Edge TTS (sem isso, sorteia entre as de 'vozes')")
+    ap.add_argument("--agenda", action="store_true", help="5.0.0: imóveis e notícias marcados para vídeo no CORE")
     args = ap.parse_args()
 
     config = carregar_config()
@@ -156,6 +207,8 @@ def main():
     if args.demo:
         demo(config, saida, args.sem_voz)
         return 0
+    if args.agenda and not args.url:
+        return rodar_agenda(config, saida, args.limite, args.registrar, args.sem_voz)
 
     gerados = 0
     for imovel in escolher_imoveis(config, args.url, args.limite):

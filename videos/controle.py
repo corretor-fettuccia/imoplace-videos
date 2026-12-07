@@ -2,7 +2,7 @@
 
 import json
 import random
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -40,13 +40,23 @@ def precisa_de_video(imovel, dias_para_repetir):
     return False, ""
 
 
+def _momento():
+    return datetime.now(timezone(timedelta(hours=-3))).isoformat(timespec="minutes")
+
+
+def ler_publicados():
+    return _ler(PUBLICADOS, {})
+
+
 def registrar(imovel, arquivo_video, musica):
     dados = _ler(PUBLICADOS, {})
     dados[imovel["url"]] = {
+        "tipo": "imovel",
         "codigo": imovel.get("codigo"),
         "titulo": imovel.get("titulo_seo"),
         "preco": imovel.get("preco") or "",
         "data": date.today().isoformat(),
+        "momento": _momento(),
         "video": arquivo_video,
         "musica": musica,
         "redes": [],
@@ -54,10 +64,29 @@ def registrar(imovel, arquivo_video, musica):
     _gravar(PUBLICADOS, dict(sorted(dados.items())))
 
 
-def sortear_musica():
-    """Sorteia uma música da pasta, evitando as usadas nos últimos vídeos."""
-    musicas = sorted(p for p in PASTA_MUSICAS.iterdir() if p.suffix.lower() in EXTENSOES_AUDIO) \
-        if PASTA_MUSICAS.exists() else []
+def registrar_noticia(artigo, arquivo_video, musica):
+    dados = _ler(PUBLICADOS, {})
+    dados[artigo["url"]] = {
+        "tipo": "noticia",
+        "codigo": artigo.get("codigo"),
+        "titulo": artigo.get("titulo"),
+        "data": date.today().isoformat(),
+        "momento": _momento(),
+        "video": arquivo_video,
+        "musica": musica,
+        "redes": [],
+    }
+    _gravar(PUBLICADOS, dict(sorted(dados.items())))
+
+
+def sortear_musica(pasta=None):
+    """Sorteia uma música da pasta, evitando as usadas nos últimos vídeos.
+    Notícias usam musicas/noticias/ (estilo breaking news); pasta vazia = músicas gerais."""
+    pasta = pasta or PASTA_MUSICAS
+    musicas = sorted(p for p in pasta.iterdir() if p.suffix.lower() in EXTENSOES_AUDIO) \
+        if pasta.exists() else []
+    if not musicas and pasta != PASTA_MUSICAS:
+        return sortear_musica()
     if not musicas:
         return None
     recentes = _ler(MUSICAS_USADAS, [])
