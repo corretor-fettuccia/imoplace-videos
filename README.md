@@ -12,7 +12,8 @@ lido, nada é alterado nele.
    zoom leve, sem esticar. Uma etiqueta por foto mostra um dado só, como
    "2 dormitórios" ou "Mobiliado".
 3. **Ficha:** valor em destaque, mais tipo, área, cômodos e local.
-4. **Fechamento:** Imoplace, nome do corretor, CRECI e "Simule seu financiamento".
+4. **Fechamento:** splash com o logo da Imoplace, nome do corretor, CRECI,
+   "Simule seu financiamento", código do imóvel, WhatsApp e site.
 
 **Áudio:** a música toca sozinha no primeiro segundo. Depois entra a narração
 (Edge TTS, voz Francisca), que lê o título de SEO da página sem o "| ImoPlace",
@@ -56,7 +57,9 @@ Sem as chaves, a etapa de publicação só avisa e não publica nada.
 Em `config.json`:
 
 - `creci` e `whatsapp`: aparecem no fechamento do vídeo e na legenda (em branco, a linha não aparece);
-- `cor_destaque` e `cor_texto_destaque`: as cores da marca;
+- `cor_destaque`: a cor das etiquetas, da barra e do preço (use `auto` para tirar do logo);
+- `logo_url`: o logo usado no último quadro (ou coloque um `assets/logo.png`);
+- `pronuncia`: siglas que a narração lê por extenso, como POA → Porto Alegre;
 - `voz` e `velocidade_voz`: a voz da narração;
 - `max_fotos`, `dias_para_repetir` e `hashtags`.
 

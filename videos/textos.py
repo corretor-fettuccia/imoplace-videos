@@ -46,8 +46,15 @@ def valor_curto(n):
     return "R$ " + f"{n:,}".replace(",", ".")
 
 
-def texto_narracao(imovel):
-    titulo = limpar_titulo(imovel.get("titulo_seo", ""))
+def para_fala(texto, pronuncia):
+    """Troca siglas por extenso só na narração (POA -> Porto Alegre)."""
+    for sigla, extenso in (pronuncia or {}).items():
+        texto = re.sub(rf"(?<![\w/]){re.escape(sigla)}(?![\w/])", extenso, texto)
+    return texto
+
+
+def texto_narracao(imovel, pronuncia=None):
+    titulo = para_fala(limpar_titulo(imovel.get("titulo_seo", "")), pronuncia)
     n = valor_numerico(imovel.get("preco"))
     falado = valor_falado(n) if n else None
     if falado:

@@ -15,7 +15,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from videos import audio, coleta, controle, narracao, render, textos
+from videos import audio, coleta, controle, marca, narracao, render, textos
 
 RAIZ = Path(__file__).resolve().parent
 MAX_FOTOS_PADRAO = 8
@@ -47,7 +47,7 @@ def gerar_um(imovel, fotos, config, saida, sem_voz=False):
     imovel["etiquetas"] = textos.etiquetas(imovel)
     imovel["preco_tela"] = textos.preco_tela(imovel)
     imovel["linhas_ficha"] = textos.linhas_ficha(imovel)
-    fala = textos.texto_narracao(imovel)
+    fala = textos.texto_narracao(imovel, config.get("pronuncia"))
     print(f"  narração: {fala}")
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -143,6 +143,7 @@ def main():
     args = ap.parse_args()
 
     config = carregar_config()
+    marca.preparar(config)
     saida = Path(args.saida)
     if args.demo:
         demo(config, saida, args.sem_voz)

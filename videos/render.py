@@ -140,7 +140,9 @@ class Video:
         self.destaque = cor(config.get("cor_destaque", "#F5B700"))
         self.texto_destaque = cor(config.get("cor_texto_destaque", "#111111"))
         # tom mais claro da cor da marca, para texto sobre fundo escuro
-        self.destaque_claro = tuple(round(c + (255 - c) * 0.5) for c in self.destaque[:3]) + (255,)
+        lum = 0.299 * self.destaque[0] + 0.587 * self.destaque[1] + 0.114 * self.destaque[2]
+        self.destaque_claro = self.destaque if lum >= 140 else \
+            tuple(round(c + (255 - c) * 0.5) for c in self.destaque[:3]) + (255,)
         self.titulo = imovel["titulo_limpo"]
         self.codigo = str(imovel.get("codigo", ""))
         self.site = config.get("site_exibido", "imoplace.com.br")
@@ -168,6 +170,24 @@ class Video:
         base = quadro_foto(fundo, 1.0).filter(ImageFilter.GaussianBlur(28))
         self.fundo_ficha = Image.blend(base, Image.new("RGB", (W, H), (0, 0, 0)), 0.55)
         self._ultimo = {}
+        self._preparar_logo(config.get("_logo"))
+
+    def _preparar_logo(self, caminho):
+        """Splash final: logo sobre fundo branco (ou escuro, se o logo for claro)."""
+        self.logo = None
+        self.fundo_fim, self.tinta_fim = (255, 255, 255), (28, 28, 30)
+        if not caminho:
+            self.fundo_fim, self.tinta_fim = self.destaque[:3], self.texto_destaque[:3]
+            return
+        logo = Image.open(caminho).convert("RGBA")
+        logo.thumbnail((760, 320), Image.LANCZOS)
+        if logo.width < 500:  # logo pequeno: amplia até 500 px de largura
+            escala = 500 / logo.width
+            logo = logo.resize((500, round(logo.height * escala)), Image.LANCZOS)
+        opacos = [p for p in logo.getdata() if p[3] > 128]
+        if opacos and sum(0.299 * r + 0.587 * g + 0.114 * b for r, g, b, _ in opacos) / len(opacos) > 200:
+            self.fundo_fim, self.tinta_fim = (20, 20, 22), (255, 255, 255)
+        self.logo = logo
 
     # legenda palavra por palavra, em grupos curtos
     def _agrupar_legenda(self):
@@ -195,7 +215,7 @@ class Video:
             return quadro_foto(self.fotos[cena["i"]], min(u / cena["dur"], 1.0))
         if cena["tipo"] == "ficha":
             return self.fundo_ficha.copy()
-        return Image.new("RGB", (W, H), self.destaque[:3])
+        return Image.new("RGB", (W, H), self.fundo_fim)
 
     def quadro(self, t):
         cena = self._cena_em(t)
@@ -229,6 +249,8 @@ class Video:
         else:
             self._fechamento(d, u)
         self._progresso(d, t, cena["tipo"] == "fim")
+        if cena["tipo"] == "fim" and self.logo is not None:
+            self._colar_logo(quadro, u)
         quadro.alpha_composite(camada)
         return quadro.convert("RGB")
 
@@ -236,8 +258,11 @@ class Video:
 
     def _progresso(self, d, t, sobre_cor):
         y, x0, x1 = 120, MARGEM, W - MARGEM
-        trilho = (0, 0, 0, 60) if sobre_cor else (255, 255, 255, 70)
-        cheio = self.texto_destaque if sobre_cor else self.destaque
+        if sobre_cor:
+            trilho = self.tinta_fim + (50,)
+            cheio = self.destaque if self.logo is not None else self.tinta_fim + (255,)
+        else:
+            trilho, cheio = (255, 255, 255, 70), self.destaque
         d.rounded_rectangle((x0, y, x1, y + 6), 3, fill=trilho)
         d.rounded_rectangle((x0, y, x0 + max(6, (x1 - x0) * min(t / self.total, 1)), y + 6), 3, fill=cheio)
 
@@ -336,31 +361,46 @@ class Video:
             d.text((cx, y + i * 82 + int(20 * (1 - a))), linha, font=f,
                    fill=(255, 255, 255, int(235 * a)), anchor="mm")
 
+    def _colar_logo(self, quadro, u):
+        a = suave((u - 0.15) / 0.4)
+        if a <= 0:
+            return
+        logo = self.logo
+        if a < 1:
+            logo = logo.copy()
+            logo.putalpha(logo.getchannel("A").point(lambda v: int(v * a)))
+        escala = 0.94 + 0.06 * a
+        if escala < 1:
+            logo = logo.resize((round(logo.width * escala), round(logo.height * escala)), Image.BILINEAR)
+        quadro.alpha_composite(logo, (round((W - logo.width) / 2), round(720 - logo.height / 2)))
+
     def _fechamento(self, d, u):
         def entra(ordem):
-            return suave((u - 0.2 - ordem * 0.18) / 0.35)
+            return suave((u - 0.35 - ordem * 0.18) / 0.35)
 
-        tinta = self.texto_destaque[:3]
+        tinta = self.tinta_fim
         cx = W / 2
-        itens = [
-            (self.site, fonte("extra", 96), 720, 255),
-            (self.cfg.get("corretor", ""), fonte("bold", 50), 880, 235),
-        ]
+        itens = []
+        if self.logo is None:
+            itens.append((self.site, fonte("extra", 96), 720, 255))
+        itens.append((self.cfg.get("corretor", ""), fonte("bold", 50), 960, 235))
         if self.cfg.get("creci"):
-            itens.append((f"CRECI {self.cfg['creci']}", fonte("medio", 40), 945, 200))
+            itens.append((f"CRECI {self.cfg['creci']}", fonte("medio", 40), 1022, 190))
         itens += [
-            ("Simule seu financiamento", fonte("extra", 56), 1150, 255),
-            (f"Código do imóvel: {self.codigo}" if self.codigo else "", fonte("semi", 46), 1235, 230),
+            ("Simule seu financiamento", fonte("extra", 56), 1190, 255),
+            (f"Código do imóvel: {self.codigo}" if self.codigo else "", fonte("semi", 44), 1268, 220),
         ]
         if self.cfg.get("whatsapp"):
-            itens.append((f"WhatsApp {self.cfg['whatsapp']}", fonte("bold", 50), 1320, 255))
+            itens.append((f"WhatsApp {self.cfg['whatsapp']}", fonte("bold", 50), 1348, 255))
+        if self.logo is not None:
+            itens.append((self.site, fonte("semi", 40), 1430, 200))
         for ordem, (texto, f, y, alfa) in enumerate(itens):
             if not texto:
                 continue
             a = entra(ordem)
             d.text((cx, y + int(26 * (1 - a))), texto, font=f, fill=tinta + (int(alfa * a),), anchor="mm")
-        a = entra(3)
-        d.rounded_rectangle((cx - 60, 1060, cx + 60, 1066), 3, fill=tinta + (int(120 * a),))
+        a = entra(2)
+        d.rounded_rectangle((cx - 60, 1100, cx + 60, 1106), 3, fill=self.destaque[:3] + (int(255 * a),))
 
 
 def renderizar(video, saida_mudo):

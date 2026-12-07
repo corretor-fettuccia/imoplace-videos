@@ -2,13 +2,29 @@
   "sitemap": "https://imoplace.com.br/sitemap.xml",
   "site_exibido": "imoplace.com.br",
   "corretor": "Roberto Fettuccia",
-  "creci": "",
-  "whatsapp": "",
-  "cor_destaque": "#83599F",
-  "cor_texto_destaque": "#FFFFFF",
+  "creci": "83599F",
+  "whatsapp": "(51) 99811-1078",
+  "logo_url": "https://imoplace.com.br/assets/img/logo.png",
+  "cor_destaque": "#F5B700",
   "voz": "pt-BR-FranciscaNeural",
   "velocidade_voz": "+5%",
   "max_fotos": 8,
   "dias_para_repetir": 30,
-  "hashtags": ["#imoveis", "#imoveisavenda", "#corretordeimoveis", "#portoalegre", "#imoplace"]
+  "hashtags": [
+    "#imoveis",
+    "#imoveisavenda",
+    "#corretordeimoveis",
+    "#portoalegre",
+    "#imoplace"
+  ],
+  "pronuncia": {
+    "POA": "Porto Alegre",
+    "RS": "Rio Grande do Sul",
+    "NSR": "Nova Santa Rita",
+    "Apto": "apartamento",
+    "Aptos": "apartamentos",
+    "Dorm": "dormitório",
+    "Dorms": "dormitórios",
+    "c/": "com"
+  }
 }
