@@ -1,0 +1,46 @@
+name: Testar vozes da narração
+
+on:
+  workflow_dispatch:
+    inputs:
+      texto:
+        description: "Texto da amostra (vazio = texto de exemplo de um imóvel)"
+        required: false
+        default: ""
+      idioma:
+        description: "pt-BR = só Brasil; pt = Brasil e Portugal"
+        required: false
+        default: "pt-BR"
+      velocidade:
+        description: "Velocidade da fala (ex.: +0%, +5%, +10%, -5%)"
+        required: false
+        default: "+5%"
+
+permissions:
+  contents: read
+
+jobs:
+  vozes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Gerar amostras
+        env:
+          TEXTO: ${{ inputs.texto }}
+          IDIOMA: ${{ inputs.idioma }}
+          VELOCIDADE: ${{ inputs.velocidade }}
+        run: |
+          args=(--idioma "${IDIOMA:-pt-BR}" --velocidade "${VELOCIDADE:-+5%}")
+          if [ -n "$TEXTO" ]; then args+=(--texto "$TEXTO"); fi
+          python testar_vozes.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vozes
+          path: vozes/
+          retention-days: 7

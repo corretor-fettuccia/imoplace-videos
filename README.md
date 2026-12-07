@@ -66,6 +66,17 @@ Em `config.json`:
 - `voz` e `velocidade_voz`: a voz da narração;
 - `max_fotos`, `dias_para_repetir` e `hashtags`.
 
+## Testar outras vozes
+
+Na aba **Actions**, rode **Testar vozes da narração**. Ele gera um MP3 de cada
+voz em português lendo um texto de exemplo (você pode trocar o texto e a
+velocidade). Baixe em **Artifacts > vozes**. O arquivo `LISTA-DE-VOZES.txt` traz
+os nomes.
+
+Para usar a voz escolhida, copie o nome dela para o campo **Voz** do
+**Run workflow** (só naquela execução) ou para `voz` no `config.json` (para
+sempre).
+
 ## Músicas
 
 Coloque arquivos `.mp3` na pasta `musicas/`, só com músicas liberadas para uso

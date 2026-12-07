@@ -11,6 +11,10 @@ on:
         description: "Quantos vídeos gerar"
         required: false
         default: "1"
+      voz:
+        description: "Voz da narração (vazio = a do config.json; veja os nomes no workflow Testar vozes)"
+        required: false
+        default: ""
       registrar:
         description: "Registrar como feito (não repete por 30 dias, salvo se o preço mudar)"
         type: boolean
@@ -55,11 +59,13 @@ jobs:
       - name: Gerar vídeos
         env:
           URL: ${{ inputs.url }}
+          VOZ: ${{ inputs.voz }}
           LIMITE: ${{ inputs.limite || '1' }}
           REGISTRAR: ${{ github.event_name == 'schedule' || inputs.registrar || inputs.publicar }}
         run: |
           args=(--limite "$LIMITE")
           if [ -n "$URL" ]; then args+=(--url "$URL"); fi
+          if [ -n "$VOZ" ]; then args+=(--voz "$VOZ"); fi
           if [ "$REGISTRAR" = "true" ]; then args+=(--registrar); fi
           python gerar_videos.py "${args[@]}"
 

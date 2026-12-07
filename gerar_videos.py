@@ -142,9 +142,12 @@ def main():
     ap.add_argument("--saida", default=str(RAIZ / "saida"))
     ap.add_argument("--demo", action="store_true", help="vídeo de teste com fotos fictícias")
     ap.add_argument("--sem-voz", action="store_true", help="não chama o Edge TTS (só para teste)")
+    ap.add_argument("--voz", help="voz do Edge TTS (ex.: pt-BR-AntonioNeural)")
     args = ap.parse_args()
 
     config = carregar_config()
+    if args.voz:
+        config["voz"] = args.voz
     marca.preparar(config)
     saida = Path(args.saida)
     if args.demo:
