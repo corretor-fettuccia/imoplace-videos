@@ -124,7 +124,7 @@ def demo(config, saida, sem_voz):
             img.save(caminho, quality=90)
             fotos.append(caminho)
         imovel = {
-            "url": "https://imoplace.com.br/imoveis/exemplo-0000/", "codigo": "demo",
+            "url": "https://imoplace.com.br/imoveis/exemplo-0000/", "codigo": "1052",
             "titulo_seo": "Apartamento Mobiliado 2 Dormitórios em Petrópolis | ImoPlace",
             "tipo": "Apartamento", "area": "65.0 m²", "dormitorios": "2", "vagas": "1",
             "bairro": "Petrópolis", "cidade": "Porto Alegre", "preco": "R$ 250.000",

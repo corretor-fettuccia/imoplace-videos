@@ -142,6 +142,8 @@ class Video:
         # tom mais claro da cor da marca, para texto sobre fundo escuro
         self.destaque_claro = tuple(round(c + (255 - c) * 0.5) for c in self.destaque[:3]) + (255,)
         self.titulo = imovel["titulo_limpo"]
+        self.codigo = str(imovel.get("codigo", ""))
+        self.site = config.get("site_exibido", "imoplace.com.br")
         self.etiquetas = imovel["etiquetas"]
         self.preco = imovel["preco_tela"]
         self.linhas_ficha = imovel["linhas_ficha"]
@@ -239,9 +241,22 @@ class Video:
         d.rounded_rectangle((x0, y, x1, y + 6), 3, fill=trilho)
         d.rounded_rectangle((x0, y, x0 + max(6, (x1 - x0) * min(t / self.total, 1)), y + 6), 3, fill=cheio)
 
+    def _faixa(self):
+        partes = []
+        if self.cfg.get("whatsapp"):
+            partes.append(f"WhatsApp {self.cfg['whatsapp']}")
+        if self.codigo:
+            partes.append(f"Cód. {self.codigo}")
+        partes.append(self.site)
+        return "  |  ".join(partes)
+
     def _logo(self, d):
-        f = fonte("bold", 34)
-        texto_sombra(d, (W - MARGEM, 160), "Imoplace", f, (255, 255, 255), 235, anchor="ra")
+        """Faixa do topo: WhatsApp | código | site (diminui a fonte se não couber)."""
+        texto = self._faixa()
+        tamanho = 34
+        while tamanho > 22 and fonte("bold", tamanho).getlength(texto) > W - 2 * MARGEM:
+            tamanho -= 1
+        texto_sombra(d, (W / 2, 172), texto, fonte("bold", tamanho), (255, 255, 255), 240, anchor="mm")
 
     def _gancho(self, d, t):
         alfa = int(255 * suave(t / 0.35) * (1 - suave((t - 1.45) / 0.4)))
@@ -328,14 +343,14 @@ class Video:
         tinta = self.texto_destaque[:3]
         cx = W / 2
         itens = [
-            ("Imoplace", fonte("extra", 124), 720, 255),
+            (self.site, fonte("extra", 96), 720, 255),
             (self.cfg.get("corretor", ""), fonte("bold", 50), 880, 235),
         ]
         if self.cfg.get("creci"):
             itens.append((f"CRECI {self.cfg['creci']}", fonte("medio", 40), 945, 200))
         itens += [
             ("Simule seu financiamento", fonte("extra", 56), 1150, 255),
-            (self.cfg.get("site_exibido", "imoplace.com.br"), fonte("semi", 46), 1235, 220),
+            (f"Código do imóvel: {self.codigo}" if self.codigo else "", fonte("semi", 46), 1235, 230),
         ]
         if self.cfg.get("whatsapp"):
             itens.append((f"WhatsApp {self.cfg['whatsapp']}", fonte("bold", 50), 1320, 255))

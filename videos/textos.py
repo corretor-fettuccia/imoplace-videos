@@ -136,6 +136,8 @@ def legenda_post(imovel, config):
         linhas.append(f"Valor: {valor_curto(n)}")
     for l in linhas_ficha(imovel):
         linhas.append(l)
+    if imovel.get("codigo"):
+        linhas.append(f"Código do imóvel: {imovel['codigo']}")
     linhas += ["", "Veja todas as fotos e simule o financiamento:", imovel["url"]]
     if config.get("whatsapp"):
         linhas.append(f"WhatsApp: {config['whatsapp']}")
