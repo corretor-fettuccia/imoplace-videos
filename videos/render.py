@@ -173,21 +173,22 @@ class Video:
         self._preparar_logo(config.get("_logo"))
 
     def _preparar_logo(self, caminho):
-        """Splash final: logo sobre fundo branco (ou escuro, se o logo for claro)."""
+        """Splash final no laranja da marca, com o logo numa placa branca."""
         self.logo = None
-        self.fundo_fim, self.tinta_fim = (255, 255, 255), (28, 28, 30)
+        self.fundo_fim, self.tinta_fim = self.destaque[:3], self.texto_destaque[:3]
         if not caminho:
-            self.fundo_fim, self.tinta_fim = self.destaque[:3], self.texto_destaque[:3]
             return
         logo = Image.open(caminho).convert("RGBA")
-        logo.thumbnail((760, 320), Image.LANCZOS)
-        if logo.width < 500:  # logo pequeno: amplia até 500 px de largura
-            escala = 500 / logo.width
-            logo = logo.resize((500, round(logo.height * escala)), Image.LANCZOS)
-        opacos = [p for p in logo.getdata() if p[3] > 128]
-        if opacos and sum(0.299 * r + 0.587 * g + 0.114 * b for r, g, b, _ in opacos) / len(opacos) > 200:
-            self.fundo_fim, self.tinta_fim = (20, 20, 22), (255, 255, 255)
-        self.logo = logo
+        logo.thumbnail((620, 220), Image.LANCZOS)
+        if logo.width < 420:
+            escala = 420 / logo.width
+            logo = logo.resize((420, round(logo.height * escala)), Image.LANCZOS)
+        folga = 44
+        placa = Image.new("RGBA", (logo.width + 2 * folga, logo.height + 2 * folga), (0, 0, 0, 0))
+        ImageDraw.Draw(placa).rounded_rectangle((0, 0, placa.width - 1, placa.height - 1), 36,
+                                                fill=(255, 255, 255, 255))
+        placa.alpha_composite(logo, (folga, folga))
+        self.logo = placa
 
     # legenda palavra por palavra, em grupos curtos
     def _agrupar_legenda(self):
@@ -259,8 +260,7 @@ class Video:
     def _progresso(self, d, t, sobre_cor):
         y, x0, x1 = 120, MARGEM, W - MARGEM
         if sobre_cor:
-            trilho = self.tinta_fim + (50,)
-            cheio = self.destaque if self.logo is not None else self.tinta_fim + (255,)
+            trilho, cheio = self.tinta_fim + (50,), self.tinta_fim + (255,)
         else:
             trilho, cheio = (255, 255, 255, 70), self.destaque
         d.rounded_rectangle((x0, y, x1, y + 6), 3, fill=trilho)
@@ -372,7 +372,7 @@ class Video:
         escala = 0.94 + 0.06 * a
         if escala < 1:
             logo = logo.resize((round(logo.width * escala), round(logo.height * escala)), Image.BILINEAR)
-        quadro.alpha_composite(logo, (round((W - logo.width) / 2), round(720 - logo.height / 2)))
+        quadro.alpha_composite(logo, (round((W - logo.width) / 2), round(610 - logo.height / 2)))
 
     def _fechamento(self, d, u):
         def entra(ordem):
@@ -380,27 +380,26 @@ class Video:
 
         tinta = self.tinta_fim
         cx = W / 2
-        itens = []
-        if self.logo is None:
-            itens.append((self.site, fonte("extra", 96), 720, 255))
-        itens.append((self.cfg.get("corretor", ""), fonte("bold", 50), 960, 235))
+        topo = 860 if self.logo is not None else 720
+        itens = [
+            (self.site, fonte("extra", 88), topo, 255),
+            (self.cfg.get("corretor", ""), fonte("bold", 50), topo + 140, 235),
+        ]
         if self.cfg.get("creci"):
-            itens.append((f"CRECI {self.cfg['creci']}", fonte("medio", 40), 1022, 190))
+            itens.append((f"CRECI {self.cfg['creci']}", fonte("medio", 40), topo + 200, 200))
         itens += [
-            ("Simule seu financiamento", fonte("extra", 56), 1190, 255),
-            (f"Código do imóvel: {self.codigo}" if self.codigo else "", fonte("semi", 44), 1268, 220),
+            ("Simule seu financiamento", fonte("extra", 56), topo + 370, 255),
+            (f"Código do imóvel: {self.codigo}" if self.codigo else "", fonte("semi", 44), topo + 448, 225),
         ]
         if self.cfg.get("whatsapp"):
-            itens.append((f"WhatsApp {self.cfg['whatsapp']}", fonte("bold", 50), 1348, 255))
-        if self.logo is not None:
-            itens.append((self.site, fonte("semi", 40), 1430, 200))
+            itens.append((f"WhatsApp {self.cfg['whatsapp']}", fonte("bold", 50), topo + 528, 255))
         for ordem, (texto, f, y, alfa) in enumerate(itens):
             if not texto:
                 continue
             a = entra(ordem)
             d.text((cx, y + int(26 * (1 - a))), texto, font=f, fill=tinta + (int(alfa * a),), anchor="mm")
         a = entra(2)
-        d.rounded_rectangle((cx - 60, 1100, cx + 60, 1106), 3, fill=self.destaque[:3] + (int(255 * a),))
+        d.rounded_rectangle((cx - 60, topo + 280, cx + 60, topo + 286), 3, fill=tinta + (int(130 * a),))
 
 
 def renderizar(video, saida_mudo):
