@@ -54,6 +54,35 @@ texto da legenda. Precisa de duas configurações, feitas uma vez:
 
 Sem as chaves, a etapa de publicação só avisa e não publica nada.
 
+## Publicar no YouTube (Shorts) e no TikTok (rascunho)
+
+- **YouTube:** vai como Short, com o título do anúncio + `#Shorts` e a legenda na
+  descrição. Enquanto o projeto do Google Cloud não passar pela
+  [auditoria da API do YouTube](https://support.google.com/youtube/contact/yt_api_form),
+  os vídeos ficam travados como **Privado**.
+- **TikTok:** vai como **rascunho** para as notificações do app (nesse modo a API
+  não aceita legenda). Abra o app, cole o texto do `-legenda.txt` e publique.
+
+Configuração, feita uma vez:
+
+1. **Google Cloud:** ative a YouTube Data API v3, deixe a tela de consentimento
+   OAuth **em produção** (em teste, a conexão vence em 7 dias) e crie um cliente
+   OAuth do tipo **Aplicativo da Web**.
+2. **TikTok:** em developers.tiktok.com, crie um app com Login Kit e Content
+   Posting API, escopos `user.info.basic` e `video.upload`.
+3. Rode **Actions > Publicar página de conexão (YouTube e TikTok)**. O resumo
+   mostra o endereço `.../imoplace-videos/conectar/`: cadastre-o como **URI de
+   redirecionamento** no Google e no TikTok.
+4. Abra a página, entre com cada conta e copie o refresh token que ela gerar. A
+   página roda só no navegador: nenhum segredo passa pelo GitHub nem fica gravado.
+5. Em **Settings > Secrets and variables > Actions**, crie: `YT_CLIENT_ID`,
+   `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`, `TIKTOK_CLIENT_KEY`,
+   `TIKTOK_CLIENT_SECRET` e `TIKTOK_REFRESH_TOKEN`. O token do TikTok vale 1 ano;
+   o log avisa quando faltarem menos de 30 dias.
+
+No formulário de **Gerar vídeos dos imóveis**, o campo **Onde publicar** escolhe
+as redes. Rede sem chaves é pulada sem dar erro.
+
 ## Ajustes
 
 Em `config.json`:

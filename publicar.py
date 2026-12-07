@@ -1,7 +1,7 @@
-"""Publica os vídeos de saida/ na página do Facebook e no Instagram (Reels) pela API da Meta.
+"""Publica os vídeos de saida/ no Facebook, Instagram (Reels), YouTube (Shorts) e TikTok (rascunho).
 
-Os vídeos precisam estar num link público (o workflow coloca no GitHub Pages).
-Sem as chaves META_TOKEN, FB_PAGE_ID e IG_USER_ID nos Secrets, não faz nada.
+Facebook e Instagram baixam o vídeo de um link público (o workflow coloca no GitHub Pages);
+YouTube e TikTok recebem o arquivo direto. Rede sem chaves nos Secrets é pulada.
 
   python publicar.py --base-url https://usuario.github.io/imoplace-videos/v
 """
@@ -16,10 +16,13 @@ from pathlib import Path
 
 import requests
 
+from videos import tiktok, youtube
+
 API = "https://graph.facebook.com/v21.0"
 API_VIDEO = "https://graph-video.facebook.com/v21.0"
 RAIZ = Path(__file__).resolve().parent
 PUBLICADOS = RAIZ / "dados" / "publicados.json"
+NOMES = {"facebook": "Facebook", "instagram": "Instagram", "youtube": "YouTube", "tiktok": "TikTok"}
 
 
 def erro_meta(r):
@@ -111,45 +114,68 @@ def anotar(video, rede, id_post):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base-url", required=True, help="endereço público da pasta com os vídeos")
+    ap.add_argument("--base-url", default="", help="endereço público da pasta com os vídeos (Facebook/Instagram)")
     ap.add_argument("--pasta", default=str(RAIZ / "saida"))
-    ap.add_argument("--redes", default="facebook,instagram")
+    ap.add_argument("--redes", default="facebook,instagram,youtube,tiktok")
     args = ap.parse_args()
 
     token = os.environ.get("META_TOKEN", "").strip()
     page_id = os.environ.get("FB_PAGE_ID", "").strip()
     ig_id = os.environ.get("IG_USER_ID", "").strip()
-    if not token:
-        print("Sem META_TOKEN nos Secrets: nada foi publicado.")
-        return 0
     redes = {r.strip() for r in args.redes.split(",") if r.strip()}
-    print(f"Publicando em: {', '.join(sorted(redes))}")
 
-    token_fb = token_da_pagina(page_id, token) if ("facebook" in redes and page_id) else token
+    # Cada rede só entra se tiver as chaves; sem chave, avisa e pula (não é erro).
+    ativas = set()
+    for rede, ok, falta in (
+        ("facebook", token and page_id, "META_TOKEN e FB_PAGE_ID"),
+        ("instagram", token and ig_id, "META_TOKEN e IG_USER_ID"),
+        ("youtube", youtube.configurado(), "YT_CLIENT_ID, YT_CLIENT_SECRET e YT_REFRESH_TOKEN"),
+        ("tiktok", tiktok.configurado(), "TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET e TIKTOK_REFRESH_TOKEN"),
+    ):
+        if rede not in redes:
+            continue
+        if ok:
+            ativas.add(rede)
+        else:
+            print(f"{NOMES[rede]}: sem {falta} nos Secrets; pulando.")
+    if not ativas:
+        print("Nenhuma rede com chaves configuradas: nada foi publicado.")
+        return 0
+    print(f"Publicando em: {', '.join(sorted(ativas))}")
+
+    precisa_link = bool(ativas & {"facebook", "instagram"})
+    if precisa_link and not args.base_url:
+        print("Facebook/Instagram precisam do link público (--base-url); pulando essas redes.")
+        ativas -= {"facebook", "instagram"}
+        precisa_link = False
+    token_fb = token_da_pagina(page_id, token) if "facebook" in ativas else token
 
     falhas = 0
     for video in sorted(Path(args.pasta).glob("*.mp4")):
         legenda_arq = video.with_name(video.stem + "-legenda.txt")
         legenda = legenda_arq.read_text(encoding="utf-8") if legenda_arq.exists() else ""
-        url = f"{args.base_url.rstrip('/')}/{video.name}"
-        print(f"{video.name}: {url}")
-        if not esperar_link(url):
-            print("  o link público não respondeu; pulando")
-            falhas += 1
-            continue
-        if "facebook" in redes and page_id:
-            try:
-                id_post = publicar_facebook(page_id, token_fb, url, legenda)
-                print(f"  Facebook: publicado ({id_post})")
-                anotar(video.name, "facebook", id_post)
-            except Exception as e:
-                print(f"  {e}")
+        print(video.name)
+        tarefas = []
+        if precisa_link:
+            url = f"{args.base_url.rstrip('/')}/{video.name}"
+            print(f"  link público: {url}")
+            if esperar_link(url):
+                if "facebook" in ativas:
+                    tarefas.append(("facebook", "Facebook", lambda: publicar_facebook(page_id, token_fb, url, legenda)))
+                if "instagram" in ativas:
+                    tarefas.append(("instagram", "Instagram", lambda: publicar_instagram(ig_id, token, url, legenda)))
+            else:
+                print("  o link público não respondeu; Facebook e Instagram pulados")
                 falhas += 1
-        if "instagram" in redes and ig_id:
+        if "youtube" in ativas:
+            tarefas.append(("youtube", "YouTube", lambda: youtube.publicar(video, legenda)))
+        if "tiktok" in ativas:
+            tarefas.append(("tiktok", "TikTok (rascunho)", lambda: tiktok.publicar(video, legenda)))
+        for rede, nome, fazer in tarefas:
             try:
-                id_post = publicar_instagram(ig_id, token, url, legenda)
-                print(f"  Instagram: publicado ({id_post})")
-                anotar(video.name, "instagram", id_post)
+                id_post = fazer()
+                print(f"  {nome}: publicado ({id_post})")
+                anotar(video.name, rede, id_post)
             except Exception as e:
                 print(f"  {e}")
                 falhas += 1

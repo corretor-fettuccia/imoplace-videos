@@ -20,17 +20,21 @@ on:
         type: boolean
         default: false
       publicar:
-        description: "Publicar no Facebook e no Instagram (precisa das chaves da Meta nos Secrets)"
+        description: "Publicar nas redes sociais (rede sem chaves nos Secrets é pulada)"
         type: boolean
         default: false
       redes:
         description: "Onde publicar (só vale se 'Publicar' estiver marcado)"
         type: choice
         options:
+          - Todas
           - Facebook e Instagram
           - Só Facebook
           - Só Instagram
-        default: Facebook e Instagram
+          - Só YouTube
+          - Só TikTok
+          - YouTube e TikTok
+        default: Todas
   # Para rodar sozinho todo dia, tire o # das duas linhas abaixo (12:00 UTC = 9h em Brasília).
   # schedule:
   #   - cron: "0 12 * * *"
@@ -101,8 +105,9 @@ jobs:
         id: site
         if: github.event_name == 'schedule' || inputs.publicar
         run: |
-          mkdir -p site/v
+          mkdir -p site/v site/conectar
           cp saida/*.mp4 site/v/ 2>/dev/null || true
+          cp pagina/conectar.html site/conectar/index.html
           echo "tem_video=$(ls site/v/*.mp4 >/dev/null 2>&1 && echo sim || echo nao)" >> "$GITHUB_OUTPUT"
 
       - name: Enviar para o GitHub Pages
@@ -116,19 +121,29 @@ jobs:
         if: steps.site.outputs.tem_video == 'sim'
         uses: actions/deploy-pages@v4
 
-      - name: Publicar no Facebook e no Instagram
+      - name: Publicar nas redes sociais
         if: steps.site.outputs.tem_video == 'sim'
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           BASE_URL: ${{ steps.pages.outputs.page_url }}
-          REDES: ${{ inputs.redes || 'Facebook e Instagram' }}
+          REDES: ${{ inputs.redes || 'Todas' }}
         run: |
           case "$REDES" in
+            "Facebook e Instagram") redes=facebook,instagram ;;
             "Só Facebook") redes=facebook ;;
             "Só Instagram") redes=instagram ;;
-            *) redes=facebook,instagram ;;
+            "Só YouTube") redes=youtube ;;
+            "Só TikTok") redes=tiktok ;;
+            "YouTube e TikTok") redes=youtube,tiktok ;;
+            *) redes=facebook,instagram,youtube,tiktok ;;
           esac
           python publicar.py --base-url "${BASE_URL%/}/v" --redes "$redes"
 
