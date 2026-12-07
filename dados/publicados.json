@@ -1,4 +1,19 @@
 {
+  "https://imoplace.com.br/imoveis/mahara3ae-1014/": {
+    "codigo": "1014",
+    "titulo": "Mahara | Apartamento de 2 dormitórios no Fátima, Canoas | ImoPlace",
+    "preco": "R$ 200.000",
+    "data": "2026-12-07",
+    "video": "imovel-1014.mp4",
+    "musica": "high-roller-stan-town-main-version-42409-02-09.mp3",
+    "redes": [
+      {
+        "rede": "instagram",
+        "id": "18240379402324067",
+        "data": "2026-12-07"
+      }
+    ]
+  },
   "https://imoplace.com.br/imoveis/reservas-do-lago-sobrado-4-suites-vaga-carro-eletrico-nsr-1011": {
     "codigo": "1011",
     "titulo": "Reservas do Lago | Sobrado com 4 Suítes em Nova Santa Rita | ImoPlace",
