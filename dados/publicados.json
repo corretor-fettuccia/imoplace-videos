@@ -28,5 +28,26 @@
         "data": "2026-12-07"
       }
     ]
+  },
+  "https://imoplace.com.br/noticias/aquisicao-terreno-construcao-como-funciona-nec8dd0ad283d/": {
+    "tipo": "noticia",
+    "codigo": "aquisicao-terreno-construcao-como-funciona-nec8dd0ad283d",
+    "titulo": "como funciona aquisição de terreno e construção pela caixa",
+    "data": "2026-12-07",
+    "momento": "2026-12-07T20:50-03:00",
+    "video": "noticia-aquisicao-terreno-construcao-como-funciona-nec8dd0ad283d.mp4",
+    "musica": "losing-control-hartzmann-main-version-28400-02-21.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1526004302760117",
+        "data": "2026-12-07"
+      },
+      {
+        "rede": "instagram",
+        "id": "17992168766878707",
+        "data": "2026-12-07"
+      }
+    ]
   }
 }
