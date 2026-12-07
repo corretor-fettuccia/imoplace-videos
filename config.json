@@ -8,7 +8,10 @@
   "cor_destaque": "#F5B700",
   "cor_texto_destaque": "#FFFFFF",
   "cor_fundo_final": "auto",
-  "voz": "pt-BR-FranciscaNeural",
+  "vozes": [
+    "pt-BR-FranciscaNeural",
+    "pt-BR-AntonioNeural"
+  ],
   "velocidade_voz": "+5%",
   "max_fotos": 8,
   "dias_para_repetir": 30,

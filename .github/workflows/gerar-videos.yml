@@ -12,7 +12,7 @@ on:
         required: false
         default: "1"
       voz:
-        description: "Voz da narração (vazio = a do config.json; veja os nomes no workflow Testar vozes)"
+        description: "Voz da narração (vazio = sorteia entre Francisca e Antonio)"
         required: false
         default: ""
       registrar:
@@ -69,13 +69,25 @@ jobs:
           if [ "$REGISTRAR" = "true" ]; then args+=(--registrar); fi
           python gerar_videos.py "${args[@]}"
 
-      - name: Guardar vídeos para download
-        uses: actions/upload-artifact@v4
-        with:
-          name: videos
-          path: saida/
-          retention-days: 7
-          if-no-files-found: warn
+      - name: Colocar os vídeos em MP4 na página de downloads (sem zip)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          arquivos=(saida/*.mp4 saida/*.txt)
+          if [ ${#arquivos[@]} -eq 0 ]; then echo "Nenhum vídeo gerado."; exit 0; fi
+          if ! gh release view videos >/dev/null 2>&1; then
+            gh release create videos --target "$GITHUB_SHA" --title "Vídeos dos imóveis" \
+              --notes "Vídeos gerados automaticamente. Clique no .mp4 para baixar; o .txt tem a legenda do post."
+          fi
+          gh release upload videos "${arquivos[@]}" --clobber
+          base="https://github.com/${GITHUB_REPOSITORY}/releases/download/videos"
+          {
+            echo "## Vídeos gerados"
+            for f in saida/*.mp4; do n=$(basename "$f"); echo "- [$n]($base/$n) · [legenda]($base/${n%.mp4}-legenda.txt)"; done
+            echo ""
+            echo "Todos os vídeos: https://github.com/${GITHUB_REPOSITORY}/releases/tag/videos"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Preparar link público dos vídeos
         id: site

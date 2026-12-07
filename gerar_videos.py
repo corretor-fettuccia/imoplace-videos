@@ -10,6 +10,7 @@ Exemplos:
 
 import argparse
 import json
+import random
 import shutil
 import sys
 import tempfile
@@ -58,8 +59,10 @@ def gerar_um(imovel, fotos, config, saida, sem_voz=False):
             palavras = narracao.tempos_estimados(fala, 0.42 * len(fala.split()))
             dur_voz, arquivo_voz = palavras[-1]["fim"], None
         else:
+            voz = config.get("voz") or random.choice(config.get("vozes") or ["pt-BR-FranciscaNeural"])
+            print(f"  voz: {voz}")
             palavras, dur_voz = narracao.gerar_narracao(
-                fala, config.get("voz", "pt-BR-FranciscaNeural"), config.get("velocidade_voz", "+5%"), str(mp3))
+                fala, voz, config.get("velocidade_voz", "+5%"), str(mp3))
             arquivo_voz = str(mp3)
         palavras = textos.legenda_escrita(palavras, trocas_voz)
 
@@ -142,7 +145,7 @@ def main():
     ap.add_argument("--saida", default=str(RAIZ / "saida"))
     ap.add_argument("--demo", action="store_true", help="vídeo de teste com fotos fictícias")
     ap.add_argument("--sem-voz", action="store_true", help="não chama o Edge TTS (só para teste)")
-    ap.add_argument("--voz", help="voz do Edge TTS (ex.: pt-BR-AntonioNeural)")
+    ap.add_argument("--voz", help="força uma voz do Edge TTS (sem isso, sorteia entre as de 'vozes')")
     args = ap.parse_args()
 
     config = carregar_config()

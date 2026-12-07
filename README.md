@@ -17,7 +17,7 @@ lido, nada é alterado nele.
    imoplace.com.br, nome, WhatsApp, CRECI, "Simule seu financiamento" e o código.
 
 **Áudio:** a música toca sozinha no primeiro segundo. Depois entra a narração
-(Edge TTS, voz Francisca), que lê o título de SEO da página sem o "| ImoPlace",
+(Edge TTS, voz sorteada entre Francisca e Antonio), que lê o título de SEO da página sem o "| ImoPlace",
 e a música baixa para 20% do volume. A legenda aparece palavra por palavra,
 junto com a voz.
 
@@ -29,9 +29,10 @@ junto com a voz.
    - **Quantos vídeos gerar:** padrão 1.
    - **Registrar como feito:** marque para o imóvel não se repetir por 30 dias,
      a não ser que o preço mude.
-3. No fim da execução, baixe os vídeos em **Artifacts > videos**. Cada vídeo
-   vem com um arquivo `-legenda.txt`, com o texto pronto do post. Eles ficam
-   guardados por 7 dias.
+3. No fim da execução, o vídeo fica em MP4, sem zip, na página **Releases >
+   Vídeos dos imóveis** (`/releases/tag/videos`). O resumo da execução traz o
+   link direto de cada vídeo e do `-legenda.txt` com o texto do post. Se gerar
+   de novo o vídeo do mesmo imóvel, o arquivo é substituído.
 
 Para rodar sozinho todo dia, tire o `#` das linhas de `schedule` no arquivo
 `.github/workflows/gerar-videos.yml`. A execução agendada gera, registra e publica.
@@ -63,7 +64,7 @@ Em `config.json`:
 - `foto_corretor`: a foto do corretor no último quadro (padrão `assets/corretor.jpg`);
 - `pronuncia`: siglas que a narração lê por extenso, como POA → Porto Alegre;
 - `pronuncia_so_voz`: como a voz fala uma palavra sem mudar a escrita na tela (Imoplace → Imopleice);
-- `voz` e `velocidade_voz`: a voz da narração;
+- `vozes` e `velocidade_voz`: as vozes sorteadas na narração e a velocidade;
 - `max_fotos`, `dias_para_repetir` e `hashtags`.
 
 ## Testar outras vozes
@@ -74,8 +75,8 @@ velocidade). Baixe em **Artifacts > vozes**. O arquivo `LISTA-DE-VOZES.txt` traz
 os nomes.
 
 Para usar a voz escolhida, copie o nome dela para o campo **Voz** do
-**Run workflow** (só naquela execução) ou para `voz` no `config.json` (para
-sempre).
+**Run workflow** (só naquela execução) ou para a lista `vozes` no
+`config.json` (entra no sorteio).
 
 ## Músicas
 
