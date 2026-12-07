@@ -15,12 +15,18 @@ on:
         description: "Registrar como feito (não repete por 30 dias, salvo se o preço mudar)"
         type: boolean
         default: false
+      publicar:
+        description: "Publicar no Facebook e no Instagram (precisa das chaves da Meta nos Secrets)"
+        type: boolean
+        default: false
   # Para rodar sozinho todo dia, tire o # das duas linhas abaixo (12:00 UTC = 9h em Brasília).
   # schedule:
   #   - cron: "0 12 * * *"
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: gerar-videos
@@ -29,6 +35,8 @@ concurrency:
 jobs:
   gerar:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -48,7 +56,7 @@ jobs:
         env:
           URL: ${{ inputs.url }}
           LIMITE: ${{ inputs.limite || '1' }}
-          REGISTRAR: ${{ github.event_name == 'schedule' || inputs.registrar }}
+          REGISTRAR: ${{ github.event_name == 'schedule' || inputs.registrar || inputs.publicar }}
         run: |
           args=(--limite "$LIMITE")
           if [ -n "$URL" ]; then args+=(--url "$URL"); fi
@@ -63,10 +71,38 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
 
+      - name: Preparar link público dos vídeos
+        id: site
+        if: github.event_name == 'schedule' || inputs.publicar
+        run: |
+          mkdir -p site/v
+          cp saida/*.mp4 site/v/ 2>/dev/null || true
+          echo "tem_video=$(ls site/v/*.mp4 >/dev/null 2>&1 && echo sim || echo nao)" >> "$GITHUB_OUTPUT"
+
+      - name: Enviar para o GitHub Pages
+        if: steps.site.outputs.tem_video == 'sim'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Publicar no GitHub Pages
+        id: pages
+        if: steps.site.outputs.tem_video == 'sim'
+        uses: actions/deploy-pages@v4
+
+      - name: Publicar no Facebook e no Instagram
+        if: steps.site.outputs.tem_video == 'sim'
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          BASE_URL: ${{ steps.pages.outputs.page_url }}
+        run: python publicar.py --base-url "${BASE_URL%/}/v"
+
       - name: Salvar controle no repositório
-        if: github.event_name == 'schedule' || inputs.registrar
+        if: always() && (github.event_name == 'schedule' || inputs.registrar || inputs.publicar)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dados/
-          git diff --cached --quiet || (git commit -m "Registra vídeos gerados" && git push)
+          git diff --cached --quiet || (git commit -m "Registra vídeos gerados" && git pull --rebase -q && git push)

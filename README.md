@@ -32,7 +32,24 @@ junto com a voz.
    guardados por 7 dias.
 
 Para rodar sozinho todo dia, tire o `#` das linhas de `schedule` no arquivo
-`.github/workflows/gerar-videos.yml`.
+`.github/workflows/gerar-videos.yml`. A execução agendada gera, registra e publica.
+
+## Publicar no Facebook e no Instagram
+
+Com a opção **Publicar** marcada, o vídeo vai para um link público no GitHub
+Pages e é publicado na página do Facebook e como Reels no Instagram, com o
+texto da legenda. Precisa de duas configurações, feitas uma vez:
+
+1. **GitHub Pages:** em **Settings > Pages**, no campo **Source**, escolha
+   **GitHub Actions**.
+2. **Chaves da Meta:** em **Settings > Secrets and variables > Actions**, crie:
+   - `META_TOKEN`: token de longa duração da página Imoplace, com as permissões
+     `pages_manage_posts`, `pages_read_engagement`, `instagram_basic` e
+     `instagram_content_publish`;
+   - `FB_PAGE_ID`: o ID da página Imoplace no Facebook;
+   - `IG_USER_ID`: o ID da conta do Instagram ligada à página.
+
+Sem as chaves, a etapa de publicação só avisa e não publica nada.
 
 ## Ajustes
 
