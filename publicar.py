@@ -44,11 +44,31 @@ def esperar_link(url, minutos=6):
     return False
 
 
+def token_da_pagina(page_id, token):
+    """Para postar na Página, a Meta exige o token DA PÁGINA, não o do usuário/app.
+    Troca o META_TOKEN pelo token da Página; se não conseguir, usa o próprio META_TOKEN."""
+    try:
+        r = requests.get(f"{API}/{page_id}", timeout=60,
+                         params={"fields": "access_token", "access_token": token})
+    except requests.RequestException as e:
+        print(f"  Facebook: não consegui buscar o token da Página ({e}); usando o META_TOKEN")
+        return token
+    if r.ok and r.json().get("access_token"):
+        return r.json()["access_token"]
+    print(f"  Facebook: não consegui o token da Página ({erro_meta(r)}); usando o META_TOKEN")
+    return token
+
+
 def publicar_facebook(page_id, token, video_url, legenda):
     r = requests.post(f"{API_VIDEO}/{page_id}/videos", timeout=300, data={
         "file_url": video_url, "description": legenda, "access_token": token})
     if not r.ok:
-        raise RuntimeError(f"Facebook: {erro_meta(r)}")
+        msg = f"Facebook: {erro_meta(r)}"
+        if "permission" in msg.lower() or "(código 100)" in msg or "(código 200)" in msg:
+            msg += ("\n  Dica: no Meta Business Suite, atribua o usuário do token à Página com"
+                    " permissão de Conteúdo e gere o token com pages_manage_posts,"
+                    " pages_read_engagement e publish_video.")
+        raise RuntimeError(msg)
     return r.json().get("id")
 
 
@@ -103,6 +123,9 @@ def main():
         print("Sem META_TOKEN nos Secrets: nada foi publicado.")
         return 0
     redes = {r.strip() for r in args.redes.split(",") if r.strip()}
+    print(f"Publicando em: {', '.join(sorted(redes))}")
+
+    token_fb = token_da_pagina(page_id, token) if ("facebook" in redes and page_id) else token
 
     falhas = 0
     for video in sorted(Path(args.pasta).glob("*.mp4")):
@@ -116,7 +139,7 @@ def main():
             continue
         if "facebook" in redes and page_id:
             try:
-                id_post = publicar_facebook(page_id, token, url, legenda)
+                id_post = publicar_facebook(page_id, token_fb, url, legenda)
                 print(f"  Facebook: publicado ({id_post})")
                 anotar(video.name, "facebook", id_post)
             except Exception as e:

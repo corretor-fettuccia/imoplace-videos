@@ -23,6 +23,14 @@ on:
         description: "Publicar no Facebook e no Instagram (precisa das chaves da Meta nos Secrets)"
         type: boolean
         default: false
+      redes:
+        description: "Onde publicar (só vale se 'Publicar' estiver marcado)"
+        type: choice
+        options:
+          - Facebook e Instagram
+          - Só Facebook
+          - Só Instagram
+        default: Facebook e Instagram
   # Para rodar sozinho todo dia, tire o # das duas linhas abaixo (12:00 UTC = 9h em Brasília).
   # schedule:
   #   - cron: "0 12 * * *"
@@ -115,7 +123,14 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           BASE_URL: ${{ steps.pages.outputs.page_url }}
-        run: python publicar.py --base-url "${BASE_URL%/}/v"
+          REDES: ${{ inputs.redes || 'Facebook e Instagram' }}
+        run: |
+          case "$REDES" in
+            "Só Facebook") redes=facebook ;;
+            "Só Instagram") redes=instagram ;;
+            *) redes=facebook,instagram ;;
+          esac
+          python publicar.py --base-url "${BASE_URL%/}/v" --redes "$redes"
 
       - name: Salvar controle no repositório
         if: always() && (github.event_name == 'schedule' || inputs.registrar || inputs.publicar)
