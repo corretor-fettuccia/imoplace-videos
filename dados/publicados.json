@@ -49,5 +49,68 @@
         "data": "2026-12-07"
       }
     ]
+  },
+  "https://imoplace.com.br/noticias/capitulacao-do-bitcoin-quando-o-mercado-ja-nao-suporta-mais-n938a92dd9224/": {
+    "tipo": "noticia",
+    "codigo": "capitulacao-do-bitcoin-quando-o-mercado-ja-nao-suporta-mais-n938a92dd9224",
+    "titulo": "Capitulação do Bitcoin: quando o mercado já não suporta mais perder",
+    "data": "2026-12-08",
+    "momento": "2026-12-08T08:11-03:00",
+    "video": "noticia-capitulacao-do-bitcoin-quando-o-mercado-ja-nao-suporta-mais-n938a92dd9224.mp4",
+    "musica": "high-roller-stan-town-main-version-42409-02-09.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1528744595768398",
+        "data": "2026-12-08"
+      },
+      {
+        "rede": "instagram",
+        "id": "17921887740469501",
+        "data": "2026-12-08"
+      }
+    ]
+  },
+  "https://imoplace.com.br/noticias/lci-tesouro-direto-iof-credito-imobiliario-n8520eb53b555/": {
+    "tipo": "noticia",
+    "codigo": "lci-tesouro-direto-iof-credito-imobiliario-n8520eb53b555",
+    "titulo": "LCI e Tesouro Direto: o que muda com a proposta de IOF e como ela pode afetar o crédito imobiliário",
+    "data": "2026-12-08",
+    "momento": "2026-12-08T08:08-03:00",
+    "video": "noticia-lci-tesouro-direto-iof-credito-imobiliario-n8520eb53b555.mp4",
+    "musica": "limitless-desert-hartzmann-main-version-20855-02-28.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1629924222505854",
+        "data": "2026-12-08"
+      },
+      {
+        "rede": "instagram",
+        "id": "18051322079833589",
+        "data": "2026-12-08"
+      }
+    ]
+  },
+  "https://imoplace.com.br/noticias/mercado-alto-padrao-como-esta-em-tempos-de-crise-n35bf6eb183ce/": {
+    "tipo": "noticia",
+    "codigo": "mercado-alto-padrao-como-esta-em-tempos-de-crise-n35bf6eb183ce",
+    "titulo": "Mercado alto padrão como está em tempos de crise?",
+    "data": "2026-12-08",
+    "momento": "2026-12-08T08:10-03:00",
+    "video": "noticia-mercado-alto-padrao-como-esta-em-tempos-de-crise-n35bf6eb183ce.mp4",
+    "musica": "kontraa-water-afro-pop-music-445661.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1043421395030029",
+        "data": "2026-12-08"
+      },
+      {
+        "rede": "instagram",
+        "id": "18235592242332713",
+        "data": "2026-12-08"
+      }
+    ]
   }
 }
