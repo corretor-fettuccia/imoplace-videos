@@ -50,6 +50,27 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/audiencia-publica-plano-diretor-nova-santa-rita-n130f834062d2/": {
+    "tipo": "noticia",
+    "codigo": "audiencia-publica-plano-diretor-nova-santa-rita-n130f834062d2",
+    "titulo": "Nova Santa Rita debate a revisão do Plano Diretor nesta quarta-feira",
+    "data": "2026-12-08",
+    "momento": "2026-12-08T14:13-03:00",
+    "video": "noticia-audiencia-publica-plano-diretor-nova-santa-rita-n130f834062d2.mp4",
+    "musica": "imoplace-noticia-analise-96bpm.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1566748795334234",
+        "data": "2026-12-08"
+      },
+      {
+        "rede": "instagram",
+        "id": "18183625102446664",
+        "data": "2026-12-08"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/capitulacao-do-bitcoin-quando-o-mercado-ja-nao-suporta-mais-n938a92dd9224/": {
     "tipo": "noticia",
     "codigo": "capitulacao-do-bitcoin-quando-o-mercado-ja-nao-suporta-mais-n938a92dd9224",
