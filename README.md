@@ -26,7 +26,7 @@ de abertura, título palavra por palavra, capa que vira miniatura com a
 descrição em destaque, pergunta de gancho (o primeiro subtítulo `##` da
 matéria, se houver) e fechamento com o slogan "Os melhores negócios nascem de
 análises minuciosas. Se informe mais no Imoplace.", o logo e o site. Sem
-telefone: notícia é fonte de informação. Trilha da pasta `musicas/noticias/`
+telefone: notícia é fonte de informação. Trilha da pasta `musicas-noticias/`
 (estilo breaking news; vazia = músicas gerais) e narração Edge TTS.
 
 **Legendas:** curtas, sem avisos. Imóvel: título, dados, link e hashtags de
@@ -138,7 +138,7 @@ Para usar a voz escolhida, copie o nome dela para o campo **Voz** do
 
 ## Músicas
 
-Coloque arquivos `.mp3` na pasta `musicas/` (imóveis) e em `musicas/noticias/`
+Coloque arquivos `.mp3` na pasta `musicas/` (imóveis) e em `musicas-noticias/`
 (notícias, estilo breaking news), só com músicas liberadas para uso
 comercial (por exemplo, da biblioteca gratuita do Pixabay). O script sorteia
 uma por vídeo, sem repetir as últimas. Sem nenhuma música, o vídeo sai só

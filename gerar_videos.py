@@ -131,7 +131,7 @@ def rodar_agenda(config, saida, limite, registrar, sem_voz=False):
                     if not capa:
                         print("  capa não baixou, pulando")
                         continue
-                    musica = controle.sortear_musica(controle.PASTA_MUSICAS / "noticias")
+                    musica = controle.sortear_musica(controle.PASTA_MUSICAS_NOTICIAS)
                     print(f"  música: {musica.name if musica else 'nenhuma'}")
                     arquivo = noticia.gerar(item, capa[0], config, saida, musica=musica, sem_voz=sem_voz, voz=_voz(config))
                     if registrar:

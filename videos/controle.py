@@ -9,6 +9,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 PUBLICADOS = RAIZ / "dados" / "publicados.json"
 MUSICAS_USADAS = RAIZ / "dados" / "musicas.json"
 PASTA_MUSICAS = RAIZ / "musicas"
+PASTA_MUSICAS_NOTICIAS = RAIZ / "musicas-noticias"
 EXTENSOES_AUDIO = {".mp3", ".m4a", ".aac", ".wav", ".ogg"}
 
 
@@ -81,7 +82,7 @@ def registrar_noticia(artigo, arquivo_video, musica):
 
 def sortear_musica(pasta=None):
     """Sorteia uma música da pasta, evitando as usadas nos últimos vídeos.
-    Notícias usam musicas/noticias/ (estilo breaking news); pasta vazia = músicas gerais."""
+    Notícias usam musicas-noticias/ (estilo breaking news); pasta vazia = músicas gerais."""
     pasta = pasta or PASTA_MUSICAS
     musicas = sorted(p for p in pasta.iterdir() if p.suffix.lower() in EXTENSOES_AUDIO) \
         if pasta.exists() else []
