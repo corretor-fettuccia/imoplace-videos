@@ -92,6 +92,27 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/casa-com-platibanda-ou-telhado-aparente-nd62696d51870/": {
+    "tipo": "noticia",
+    "codigo": "casa-com-platibanda-ou-telhado-aparente-nd62696d51870",
+    "titulo": "Casa com platibanda ou telhado aparente?",
+    "data": "2026-12-08",
+    "momento": "2026-12-08T17:02-03:00",
+    "video": "noticia-casa-com-platibanda-ou-telhado-aparente-nd62696d51870.mp4",
+    "musica": "imoplace-noticia-manchete-108bpm.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1680089727248858",
+        "data": "2026-12-08"
+      },
+      {
+        "rede": "instagram",
+        "id": "18377780377214731",
+        "data": "2026-12-08"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/lci-tesouro-direto-iof-credito-imobiliario-n8520eb53b555/": {
     "tipo": "noticia",
     "codigo": "lci-tesouro-direto-iof-credito-imobiliario-n8520eb53b555",
