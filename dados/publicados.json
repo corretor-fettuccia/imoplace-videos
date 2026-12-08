@@ -29,6 +29,28 @@
       }
     ]
   },
+  "https://imoplace.com.br/imoveis/sobrado-671m2-total-330m2-privativo-nova-santa-rita-1012/": {
+    "tipo": "imovel",
+    "codigo": "1012",
+    "titulo": "Sobrado à Venda Centro Nova Santa Rita | 3 Dormitórios e Suíte | ImoPlace",
+    "preco": "R$ 1.300.000",
+    "data": "2026-12-08",
+    "momento": "2026-12-08T19:37-03:00",
+    "video": "imovel-1012.mp4",
+    "musica": "kontraa-water-afro-pop-music-445661.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1161942453243539",
+        "data": "2026-12-08"
+      },
+      {
+        "rede": "instagram",
+        "id": "18003190839029601",
+        "data": "2026-12-08"
+      }
+    ]
+  },
   "https://imoplace.com.br/imoveis/terreno-484m2-canoas-niteroi-1047/": {
     "tipo": "imovel",
     "codigo": "1047",
