@@ -112,5 +112,26 @@
         "data": "2026-12-08"
       }
     ]
+  },
+  "https://imoplace.com.br/noticias/pdf-a-assinatura-icp-brasil-registro-de-imoveis-nc1c2ee76dcc7/": {
+    "tipo": "noticia",
+    "codigo": "pdf-a-assinatura-icp-brasil-registro-de-imoveis-nc1c2ee76dcc7",
+    "titulo": "Registro eletrônico PDF/A e assinaturas ICP-Brasil corrompidas: o que fazer?",
+    "data": "2026-12-08",
+    "momento": "2026-12-08T11:12-03:00",
+    "video": "noticia-pdf-a-assinatura-icp-brasil-registro-de-imoveis-nc1c2ee76dcc7.mp4",
+    "musica": "losing-control-hartzmann-main-version-28400-02-21.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "2502598223842126",
+        "data": "2026-12-08"
+      },
+      {
+        "rede": "instagram",
+        "id": "18278541490306896",
+        "data": "2026-12-08"
+      }
+    ]
   }
 }
