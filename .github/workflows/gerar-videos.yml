@@ -36,11 +36,11 @@ on:
           - YouTube e TikTok
         default: Todas
   # 5.0.0: automático. O site avisa quando termina de publicar (repository_dispatch) e, para os
-  # agendados, confere a cada 30 minutos. Só entra o que tem "Gerar vídeo" marcado no CORE.
+  # agendados, confere a cada 30 minutos, em horário redondo (hh:00 e hh:30). Só entra o que tem "Gerar vídeo" marcado no CORE.
   repository_dispatch:
     types: [imoplace-publicado]
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "0,30 * * * *"
 
 permissions:
   contents: write
