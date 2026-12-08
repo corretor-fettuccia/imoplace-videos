@@ -29,6 +29,17 @@
       }
     ]
   },
+  "https://imoplace.com.br/imoveis/terreno-484m2-canoas-niteroi-1047/": {
+    "tipo": "imovel",
+    "codigo": "1047",
+    "titulo": "Terreno Regularizado 484m² à Venda no Bairro Niterói Canoas | ImoPlace",
+    "preco": "R$ 210.000",
+    "data": "2026-12-08",
+    "momento": "2026-12-08T18:16-03:00",
+    "video": "imovel-1047.mp4",
+    "musica": "losing-control-hartzmann-main-version-28400-02-21.mp3",
+    "redes": []
+  },
   "https://imoplace.com.br/noticias/aquisicao-terreno-construcao-como-funciona-nec8dd0ad283d/": {
     "tipo": "noticia",
     "codigo": "aquisicao-terreno-construcao-como-funciona-nec8dd0ad283d",
