@@ -113,6 +113,27 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/mercado-de-veiculos-em-queda-impacto-nos-imoveis-n149c154ae5ef/": {
+    "tipo": "noticia",
+    "codigo": "mercado-de-veiculos-em-queda-impacto-nos-imoveis-n149c154ae5ef",
+    "titulo": "O mercado de veículos está derretendo. Como isso pode afetar os imóveis?",
+    "data": "2026-12-08",
+    "momento": "2026-12-08T13:31-03:00",
+    "video": "noticia-mercado-de-veiculos-em-queda-impacto-nos-imoveis-n149c154ae5ef.mp4",
+    "musica": "imoplace-noticia-boletim-100bpm.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1169134055526308",
+        "data": "2026-12-08"
+      },
+      {
+        "rede": "instagram",
+        "id": "18381298504243856",
+        "data": "2026-12-08"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/pdf-a-assinatura-icp-brasil-registro-de-imoveis-nc1c2ee76dcc7/": {
     "tipo": "noticia",
     "codigo": "pdf-a-assinatura-icp-brasil-registro-de-imoveis-nc1c2ee76dcc7",
