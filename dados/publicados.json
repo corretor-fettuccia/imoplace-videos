@@ -1,4 +1,31 @@
 {
+  "https://imoplace.com.br/imoveis/mahara-apartamento-de-2-dormitorios-com-sacada-e-vaga-cobert-1068/": {
+    "tipo": "imovel",
+    "codigo": "1068",
+    "titulo": "Mahara | Apartamento de 2 dormitórios no Fátima, Canoas | ImoPlace",
+    "preco": "R$ 200.000",
+    "data": "2026-12-09",
+    "momento": "2026-12-09T20:15-03:00",
+    "video": "imovel-1068.mp4",
+    "musica": "limitless-desert-hartzmann-main-version-20855-02-28.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1689624726244869",
+        "data": "2026-12-09"
+      },
+      {
+        "rede": "instagram",
+        "id": "18175646842466429",
+        "data": "2026-12-09"
+      },
+      {
+        "rede": "youtube",
+        "id": "Cussr6Ukedg",
+        "data": "2026-12-09"
+      }
+    ]
+  },
   "https://imoplace.com.br/imoveis/mahara3ae-1014/": {
     "codigo": "1014",
     "titulo": "Mahara | Apartamento de 2 dormitórios no Fátima, Canoas | ImoPlace",
