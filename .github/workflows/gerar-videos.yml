@@ -124,11 +124,13 @@ jobs:
         id: site
         if: steps.agenda.outputs.tem == 'sim' && (github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || inputs.publicar)
         run: |
-          mkdir -p site/v site/conectar site/termos
+          mkdir -p site/v site/conectar site/termos site/privacidade
           cp saida/*.mp4 site/v/ 2>/dev/null || true
           cp pagina/conectar.html site/conectar/index.html
           cp pagina/termos.html site/termos/index.html
           cp pagina/tiktok*.txt site/ 2>/dev/null || true
+          cp pagina/privacidade.html site/privacidade/index.html
+          cp pagina/index.html site/index.html
           echo "tem_video=$(ls site/v/*.mp4 >/dev/null 2>&1 && echo sim || echo nao)" >> "$GITHUB_OUTPUT"
 
       - name: Enviar para o GitHub Pages
