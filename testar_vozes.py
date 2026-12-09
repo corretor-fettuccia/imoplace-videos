@@ -11,11 +11,18 @@ from pathlib import Path
 
 import edge_tts
 
+from gerar_videos import carregar_config
+from videos import textos
+
 TEXTO_PADRAO = ("Apartamento mobiliado com 2 dormitórios, no bairro Petrópolis, em Porto Alegre. "
                 "Por 250 mil reais. Veja no Imopleice.")
 
 
 async def principal(args):
+    config = carregar_config()
+    original = args.texto
+    args.texto = textos.so_voz(textos.para_fala(original, config.get("pronuncia")), config.get("pronuncia_so_voz"))
+    print(f"texto falado: {args.texto}")
     vozes = [v for v in await edge_tts.list_voices() if v["Locale"].lower().startswith(args.idioma.lower())]
     pasta = Path(args.saida)
     pasta.mkdir(parents=True, exist_ok=True)
@@ -31,6 +38,8 @@ async def principal(args):
         genero = "feminina" if v.get("Gender") == "Female" else "masculina"
         linhas.append(f"{nome}  ({genero}, {v['Locale']})")
         print(f"{nome}: ok")
+    (pasta / "TEXTO-FALADO.txt").write_text(
+        f"Você escreveu:\n{original}\n\nA voz leu (com o pronuncia.txt):\n{args.texto}\n", encoding="utf-8")
     (pasta / "LISTA-DE-VOZES.txt").write_text(
         "Para usar uma voz, copie o nome para o campo \"voz\" do config.json\n"
         "ou para o campo \"Voz\" do Run workflow.\n\n" + "\n".join(linhas) + "\n", encoding="utf-8")

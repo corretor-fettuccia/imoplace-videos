@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       texto:
-        description: "Texto da amostra (vazio = texto de exemplo de um imóvel)"
+        description: "Frase para ouvir, já com o pronuncia.txt (vazio = exemplo de um imóvel)"
         required: false
         default: ""
       idioma:
