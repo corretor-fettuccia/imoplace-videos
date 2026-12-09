@@ -1,9 +1,23 @@
 """Gera um MP3 por voz com cada palavra do pronuncia.txt falada antes e depois da troca."""
 
+import time
 from pathlib import Path
 
+import edge_tts
+
 from gerar_videos import carregar_config
-from videos import narracao
+
+
+def falar(texto, voz, velocidade, destino, tentativas=4):
+    for n in range(1, tentativas + 1):
+        try:
+            edge_tts.Communicate(texto, voz, rate=velocidade).save_sync(str(destino))
+            return
+        except Exception as erro:  # o Edge TTS às vezes fecha a conexão
+            print(f"{voz}: tentativa {n} falhou ({erro})")
+            if n == tentativas:
+                raise
+            time.sleep(15 * n)
 
 
 def main():
@@ -20,8 +34,8 @@ def main():
     (pasta / "LISTA.txt").write_text("\n".join(lista) + "\n", encoding="utf-8")
     for voz in config["vozes"]:
         destino = pasta / f"{voz}.mp3"
-        _, dur = narracao.gerar_narracao("\n".join(falas), voz, config.get("velocidade_voz", "+5%"), str(destino))
-        print(f"{destino}: {dur:.0f} s")
+        falar("\n".join(falas), voz, config.get("velocidade_voz", "+5%"), destino)
+        print(f"{destino}: ok")
 
 
 if __name__ == "__main__":
