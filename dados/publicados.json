@@ -14,6 +14,38 @@
       }
     ]
   },
+  "https://imoplace.com.br/imoveis/novo-imovel-1007/": {
+    "tipo": "imovel",
+    "codigo": "1007",
+    "titulo": "Varandas Trend Living Canoas |a partir de R$ 3.900/mês | ImoPlace",
+    "preco": "R$ 503.000",
+    "data": "2026-12-09",
+    "momento": "2026-12-08T23:21-03:00",
+    "video": "imovel-1007.mp4",
+    "musica": "high-roller-stan-town-main-version-42409-02-09.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1600301752116135",
+        "data": "2026-12-09"
+      },
+      {
+        "rede": "instagram",
+        "id": "18138592793507764",
+        "data": "2026-12-09"
+      },
+      {
+        "rede": "youtube",
+        "id": "j9fKL1OT9vs",
+        "data": "2026-12-09"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7717123272573044756",
+        "data": "2026-12-09"
+      }
+    ]
+  },
   "https://imoplace.com.br/imoveis/reservas-do-lago-sobrado-4-suites-vaga-carro-eletrico-nsr-1011": {
     "codigo": "1011",
     "titulo": "Reservas do Lago | Sobrado com 4 Suítes em Nova Santa Rita | ImoPlace",
