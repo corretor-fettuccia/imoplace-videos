@@ -83,6 +83,17 @@
       }
     ]
   },
+  "https://imoplace.com.br/imoveis/terreno-407-m2-centro-canoas-1067/": {
+    "tipo": "imovel",
+    "codigo": "1067",
+    "titulo": "Terreno 407 m² no Centro de Canoas, 11m x 37m | ImoPlace",
+    "preco": "R$ 740.000",
+    "data": "2026-12-09",
+    "momento": "2026-12-09T09:28-03:00",
+    "video": "imovel-1067.mp4",
+    "musica": "limitless-desert-hartzmann-main-version-20855-02-28.mp3",
+    "redes": []
+  },
   "https://imoplace.com.br/imoveis/terreno-484m2-canoas-niteroi-1047/": {
     "tipo": "imovel",
     "codigo": "1047",
