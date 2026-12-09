@@ -30,7 +30,7 @@ class Pronuncia(unittest.TestCase):
         self.assertEqual(falar("Sala Comercial 42m² Auxiliadora POA | Ed. Time Tower | ImoPlace", "R$ 250.000"),
                          "Sala Comercial 42 metros quadrados Auxiliadora Porto Alegre, Edifício Taime Táuer. "
                          "Por 250 mil reais. Veja no Imopleice.")
-        self.assertIn("R$ 719 por mês êmi, cê, êmi, vê",
+        self.assertIn("R$ 719 por mês Minha Casa Minha Vida",
                       falar("Las Palmas Canoas | Apartamentos a partir de R$ 719/mês MCMV | ImoPlace"))
         self.assertIn("Terreno 10 por 20 a 650 metros da BR-386",
                       falar("Terreno 10x20 a 650m da BR-386 em Nova Santa Rita-RS| 70mil | ImoPlace"))
@@ -44,9 +44,9 @@ class Pronuncia(unittest.TestCase):
         self.assertAlmostEqual(ps[1]["fim"], ps[2]["inicio"])
 
     def test_sigla_com_virgula(self):
-        fala = textos.so_voz("O SFH vai acabar? Entenda o MCMV.", VOZ)
-        self.assertEqual(fala, "O éssi, éfi, agá vai acabar? Entenda o êmi, cê, êmi, vê.")
-        self.assertEqual(tela(fala), "O SFH vai acabar? Entenda o MCMV.")
+        fala = textos.so_voz("O SFH vai acabar? Entenda o ITBI.", VOZ)
+        self.assertEqual(fala, "O éssi, éfi, agá vai acabar? Entenda o i, tê, bê, i.")
+        self.assertEqual(tela(fala), "O SFH vai acabar? Entenda o ITBI.")
 
     def test_so_palavra_inteira(self):
         self.assertEqual(textos.para_fala("Apartamento Dormitório CURSO", EXTENSO), "Apartamento Dormitório CURSO")

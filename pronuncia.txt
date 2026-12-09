@@ -12,8 +12,8 @@
 Imoplace = Imopleice
 
 # Siglas: letra por letra, com vírgula entre as letras (a vírgula dá o tom da sigla)
+# Exceção: MCMV é lido "Minha Casa Minha Vida" (está na outra parte do arquivo)
 SFH = éssi, éfi, agá
-MCMV = êmi, cê, êmi, vê
 FGTS = éfi, gê, tê, éssi
 ITBI = i, tê, bê, i
 IOF = i, ó, éfi
@@ -46,6 +46,7 @@ m² = metros quadrados
 POA = Porto Alegre
 RS = Rio Grande do Sul
 NSR = Nova Santa Rita
+MCMV = Minha Casa Minha Vida
 Apto = apartamento
 Aptos = apartamentos
 Apart = apartamento
