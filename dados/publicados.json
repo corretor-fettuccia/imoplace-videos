@@ -14,6 +14,38 @@
       }
     ]
   },
+  "https://imoplace.com.br/imoveis/mezzano-canoas-2-dormitorios-centro-elevador-duplo-rooftop-1021/": {
+    "tipo": "imovel",
+    "codigo": "1021",
+    "titulo": "Mezzano Domingos Martins | 2 dormitórios em Canoas | ImoPlace",
+    "preco": "R$ 500.000",
+    "data": "2026-12-09",
+    "momento": "2026-12-09T17:25-03:00",
+    "video": "imovel-1021.mp4",
+    "musica": "losing-control-hartzmann-main-version-28400-02-21.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1494167935985470",
+        "data": "2026-12-09"
+      },
+      {
+        "rede": "instagram",
+        "id": "18103356164655962",
+        "data": "2026-12-09"
+      },
+      {
+        "rede": "youtube",
+        "id": "8bRfr5x0iVU",
+        "data": "2026-12-09"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7717401213557344264",
+        "data": "2026-12-09"
+      }
+    ]
+  },
   "https://imoplace.com.br/imoveis/novo-imovel-1007/": {
     "tipo": "imovel",
     "codigo": "1007",
@@ -80,6 +112,38 @@
         "rede": "instagram",
         "id": "18003190839029601",
         "data": "2026-12-08"
+      }
+    ]
+  },
+  "https://imoplace.com.br/imoveis/sobrado-suite-piscina-vaga-park-shopping-canoas-1015/": {
+    "tipo": "imovel",
+    "codigo": "1015",
+    "titulo": "Sobrado com piscina aquecida em Estância Velha, Canoas | ImoPlace",
+    "preco": "R$ 1.970.000",
+    "data": "2026-12-09",
+    "momento": "2026-12-09T17:25-03:00",
+    "video": "imovel-1015.mp4",
+    "musica": "high-roller-stan-town-main-version-42409-02-09.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1178699308079504",
+        "data": "2026-12-09"
+      },
+      {
+        "rede": "instagram",
+        "id": "17964224196011610",
+        "data": "2026-12-09"
+      },
+      {
+        "rede": "youtube",
+        "id": "V3JacOeZZ8Q",
+        "data": "2026-12-09"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7717402980185786376",
+        "data": "2026-12-09"
       }
     ]
   },
@@ -186,6 +250,37 @@
         "rede": "instagram",
         "id": "18377780377214731",
         "data": "2026-12-08"
+      }
+    ]
+  },
+  "https://imoplace.com.br/noticias/isencao-itbi-canoas-n41d363232e45/": {
+    "tipo": "noticia",
+    "codigo": "isencao-itbi-canoas-n41d363232e45",
+    "titulo": "Isenção do ITBI em Canoas - Como funciona?",
+    "data": "2026-12-09",
+    "momento": "2026-12-09T17:24-03:00",
+    "video": "noticia-isencao-itbi-canoas-n41d363232e45.mp4",
+    "musica": "music-40s-continua.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1696792775412263",
+        "data": "2026-12-09"
+      },
+      {
+        "rede": "instagram",
+        "id": "18114661952525511",
+        "data": "2026-12-09"
+      },
+      {
+        "rede": "youtube",
+        "id": "PpSTdk_BoHo",
+        "data": "2026-12-09"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7717403759059601416",
+        "data": "2026-12-09"
       }
     ]
   },
