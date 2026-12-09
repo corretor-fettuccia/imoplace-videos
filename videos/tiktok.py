@@ -1,10 +1,13 @@
-"""Envio de vídeos para o TikTok como RASCUNHO (Content Posting API, caixa de entrada).
+"""Envio de vídeos para o TikTok (Content Posting API).
 
-O vídeo chega nas notificações do app do TikTok; lá você coloca a legenda (o texto
-do -legenda.txt), escolhe uma música do TikTok se quiser e publica.
+1) Tenta a PUBLICAÇÃO DIRETA, com a legenda (texto do -legenda.txt). Precisa do
+   escopo video.publish. Enquanto o app não for aprovado pelo TikTok, o vídeo sai
+   privado e só funciona se a conta estiver no modo privado.
+2) Se a publicação direta não for permitida, envia como RASCUNHO (caixa de
+   entrada do app do TikTok); aí a legenda é colada à mão.
 
 Secrets: TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET e TIKTOK_REFRESH_TOKEN (gerado
-na página de conexão; vale 1 ano). Escopo do app: video.upload.
+na página de conexão; vale 1 ano). Opcional: TIKTOK_MODO=rascunho força o rascunho.
 """
 
 import os
@@ -13,7 +16,8 @@ import time
 import requests
 
 API = "https://open.tiktokapis.com/v2"
-ESCOPO = "user.info.basic,video.upload"
+ESCOPO = "user.info.basic,video.publish,video.upload"
+LIMITE_LEGENDA = 2200
 MB = 1024 * 1024
 
 
@@ -52,23 +56,68 @@ def _erro(resp, r):
     return f"{e.get('message') or r.text[:200]} ({e.get('code') or r.status_code})"
 
 
+class DiretoNaoPermitido(Exception):
+    """A publicação direta não está liberada (escopo ou app ainda sem aprovação)."""
+
+
+def _ok(resp, r):
+    return r.ok and (resp.get("error") or {}).get("code", "ok") == "ok"
+
+
+def _privacidade(cab):
+    r = requests.post(f"{API}/post/publish/creator_info/query/", headers=cab, timeout=60)
+    resp = r.json() if r.content else {}
+    if not _ok(resp, r):
+        raise DiretoNaoPermitido(f"TikTok (dados da conta): {_erro(resp, r)}")
+    opcoes = (resp.get("data") or {}).get("privacy_level_options") or []
+    for nivel in ("PUBLIC_TO_EVERYONE", "FOLLOWER_OF_CREATOR", "MUTUAL_FOLLOW_FRIENDS", "SELF_ONLY"):
+        if nivel in opcoes:
+            return nivel
+    raise DiretoNaoPermitido("TikTok: a conta não informou opções de privacidade")
+
+
+def _partes(tamanho):
+    if tamanho <= 64 * MB:
+        return tamanho, 1
+    pedaco = 10 * MB
+    return pedaco, tamanho // pedaco  # o último pedaço leva o resto
+
+
+def _iniciar(cab, caminho_video, legenda):
+    """Abre o envio: direto com legenda, ou rascunho. Devolve (publish_id, upload_url, modo)."""
+    tamanho = caminho_video.stat().st_size
+    pedaco, partes = _partes(tamanho)
+    fonte = {"source": "FILE_UPLOAD", "video_size": tamanho,
+             "chunk_size": pedaco, "total_chunk_count": partes}
+    if os.environ.get("TIKTOK_MODO", "").strip().lower() != "rascunho":
+        try:
+            info = {"title": (legenda or "").strip()[:LIMITE_LEGENDA],
+                    "privacy_level": _privacidade(cab),
+                    "disable_comment": False, "disable_duet": False, "disable_stitch": False}
+            r = requests.post(f"{API}/post/publish/video/init/", headers=cab, timeout=60,
+                              json={"post_info": info, "source_info": fonte})
+            resp = r.json() if r.content else {}
+            if not _ok(resp, r):
+                raise DiretoNaoPermitido(f"TikTok (publicação direta): {_erro(resp, r)}")
+            return resp["data"]["publish_id"], resp["data"]["upload_url"], "direto"
+        except DiretoNaoPermitido as e:
+            print(f"  {e}")
+            print("  TikTok: publicação direta não liberada; enviando como rascunho")
+    r = requests.post(f"{API}/post/publish/inbox/video/init/", headers=cab, timeout=60,
+                      json={"source_info": fonte})
+    resp = r.json() if r.content else {}
+    if not _ok(resp, r):
+        raise RuntimeError(f"TikTok (início do envio): {_erro(resp, r)}")
+    return resp["data"]["publish_id"], resp["data"]["upload_url"], "rascunho"
+
+
 def publicar(caminho_video, legenda=""):
     token = _access_token()
     tamanho = caminho_video.stat().st_size
-    if tamanho <= 64 * MB:
-        pedaco, partes = tamanho, 1
-    else:
-        pedaco = 10 * MB
-        partes = tamanho // pedaco  # o último pedaço leva o resto
+    pedaco, partes = _partes(tamanho)
     cab = {"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8"}
-    r = requests.post(f"{API}/post/publish/inbox/video/init/", headers=cab, timeout=60, json={
-        "source_info": {"source": "FILE_UPLOAD", "video_size": tamanho,
-                        "chunk_size": pedaco, "total_chunk_count": partes}})
-    resp = r.json() if r.content else {}
-    if not r.ok or (resp.get("error") or {}).get("code", "ok") != "ok":
-        raise RuntimeError(f"TikTok (início do envio): {_erro(resp, r)}")
-    publish_id = resp["data"]["publish_id"]
-    upload_url = resp["data"]["upload_url"]
+    publish_id, upload_url, modo = _iniciar(cab, caminho_video, legenda)
+    print(f"  TikTok: modo {modo}")
 
     with open(caminho_video, "rb") as f:
         for i in range(partes):
@@ -92,5 +141,5 @@ def publicar(caminho_video, legenda=""):
         if status == "FAILED":
             raise RuntimeError(f"TikTok (processamento): {dados.get('fail_reason')}")
         time.sleep(10)
-    print("  TikTok: enviado, mas ainda processando; confira as notificações do app em alguns minutos")
+    print("  TikTok: enviado, mas ainda processando; confira o app em alguns minutos")
     return publish_id

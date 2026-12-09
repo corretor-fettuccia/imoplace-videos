@@ -170,7 +170,7 @@ def main():
         if "youtube" in ativas:
             tarefas.append(("youtube", "YouTube", lambda: youtube.publicar(video, legenda)))
         if "tiktok" in ativas:
-            tarefas.append(("tiktok", "TikTok (rascunho)", lambda: tiktok.publicar(video, legenda)))
+            tarefas.append(("tiktok", "TikTok", lambda: tiktok.publicar(video, legenda)))
         for rede, nome, fazer in tarefas:
             try:
                 id_post = fazer()

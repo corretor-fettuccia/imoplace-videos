@@ -58,7 +58,7 @@ Endereço de retorno para cadastrar no Google e no TikTok: <code id="volta-url">
 <script>
   const VOLTA = location.origin + location.pathname;
   const ESCOPO_YT = "https://www.googleapis.com/auth/youtube.upload";
-  const ESCOPO_TT = "user.info.basic,video.upload";
+  const ESCOPO_TT = "user.info.basic,video.publish,video.upload";
   document.getElementById("volta-url").textContent = VOLTA;
   const $ = id => document.getElementById(id);
 
