@@ -199,6 +199,16 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/mcmv-subsidio-imovel-ne0e351e35ef6/": {
+    "tipo": "noticia",
+    "codigo": "mcmv-subsidio-imovel-ne0e351e35ef6",
+    "titulo": "Minha Casa Minha Vida",
+    "data": "2026-12-09",
+    "momento": "2026-12-09T07:58-03:00",
+    "video": "noticia-mcmv-subsidio-imovel-ne0e351e35ef6.mp4",
+    "musica": "imoplace-noticia-manchete-108bpm.mp3",
+    "redes": []
+  },
   "https://imoplace.com.br/noticias/mercado-alto-padrao-como-esta-em-tempos-de-crise-n35bf6eb183ce/": {
     "tipo": "noticia",
     "codigo": "mercado-alto-padrao-como-esta-em-tempos-de-crise-n35bf6eb183ce",
