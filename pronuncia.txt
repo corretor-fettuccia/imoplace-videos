@@ -11,12 +11,18 @@
 
 Imoplace = Imopleice
 
-# Siglas soletradas
-FGTS = éfe gê tê ésse
-ITBI = i tê bê i
-IOF = i ó éfe
-LCI = éle cê i
-MRV = eme érre vê
+# Siglas: letra por letra, com vírgula entre as letras (a vírgula dá o tom da sigla)
+SFH = éssi, éfi, agá
+MCMV = êmi, cê, êmi, vê
+FGTS = éfi, gê, tê, éssi
+ITBI = i, tê, bê, i
+IOF = i, ó, éfi
+LCI = éli, cê, i
+CBS = cê, bê, éssi
+IBS = i, bê, éssi
+TR = tê, érri
+EUA = ê, u, á
+MRV = êmi, érri, vê
 
 # Nomes em inglês
 LINQ Your Place = Linc Iór Pleice
@@ -40,9 +46,6 @@ m² = metros quadrados
 POA = Porto Alegre
 RS = Rio Grande do Sul
 NSR = Nova Santa Rita
-MCMV = Minha Casa Minha Vida
-SFH = Sistema Financeiro da Habitação
-EUA = Estados Unidos
 Apto = apartamento
 Aptos = apartamentos
 Apart = apartamento
