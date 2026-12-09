@@ -29,6 +29,7 @@ jobs:
           mkdir -p site/conectar site/termos
           cp pagina/conectar.html site/conectar/index.html
           cp pagina/termos.html site/termos/index.html
+          cp pagina/tiktok*.txt site/ 2>/dev/null || true
 
       - uses: actions/upload-pages-artifact@v3
         with:

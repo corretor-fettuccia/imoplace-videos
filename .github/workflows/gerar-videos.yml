@@ -128,6 +128,7 @@ jobs:
           cp saida/*.mp4 site/v/ 2>/dev/null || true
           cp pagina/conectar.html site/conectar/index.html
           cp pagina/termos.html site/termos/index.html
+          cp pagina/tiktok*.txt site/ 2>/dev/null || true
           echo "tem_video=$(ls site/v/*.mp4 >/dev/null 2>&1 && echo sim || echo nao)" >> "$GITHUB_OUTPUT"
 
       - name: Enviar para o GitHub Pages
