@@ -37,15 +37,15 @@ class Pronuncia(unittest.TestCase):
         self.assertIn("Terreno 1.909 metros quadrados", falar("Terreno 1.909 m² à Venda"))
 
     def test_tela_mantem_a_escrita(self):
-        self.assertEqual(tela("Edifício Taime Táuer. Posso usar o éfi, gê, tê, éssi?"),
+        self.assertEqual(tela("Edifício Taime Táuer. Posso usar o éfi, gê, tê, éssí?"),
                          "Edifício Time Tower. Posso usar o FGTS?")
-        ps = textos.legenda_escrita(narracao.tempos_estimados("o éfi, gê, tê, éssi hoje", 10), VOZ)
+        ps = textos.legenda_escrita(narracao.tempos_estimados("o éfi, gê, tê, éssí hoje", 10), VOZ)
         self.assertEqual([p["texto"] for p in ps], ["o", "FGTS", "hoje"])
         self.assertAlmostEqual(ps[1]["fim"], ps[2]["inicio"])
 
     def test_sigla_com_virgula(self):
         fala = textos.so_voz("O SFH vai acabar? Entenda o ITBI.", VOZ)
-        self.assertEqual(fala, "O éssi, éfi, agá vai acabar? Entenda o i, tê, bê, i.")
+        self.assertEqual(fala, "O éssi, éfi, agá vai acabar? Entenda o hí, tê, bê, hí.")
         self.assertEqual(tela(fala), "O SFH vai acabar? Entenda o ITBI.")
 
     def test_so_palavra_inteira(self):
