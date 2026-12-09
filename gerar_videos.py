@@ -24,7 +24,11 @@ MAX_FOTOS_PADRAO = 8
 
 
 def carregar_config():
-    return json.loads((RAIZ / "config.json").read_text(encoding="utf-8"))
+    config = json.loads((RAIZ / "config.json").read_text(encoding="utf-8"))
+    arquivo = RAIZ / "pronuncia.txt"
+    if arquivo.exists():
+        config["pronuncia"], config["pronuncia_so_voz"] = textos.ler_pronuncia(arquivo)
+    return config
 
 
 def baixar_fotos(urls, pasta, maximo):

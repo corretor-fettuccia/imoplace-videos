@@ -1,0 +1,56 @@
+# BIBLIOTECA DE PRONÚNCIA DOS VÍDEOS
+#
+# Uma correspondência por linha:   palavra escrita = como a voz deve falar
+# Para acrescentar, escreva uma linha nova. Para desligar, apague a linha
+# ou coloque # no começo dela.
+
+
+[SÓ NA VOZ]
+# A voz fala do jeito da direita e a tela continua mostrando a palavra escrita.
+# Use para nomes, palavras em inglês e siglas soletradas.
+
+Imoplace = Imopleice
+
+# Siglas soletradas
+FGTS = éfe gê tê ésse
+ITBI = i tê bê i
+IOF = i ó éfe
+LCI = éle cê i
+MRV = eme érre vê
+
+# Nomes em inglês
+LINQ Your Place = Linc Iór Pleice
+Time Tower = Taime Táuer
+MyHouse = Mai Ráuse
+Trend Living = Trend Lívin
+Grand Park = Grend Parque
+
+# Medidas
+m² = metros quadrados
+10x20 = 10 por 20
+10x36 = 10 por 36
+10x40 = 10 por 40
+650m = 650 metros
+
+
+[NA VOZ E NA LEGENDA]
+# A voz fala por extenso, e a legenda falada do vídeo do imóvel também mostra por extenso.
+# Aqui maiúsculas e minúsculas fazem diferença (RS é diferente de rs).
+
+POA = Porto Alegre
+RS = Rio Grande do Sul
+NSR = Nova Santa Rita
+MCMV = Minha Casa Minha Vida
+SFH = Sistema Financeiro da Habitação
+EUA = Estados Unidos
+Apto = apartamento
+Aptos = apartamentos
+Apart = apartamento
+Dorm = dormitório
+Dorms = dormitórios
+Dormit = dormitórios
+Ed. = Edifício
+c/ = com
+/mês = por mês
+70mil = 70 mil
+120mil = 120 mil

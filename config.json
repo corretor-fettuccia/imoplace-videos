@@ -23,18 +23,5 @@
     "#portoalegre",
     "#imoplace"
   ],
-  "pronuncia": {
-    "POA": "Porto Alegre",
-    "RS": "Rio Grande do Sul",
-    "NSR": "Nova Santa Rita",
-    "Apto": "apartamento",
-    "Aptos": "apartamentos",
-    "Dorm": "dormitório",
-    "Dorms": "dormitórios",
-    "c/": "com"
-  },
-  "pronuncia_so_voz": {
-    "Imoplace": "Imopleice"
-  },
   "foto_corretor": "assets/corretor.jpg"
 }
