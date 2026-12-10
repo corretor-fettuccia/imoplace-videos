@@ -254,6 +254,32 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/alta-de-763-em-2026-e-supera-indices-de-inflacao-nb1ff3ac5aed7/": {
+    "tipo": "noticia",
+    "codigo": "alta-de-763-em-2026-e-supera-indices-de-inflacao-nb1ff3ac5aed7",
+    "titulo": "Aluguel residencial acumula alta de 7,63% em 2026 e supera índices de inflação",
+    "data": "2026-12-10",
+    "momento": "2026-12-10T12:45-03:00",
+    "video": "noticia-alta-de-763-em-2026-e-supera-indices-de-inflacao-nb1ff3ac5aed7.mp4",
+    "musica": "imoplace-noticia-analise-96bpm.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1690060745955422",
+        "data": "2026-12-10"
+      },
+      {
+        "rede": "instagram",
+        "id": "18119781995273264",
+        "data": "2026-12-10"
+      },
+      {
+        "rede": "youtube",
+        "id": "PmYdd5vBcaA",
+        "data": "2026-12-10"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/aquisicao-terreno-construcao-como-funciona-nec8dd0ad283d/": {
     "tipo": "noticia",
     "codigo": "aquisicao-terreno-construcao-como-funciona-nec8dd0ad283d",
