@@ -1,4 +1,31 @@
 {
+  "https://imoplace.com.br/imoveis/apartamento-mobiliado-canoas-rs-1052/": {
+    "tipo": "imovel",
+    "codigo": "1052",
+    "titulo": "Apartamento Mobiliado Avenida em Canoas RS - Vaga dupla cob. | ImoPlace",
+    "preco": "R$ 260.000",
+    "data": "2026-12-10",
+    "momento": "2026-12-10T15:20-03:00",
+    "video": "imovel-1052.mp4",
+    "musica": "limitless-desert-hartzmann-main-version-20855-02-28.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "29736895712662329",
+        "data": "2026-12-10"
+      },
+      {
+        "rede": "instagram",
+        "id": "18141981907659436",
+        "data": "2026-12-10"
+      },
+      {
+        "rede": "youtube",
+        "id": "9w4rHNUjTpw",
+        "data": "2026-12-10"
+      }
+    ]
+  },
   "https://imoplace.com.br/imoveis/mahara-apartamento-de-2-dormitorios-com-sacada-e-vaga-cobert-1068/": {
     "tipo": "imovel",
     "codigo": "1068",
