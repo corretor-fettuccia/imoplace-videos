@@ -156,6 +156,7 @@ jobs:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
           SECRETS_TOKEN: ${{ secrets.SECRETS_TOKEN }}
           BASE_URL: ${{ steps.pages.outputs.page_url }}
           REDES: ${{ inputs.redes || 'Todas' }}
@@ -167,7 +168,7 @@ jobs:
             "Só YouTube") redes=youtube ;;
             "Só TikTok") redes=tiktok ;;
             "YouTube e TikTok") redes=youtube,tiktok ;;
-            *) redes=facebook,instagram,youtube,tiktok ;;
+            *) redes=facebook,instagram,youtube,tiktok,linkedin ;;
           esac
           python publicar.py --base-url "${BASE_URL%/}/v" --redes "$redes"
 

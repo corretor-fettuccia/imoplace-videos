@@ -115,6 +115,13 @@ Configuração, feita uma vez:
 No formulário de **Gerar vídeos dos imóveis**, o campo **Onde publicar** escolhe
 as redes. Rede sem chaves é pulada sem dar erro.
 
+## Publicar no LinkedIn (só as notícias)
+
+Sai no perfil pessoal, com o vídeo, a legenda e o link da matéria. No app do LinkedIn,
+ative **Share on LinkedIn** e **Sign In with LinkedIn using OpenID Connect**, gere o token em
+<https://www.linkedin.com/developers/tools/oauth/token-generator> (escopos `openid`, `profile`
+e `w_member_social`) e grave-o no Secret `LINKEDIN_TOKEN`. **Vale 60 dias**: depois, gere outro.
+
 ## Limpeza dos vídeos
 
 **Limpar vídeos já publicados** (`limpar_videos.py`) apaga da página de downloads o

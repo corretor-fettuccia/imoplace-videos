@@ -16,13 +16,13 @@ from pathlib import Path
 
 import requests
 
-from videos import tiktok, youtube
+from videos import linkedin, tiktok, youtube
 
 API = "https://graph.facebook.com/v21.0"
 API_VIDEO = "https://graph-video.facebook.com/v21.0"
 RAIZ = Path(__file__).resolve().parent
 PUBLICADOS = RAIZ / "dados" / "publicados.json"
-NOMES = {"facebook": "Facebook", "instagram": "Instagram", "youtube": "YouTube", "tiktok": "TikTok"}
+NOMES = {"facebook": "Facebook", "instagram": "Instagram", "youtube": "YouTube", "tiktok": "TikTok", "linkedin": "LinkedIn"}
 
 
 def erro_meta(r):
@@ -131,7 +131,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-url", default="", help="endereço público da pasta com os vídeos (Facebook/Instagram)")
     ap.add_argument("--pasta", default=str(RAIZ / "saida"))
-    ap.add_argument("--redes", default="facebook,instagram,youtube,tiktok")
+    ap.add_argument("--redes", default="facebook,instagram,youtube,tiktok,linkedin")
     args = ap.parse_args()
 
     token = os.environ.get("META_TOKEN", "").strip()
@@ -146,6 +146,7 @@ def main():
         ("instagram", token and ig_id, "META_TOKEN e IG_USER_ID"),
         ("youtube", youtube.configurado(), "YT_CLIENT_ID, YT_CLIENT_SECRET e YT_REFRESH_TOKEN"),
         ("tiktok", tiktok.configurado(), "TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET e TIKTOK_REFRESH_TOKEN"),
+        ("linkedin", linkedin.configurado(), "LINKEDIN_TOKEN"),
     ):
         if rede not in redes:
             continue
@@ -188,6 +189,8 @@ def main():
             tarefas.append(("youtube", "YouTube", lambda: youtube.publicar(video, legenda)))
         if "tiktok" in ativas:
             tarefas.append(("tiktok", "TikTok", lambda: tiktok.publicar(video, legenda)))
+        if "linkedin" in ativas and video.name.startswith("noticia-"):  # LinkedIn: só as notícias
+            tarefas.append(("linkedin", "LinkedIn", lambda: linkedin.publicar(video, legenda)))
         for rede, nome, fazer in tarefas:
             try:
                 id_post = fazer()
