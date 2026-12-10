@@ -1,0 +1,36 @@
+name: Limpar vídeos já publicados
+
+# Apaga da página de downloads a mídia publicada há mais de 24 horas (regras em limpar_videos.py).
+on:
+  schedule:
+    - cron: "17 * * * *"
+  repository_dispatch:
+    types: [imoplace-publicado]
+  workflow_dispatch:
+    inputs:
+      simular:
+        description: "Só mostrar o que sairia, sem apagar"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: limpar-videos
+  cancel-in-progress: false
+
+jobs:
+  limpar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Limpar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular }}
+        run: |
+          if [ "$SIMULAR" = "true" ]; then python3 limpar_videos.py; else python3 limpar_videos.py --apagar; fi

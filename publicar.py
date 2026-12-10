@@ -109,6 +109,21 @@ def anotar(video, rede, id_post):
             redes = [x for x in registro.get("redes", []) if x.get("rede") != rede]
             redes.append({"rede": rede, "id": id_post, "data": date.today().isoformat()})
             registro["redes"] = redes
+            falhas = [x for x in registro.pop("falhas", []) if x != rede]
+            if falhas:
+                registro["falhas"] = falhas
+    PUBLICADOS.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def anotar_falha(video, rede):
+    """Guarda a rede que falhou: a limpeza segura o vídeo por mais tempo, para dar para reenviar."""
+    try:
+        dados = json.loads(PUBLICADOS.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return
+    for registro in dados.values():
+        if registro.get("video") == video:
+            registro["falhas"] = sorted({*registro.get("falhas", []), rede})
     PUBLICADOS.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
@@ -167,6 +182,8 @@ def main():
             else:
                 print("  o link público não respondeu; Facebook e Instagram pulados")
                 falhas += 1
+                for rede in sorted(ativas & {"facebook", "instagram"}):
+                    anotar_falha(video.name, rede)
         if "youtube" in ativas:
             tarefas.append(("youtube", "YouTube", lambda: youtube.publicar(video, legenda)))
         if "tiktok" in ativas:
@@ -179,6 +196,7 @@ def main():
             except Exception as e:
                 print(f"  {e}")
                 falhas += 1
+                anotar_falha(video.name, rede)
     return 1 if falhas else 0
 
 

@@ -115,6 +115,13 @@ Configuração, feita uma vez:
 No formulário de **Gerar vídeos dos imóveis**, o campo **Onde publicar** escolhe
 as redes. Rede sem chaves é pulada sem dar erro.
 
+## Limpeza dos vídeos
+
+**Limpar vídeos já publicados** (`limpar_videos.py`) apaga da página de downloads o
+vídeo publicado há mais de 24 horas. Se alguma rede falhou, ele fica 7 dias, para dar
+para reenviar. A legenda (`.txt`) fica 7 dias. Vídeo nunca publicado não é apagado, e
+`dados/publicados.json` não é alterado.
+
 ## Ajustes
 
 Em `config.json`:
