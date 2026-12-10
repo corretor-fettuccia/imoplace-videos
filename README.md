@@ -120,10 +120,18 @@ Em `config.json`:
 - `cor_destaque`: a cor das etiquetas, da barra e do preço (use `auto` para tirar do logo);
 - `logo_url`: o logo usado no último quadro (ou coloque um `assets/logo.png`);
 - `foto_corretor`: a foto do corretor no último quadro (padrão `assets/corretor.jpg`);
-- `pronuncia`: siglas que a narração lê por extenso, como POA → Porto Alegre;
-- `pronuncia_so_voz`: como a voz fala uma palavra sem mudar a escrita na tela (Imoplace → Imopleice);
 - `vozes` e `velocidade_voz`: as vozes sorteadas na narração e a velocidade;
 - `max_fotos`, `dias_para_repetir` e `hashtags`.
+
+## Pronúncia das palavras
+
+O arquivo `pronuncia.txt` diz como a voz deve falar cada palavra, uma por linha:
+`palavra escrita = como falar`. Em **[SÓ NA VOZ]** a tela continua com a palavra
+escrita (Imoplace → Imopleice); em **[NA VOZ E NA LEGENDA]** a legenda falada também
+mostra por extenso (POA → Porto Alegre).
+
+Para ouvir, rode **Testar vozes da narração** na aba **Actions** e baixe
+**Artifacts > pronuncia**: cada palavra é falada antes e depois da troca.
 
 ## Testar outras vozes
 

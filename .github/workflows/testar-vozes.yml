@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       texto:
-        description: "Texto da amostra (vazio = texto de exemplo de um imóvel)"
+        description: "Frase para ouvir, já com o pronuncia.txt (vazio = exemplo de um imóvel)"
         required: false
         default: ""
       idioma:
@@ -43,4 +43,11 @@ jobs:
         with:
           name: vozes
           path: vozes/
+          retention-days: 7
+      - name: Testar a pronúncia (pronuncia.txt)
+        run: python testar_pronuncia.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pronuncia
+          path: pronuncia/
           retention-days: 7

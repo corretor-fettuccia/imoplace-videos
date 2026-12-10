@@ -1,0 +1,63 @@
+# BIBLIOTECA DE PRONÚNCIA DOS VÍDEOS
+# Só para siglas e para palavras que a voz não fala direito em português.
+#
+# Uma correspondência por linha:   palavra escrita = como a voz deve falar
+# Para acrescentar, escreva uma linha nova. Para desligar, apague a linha
+# ou coloque # no começo dela.
+
+
+[SÓ NA VOZ]
+# A voz fala do jeito da direita e a tela continua mostrando a palavra escrita.
+# Use para nomes, palavras em inglês e siglas soletradas.
+
+Imoplace = Imopleice
+
+# Siglas: letra por letra, com vírgula entre as letras (a vírgula dá o tom da sigla)
+# Exceção: MCMV é lido "Minha Casa Minha Vida" (está na outra parte do arquivo)
+SFH = éssi, éfi, agá
+FGTS = éfi, gê, tê, éssí
+ITBI = hitêbêhii
+IOF = hí, ó, éfi
+LCI = héli, cê, hí
+CBS = cê, bê, éssi
+IBS = hí, bê, éssi
+TR = tê, érri
+INCC = hí, êni, cê, cê
+IPCA = hí, pê, cê, há
+EUA = ê, u, há
+MRV = êmi, érri, vê
+
+# Nomes em inglês
+LINQ Your Place = Linc Iór Pleice
+Time Tower = Taime Táuer
+MyHouse = Mai Ráuse
+Trend Living = Trend Lívin
+Grand Park = Grend Parque
+
+# Medidas
+m² = metros quadrados
+10x20 = 10 por 20
+10x36 = 10 por 36
+10x40 = 10 por 40
+650m = 650 metros
+
+
+[NA VOZ E NA LEGENDA]
+# A voz fala por extenso, e a legenda falada do vídeo do imóvel também mostra por extenso.
+# Aqui maiúsculas e minúsculas fazem diferença (RS é diferente de rs).
+
+POA = Porto Alegre
+RS = Rio Grande do Sul
+NSR = Nova Santa Rita
+MCMV = Minha Casa Minha Vida
+Apto = apartamento
+Aptos = apartamentos
+Apart = apartamento
+Dorm = dormitório
+Dorms = dormitórios
+Dormit = dormitórios
+Ed. = Edifício
+c/ = com
+/mês = por mês
+70mil = 70 mil
+120mil = 120 mil

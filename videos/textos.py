@@ -47,28 +47,91 @@ def valor_curto(n):
     return "R$ " + f"{n:,}".replace(",", ".")
 
 
+def ler_pronuncia(arquivo):
+    """Lê o pronuncia.txt. Devolve (trocas na voz e na legenda, trocas só na voz)."""
+    dados = arquivo.read_bytes()
+    try:
+        conteudo = dados.decode("utf-8-sig")
+    except UnicodeDecodeError:  # salvo pelo Bloco de Notas antigo
+        conteudo = dados.decode("cp1252", errors="replace")
+    extenso, voz = {}, {}
+    destino = voz
+    for n, linha in enumerate(conteudo.splitlines(), start=1):
+        linha = linha.strip()
+        if not linha or linha.startswith("#"):
+            continue
+        if linha.startswith("[") and linha.endswith("]"):
+            destino = extenso if "LEGENDA" in linha.upper() else voz
+            continue
+        escrita, _, falada = (x.strip() for x in linha.partition("="))
+        if not escrita or not re.search(r"\w", falada):  # linha errada não derruba o vídeo
+            print(f"  {arquivo.name}: linha {n} ignorada (use: palavra = como falar): {linha}")
+            continue
+        destino[escrita] = falada
+    return extenso, voz
+
+
+def _trocar(texto, trocas, proibido_depois, ignorar_caixa):
+    """Troca tudo de uma vez, a expressão mais longa primeiro, só em palavra inteira."""
+    if not trocas:
+        return texto
+    chave = str.lower if ignorar_caixa else str
+    mapa = {chave(k): v for k, v in trocas.items()}
+    partes = []
+    for k in sorted(trocas, key=len, reverse=True):
+        if k[0].isdigit():
+            antes = r"(?<![\w.,/])"
+        elif k[0].isalpha():
+            antes = r"(?<![^\W\d_])(?<!/)"  # aceita número colado: 159m²
+        else:
+            antes = ""
+        partes.append(antes + re.escape(k) + proibido_depois)
+
+    def troca(m):
+        anterior = texto[m.start() - 1:m.start()]
+        colado = anterior.isdigit() or (anterior.isalnum() and not m.group(0)[0].isalnum())
+        return (" " if colado else "") + mapa[chave(m.group(0))]
+
+    return re.sub("|".join(partes), troca, texto, flags=re.IGNORECASE if ignorar_caixa else 0)
+
+
 def para_fala(texto, pronuncia):
     """Troca siglas por extenso só na narração (POA -> Porto Alegre)."""
-    for sigla, extenso in (pronuncia or {}).items():
-        texto = re.sub(rf"(?<![\w/]){re.escape(sigla)}(?![\w/])", extenso, texto)
-    return texto
+    return _trocar(texto, pronuncia, r"(?![\w/])", False)
 
 
 def so_voz(texto, trocas):
     """Troca palavras só no áudio (Imoplace -> Imopleice), sem diferenciar maiúsculas."""
-    for escrita, falada in (trocas or {}).items():
-        texto = re.sub(rf"\b{re.escape(escrita)}\b", falada, texto, flags=re.IGNORECASE)
-    return texto
+    return _trocar(texto, trocas, r"(?!\w)", True)
+
+
+def _nucleo(texto):
+    return "".join(c for c in texto.lower() if c.isalnum())
 
 
 def legenda_escrita(palavras, trocas):
-    """Na legenda da tela, volta a palavra falada para a escrita certa."""
-    volta = {falada.lower(): escrita for escrita, falada in (trocas or {}).items()}
-    for p in palavras:
-        nucleo = p["texto"].strip(".,!?;:")
-        if nucleo.lower() in volta:
-            p["texto"] = p["texto"].replace(nucleo, volta[nucleo.lower()])
-    return palavras
+    """Na legenda da tela, volta o que foi falado para a escrita certa, mesmo com várias palavras."""
+    volta = sorted(((f, e) for e, f in (trocas or {}).items()), key=lambda x: -len(_nucleo(x[0])))
+    saida, i = [], 0
+    while i < len(palavras):
+        for falada, escrita in volta:
+            alvo, junto, j = _nucleo(falada), "", i
+            while j < len(palavras) and len(junto) < len(alvo):
+                junto += _nucleo(palavras[j]["texto"])
+                j += 1
+            if junto == alvo:
+                fim = re.search(r"[.,!?;:]*$", palavras[j - 1]["texto"]).group(0)
+                saida.append(dict(palavras[i], texto=escrita + fim, fim=palavras[j - 1]["fim"]))
+                i = j
+                break
+        else:
+            p = dict(palavras[i])
+            for falada, escrita in volta:  # imopleice.com.br -> Imoplace.com.br
+                if " " not in falada:
+                    p["texto"] = re.sub(rf"\b{re.escape(falada)}\b", lambda m: escrita, p["texto"], flags=re.IGNORECASE)
+            saida.append(p)
+            i += 1
+    return saida
 
 
 def texto_narracao(imovel, pronuncia=None):
