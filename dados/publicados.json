@@ -201,6 +201,33 @@
     "musica": "losing-control-hartzmann-main-version-28400-02-21.mp3",
     "redes": []
   },
+  "https://imoplace.com.br/imoveis/terreno-financiavel-225m2-mato-grande-canoas-1069/": {
+    "tipo": "imovel",
+    "codigo": "1069",
+    "titulo": "Terreno financiável de 225 m² no Mato Grande | Canoas | ImoPlace",
+    "preco": "R$ 127.200",
+    "data": "2026-12-10",
+    "momento": "2026-12-10T12:05-03:00",
+    "video": "imovel-1069.mp4",
+    "musica": "high-roller-stan-town-main-version-42409-02-09.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1163518896160475",
+        "data": "2026-12-10"
+      },
+      {
+        "rede": "instagram",
+        "id": "18174562498464495",
+        "data": "2026-12-10"
+      },
+      {
+        "rede": "youtube",
+        "id": "7flg65qxbI8",
+        "data": "2026-12-10"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/a-prefeitura-cobrou-itbi-maior-que-o-contrato-n4e4efcca1423/": {
     "tipo": "noticia",
     "codigo": "a-prefeitura-cobrou-itbi-maior-que-o-contrato-n4e4efcca1423",
