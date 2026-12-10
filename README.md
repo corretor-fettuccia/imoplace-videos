@@ -106,8 +106,11 @@ Configuração, feita uma vez:
    página roda só no navegador: nenhum segredo passa pelo GitHub nem fica gravado.
 5. Em **Settings > Secrets and variables > Actions**, crie: `YT_CLIENT_ID`,
    `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`, `TIKTOK_CLIENT_KEY`,
-   `TIKTOK_CLIENT_SECRET` e `TIKTOK_REFRESH_TOKEN`. O token do TikTok vale 1 ano;
-   o log avisa quando faltarem menos de 30 dias.
+   `TIKTOK_CLIENT_SECRET` e `TIKTOK_REFRESH_TOKEN`. O log avisa quando
+   faltarem menos de 30 dias para a conexão do TikTok vencer.
+6. O TikTok troca o refresh token a cada uso. Para o novo ser guardado sozinho, crie
+   um fine-grained token do GitHub só para este repositório, com a permissão
+   **Secrets: Read and write**, e grave-o no Secret `SECRETS_TOKEN`.
 
 No formulário de **Gerar vídeos dos imóveis**, o campo **Onde publicar** escolhe
 as redes. Rede sem chaves é pulada sem dar erro.

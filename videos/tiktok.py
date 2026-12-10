@@ -7,10 +7,15 @@
    entrada do app do TikTok); aí a legenda é colada à mão.
 
 Secrets: TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET e TIKTOK_REFRESH_TOKEN (gerado
-na página de conexão; vale 1 ano). Opcional: TIKTOK_MODO=rascunho força o rascunho.
+na página de conexão). Opcional: TIKTOK_MODO=rascunho força o rascunho.
+
+O TikTok troca o refresh token a cada renovação e o antigo para de valer. Por isso
+o novo é gravado de volta no Secret, com o SECRETS_TOKEN (token do GitHub restrito
+a este repositório, com permissão Secrets: Read and write).
 """
 
 import os
+import subprocess
 import time
 
 import requests
@@ -41,10 +46,49 @@ def _token(dados):
     return resp
 
 
+def _gravar_secret(nome, valor):
+    """Grava um Secret do repositório pelo gh (o valor vai pela entrada padrão, fora do log)."""
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    gh_token = os.environ.get("SECRETS_TOKEN", "").strip()
+    if not repo or not gh_token:
+        raise RuntimeError("TikTok: falta o Secret SECRETS_TOKEN, usado para guardar a chave nova do TikTok")
+    for tentativa in range(3):
+        try:
+            r = subprocess.run(["gh", "secret", "set", nome, "--repo", repo], input=valor, text=True,
+                               capture_output=True, timeout=60, env={**os.environ, "GH_TOKEN": gh_token})
+            if r.returncode == 0:
+                return
+            erro = r.stderr.strip()[:200]
+        except subprocess.TimeoutExpired:
+            erro = "tempo esgotado"
+        if tentativa < 2:
+            time.sleep(3)
+    raise RuntimeError(f"TikTok: não consegui gravar o Secret {nome} (confira o SECRETS_TOKEN): {erro}")
+
+
+_acesso = None  # uma renovação por execução, mesmo com vários vídeos
+
+
 def _access_token():
+    global _acesso
+    if _acesso is None:
+        _acesso = _renovar()
+    return _acesso
+
+
+def _renovar():
     chave, segredo, refresh = credenciais()
+    # Testa a gravação ANTES de renovar: renovar sem conseguir guardar a chave nova perde a conexão.
+    _gravar_secret("TIKTOK_ULTIMA_RENOVACAO", time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
     resp = _token({"client_key": chave, "client_secret": segredo,
                    "grant_type": "refresh_token", "refresh_token": refresh})
+    novo = (resp.get("refresh_token") or "").strip()
+    if novo and novo != refresh:
+        try:
+            _gravar_secret("TIKTOK_REFRESH_TOKEN", novo)
+            print("  TikTok: chave renovada e guardada nos Secrets")
+        except RuntimeError as e:  # o acesso atual ainda serve para publicar agora
+            print(f"::error::{e}. Refaça a conexão do TikTok antes do próximo envio.")
     dias = int(resp.get("refresh_expires_in") or 0) // 86400
     if dias and dias < 30:
         print(f"  TikTok: a conexão vence em {dias} dias; gere um novo TIKTOK_REFRESH_TOKEN na página de conexão.")
