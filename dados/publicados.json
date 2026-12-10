@@ -196,6 +196,32 @@
     "musica": "losing-control-hartzmann-main-version-28400-02-21.mp3",
     "redes": []
   },
+  "https://imoplace.com.br/noticias/a-prefeitura-cobrou-itbi-maior-que-o-contrato-n4e4efcca1423/": {
+    "tipo": "noticia",
+    "codigo": "a-prefeitura-cobrou-itbi-maior-que-o-contrato-n4e4efcca1423",
+    "titulo": "A prefeitura cobrou ITBI maior que o contrato.",
+    "data": "2026-12-10",
+    "momento": "2026-12-10T08:16-03:00",
+    "video": "noticia-a-prefeitura-cobrou-itbi-maior-que-o-contrato-n4e4efcca1423.mp4",
+    "musica": "imoplace-noticia-boletim-100bpm.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1739851471030651",
+        "data": "2026-12-10"
+      },
+      {
+        "rede": "instagram",
+        "id": "18126646646472001",
+        "data": "2026-12-10"
+      },
+      {
+        "rede": "youtube",
+        "id": "PAh3sGc0IsE",
+        "data": "2026-12-10"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/aquisicao-terreno-construcao-como-funciona-nec8dd0ad283d/": {
     "tipo": "noticia",
     "codigo": "aquisicao-terreno-construcao-como-funciona-nec8dd0ad283d",
