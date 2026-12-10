@@ -48,6 +48,11 @@ class Pronuncia(unittest.TestCase):
         self.assertEqual(fala, "O éssi, éfi, agá vai acabar? Entenda o hitêbêhii.")
         self.assertEqual(tela(fala), "O SFH vai acabar? Entenda o ITBI.")
 
+    def test_sac_e_price(self):
+        fala = textos.so_voz("SAC e Price no financiamento. Sacada com vista.", VOZ)
+        self.assertEqual(fala, "saqui e praice no financiamento. Sacada com vista.")
+        self.assertEqual(tela(fala), "SAC e Price no financiamento. Sacada com vista.")
+
     def test_so_palavra_inteira(self):
         self.assertEqual(textos.para_fala("Apartamento Dormitório CURSO", EXTENSO), "Apartamento Dormitório CURSO")
         self.assertEqual(textos.so_voz("110x20 e 1650m", VOZ), "110x20 e 1650m")

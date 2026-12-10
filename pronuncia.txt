@@ -27,6 +27,10 @@ IPCA = hí, pê, cê, há
 EUA = ê, u, há
 MRV = êmi, érri, vê
 
+# Sistemas de financiamento
+SAC = saqui
+Price = praice
+
 # Nomes em inglês
 LINQ Your Place = Linc Iór Pleice
 Time Tower = Taime Táuer
