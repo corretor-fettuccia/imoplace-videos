@@ -45,7 +45,7 @@ class Pronuncia(unittest.TestCase):
 
     def test_sigla_com_virgula(self):
         fala = textos.so_voz("O SFH vai acabar? Entenda o ITBI.", VOZ)
-        self.assertEqual(fala, "O éssi, éfi, agá vai acabar? Entenda o hí, tê, bê, hí.")
+        self.assertEqual(fala, "O éssi, éfi, agá vai acabar? Entenda o hitêbêhii.")
         self.assertEqual(tela(fala), "O SFH vai acabar? Entenda o ITBI.")
 
     def test_so_palavra_inteira(self):

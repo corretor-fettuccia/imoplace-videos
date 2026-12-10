@@ -16,7 +16,7 @@ Imoplace = Imopleice
 # Exceção: MCMV é lido "Minha Casa Minha Vida" (está na outra parte do arquivo)
 SFH = éssi, éfi, agá
 FGTS = éfi, gê, tê, éssí
-ITBI = hí, tê, bê, hí
+ITBI = hitêbêhii
 IOF = hí, ó, éfi
 LCI = héli, cê, hí
 CBS = cê, bê, éssi
