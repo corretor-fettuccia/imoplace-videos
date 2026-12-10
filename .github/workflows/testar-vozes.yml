@@ -43,11 +43,11 @@ jobs:
         with:
           name: vozes
           path: vozes/
-          retention-days: 7
+          retention-days: 1
       - name: Testar a pronúncia (pronuncia.txt)
         run: python testar_pronuncia.py
       - uses: actions/upload-artifact@v4
         with:
           name: pronuncia
           path: pronuncia/
-          retention-days: 7
+          retention-days: 1
