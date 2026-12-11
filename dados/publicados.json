@@ -639,5 +639,41 @@
         "data": "2026-12-08"
       }
     ]
+  },
+  "https://imoplace.com.br/noticias/regras-fgts-compra-imovel-n8571c33a6cfe/": {
+    "tipo": "noticia",
+    "codigo": "regras-fgts-compra-imovel-n8571c33a6cfe",
+    "titulo": "Regras do FGTS que você nunca viu em nenhum lugar",
+    "data": "2026-12-11",
+    "momento": "2026-12-11T18:13-03:00",
+    "video": "noticia-regras-fgts-compra-imovel-n8571c33a6cfe.mp4",
+    "musica": "music-40s-continua.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1026073033259064",
+        "data": "2026-12-11"
+      },
+      {
+        "rede": "instagram",
+        "id": "18120654584608229",
+        "data": "2026-12-11"
+      },
+      {
+        "rede": "youtube",
+        "id": "JjCcTyi-Wjc",
+        "data": "2026-12-11"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7718157698252032001",
+        "data": "2026-12-11"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7537263818897416192",
+        "data": "2026-12-11"
+      }
+    ]
   }
 }
