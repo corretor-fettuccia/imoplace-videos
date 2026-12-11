@@ -411,6 +411,42 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/comprando-imovel-vendedor-problemas-justica-n0fc03cc79c64/": {
+    "tipo": "noticia",
+    "codigo": "comprando-imovel-vendedor-problemas-justica-n0fc03cc79c64",
+    "titulo": "Comprando imóvel de vendedor com problemas na Justiça",
+    "data": "2026-12-11",
+    "momento": "2026-12-10T22:17-03:00",
+    "video": "noticia-comprando-imovel-vendedor-problemas-justica-n0fc03cc79c64.mp4",
+    "musica": "imoplace-noticia-boletim-100bpm.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1848843223020173",
+        "data": "2026-12-11"
+      },
+      {
+        "rede": "instagram",
+        "id": "18105747878432956",
+        "data": "2026-12-11"
+      },
+      {
+        "rede": "youtube",
+        "id": "dkDdAxZfeMM",
+        "data": "2026-12-11"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7717849161659533319",
+        "data": "2026-12-11"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7536962776594866176",
+        "data": "2026-12-11"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/isencao-itbi-canoas-n41d363232e45/": {
     "tipo": "noticia",
     "codigo": "isencao-itbi-canoas-n41d363232e45",
