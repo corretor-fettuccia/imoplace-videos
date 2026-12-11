@@ -29,6 +29,38 @@
       "tiktok"
     ]
   },
+  "https://imoplace.com.br/imoveis/cobertura-2-dormitorios-terraco-menino-deus-1056/": {
+    "tipo": "imovel",
+    "codigo": "1056",
+    "titulo": "Cobertura 2 Dorms com Terraço Menino Deus POA | 154m² | ImoPlace",
+    "preco": "R$ 650.000",
+    "data": "2026-12-11",
+    "momento": "2026-12-11T16:37-03:00",
+    "video": "imovel-1056.mp4",
+    "musica": "maw.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "2650638048768076",
+        "data": "2026-12-11"
+      },
+      {
+        "rede": "instagram",
+        "id": "17968244001249608",
+        "data": "2026-12-11"
+      },
+      {
+        "rede": "youtube",
+        "id": "X24j4q8Z5SY",
+        "data": "2026-12-11"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7718132664594712577",
+        "data": "2026-12-11"
+      }
+    ]
+  },
   "https://imoplace.com.br/imoveis/mahara-apartamento-de-2-dormitorios-com-sacada-e-vaga-cobert-1068/": {
     "tipo": "imovel",
     "codigo": "1068",
