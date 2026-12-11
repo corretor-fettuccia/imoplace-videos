@@ -14,18 +14,18 @@ Imoplace = Imopleice
 
 # Siglas: letra por letra, com vírgula entre as letras (a vírgula dá o tom da sigla)
 # Exceção: MCMV é lido "Minha Casa Minha Vida" (está na outra parte do arquivo)
-SFH = éssi, éfi, agá
-FGTS = éfi, gê, tê, éssí
+SFH = éssi éfi agá
+FGTS = éfigêtêéssí
 ITBI = hitêbêhii
-IOF = hí, ó, éfi
-LCI = héli, cê, hí
-CBS = cê, bê, éssi
-IBS = hí, bê, éssi
-TR = tê, érri
-INCC = hí, êni, cê, cê
-IPCA = hí, pê, cê, há
-EUA = ê, u, há
-MRV = êmi, érri, vê
+IOF = híóéfi
+LCI = hélicêhí
+CBS = cêbêéssi
+IBS = híbêéssi
+TR = te érri
+INCC = híênicêcê
+IPCA = hípêcêhá
+EUA = êuhá
+MRV = êmiérrivê
 
 # Sistemas de financiamento
 SAC = saqui
