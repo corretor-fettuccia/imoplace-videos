@@ -447,6 +447,42 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/desconto-do-primeiro-imovel-como-funciona-n9d5c94fa9b66/": {
+    "tipo": "noticia",
+    "codigo": "desconto-do-primeiro-imovel-como-funciona-n9d5c94fa9b66",
+    "titulo": "Desconto do primeiro imóvel: como funciona?",
+    "data": "2026-12-11",
+    "momento": "2026-12-11T14:36-03:00",
+    "video": "noticia-desconto-do-primeiro-imovel-como-funciona-n9d5c94fa9b66.mp4",
+    "musica": "imoplace-noticia-analise-96bpm.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1923367679029117",
+        "data": "2026-12-11"
+      },
+      {
+        "rede": "instagram",
+        "id": "18117505676266248",
+        "data": "2026-12-11"
+      },
+      {
+        "rede": "youtube",
+        "id": "7SvH154WPw8",
+        "data": "2026-12-11"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7718101922464548916",
+        "data": "2026-12-11"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7537209188314353664",
+        "data": "2026-12-11"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/isencao-itbi-canoas-n41d363232e45/": {
     "tipo": "noticia",
     "codigo": "isencao-itbi-canoas-n41d363232e45",
