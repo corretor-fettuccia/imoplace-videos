@@ -619,6 +619,16 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/minha-casa-minha-vida-2026-oportunidades-naaef5d0d6b40/": {
+    "tipo": "noticia",
+    "codigo": "minha-casa-minha-vida-2026-oportunidades-naaef5d0d6b40",
+    "titulo": "Minha Casa Minha Vida em 2026: onde estão as oportunidades?",
+    "data": "2026-12-11",
+    "momento": "2026-12-11T18:26-03:00",
+    "video": "noticia-minha-casa-minha-vida-2026-oportunidades-naaef5d0d6b40.mp4",
+    "musica": "News.emblematic.mp3",
+    "redes": []
+  },
   "https://imoplace.com.br/noticias/pdf-a-assinatura-icp-brasil-registro-de-imoveis-nc1c2ee76dcc7/": {
     "tipo": "noticia",
     "codigo": "pdf-a-assinatura-icp-brasil-registro-de-imoveis-nc1c2ee76dcc7",
