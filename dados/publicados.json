@@ -260,6 +260,38 @@
       "tiktok"
     ]
   },
+  "https://imoplace.com.br/imoveis/novo-imovel-1027/": {
+    "tipo": "imovel",
+    "codigo": "1027",
+    "titulo": "NAU Marina & Moradas | Terrenos em Osório, RS | ImoPlace",
+    "preco": "R$ 300.000",
+    "data": "2026-12-12",
+    "momento": "2026-12-12T08:46-03:00",
+    "video": "imovel-1027.mp4",
+    "musica": "maw.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "2231877621012387",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "instagram",
+        "id": "17895733665455505",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "youtube",
+        "id": "FFuzf60HyP8",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7718382328388814866",
+        "data": "2026-12-12"
+      }
+    ]
+  },
   "https://imoplace.com.br/imoveis/reservas-do-lago-sobrado-4-suites-vaga-carro-eletrico-nsr-1011": {
     "codigo": "1011",
     "titulo": "Reservas do Lago | Sobrado com 4 Suítes em Nova Santa Rita | ImoPlace",
@@ -531,6 +563,40 @@
         "id": "18377780377214731",
         "data": "2026-12-08"
       }
+    ]
+  },
+  "https://imoplace.com.br/noticias/composicao-de-renda-financiamento-imobiliario-n43d0d72e057f/": {
+    "tipo": "noticia",
+    "codigo": "composicao-de-renda-financiamento-imobiliario-n43d0d72e057f",
+    "titulo": "Posso juntar minha renda com a de outra pessoa para financiar um imóvel?",
+    "data": "2026-12-12",
+    "momento": "2026-12-12T08:46-03:00",
+    "video": "noticia-composicao-de-renda-financiamento-imobiliario-n43d0d72e057f.mp4",
+    "musica": "News.emblematic.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "2431073984325096",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "instagram",
+        "id": "18081030326758429",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "youtube",
+        "id": "jZE5Tbzhww4",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7537484058549706752",
+        "data": "2026-12-12"
+      }
+    ],
+    "falhas": [
+      "tiktok"
     ]
   },
   "https://imoplace.com.br/noticias/comprando-imovel-vendedor-problemas-justica-n0fc03cc79c64/": {
