@@ -1,4 +1,34 @@
 {
+  "https://imoplace.com.br/imoveis/apartamento-3-dormitorios-sacada-santana-porto-alegre-1060/": {
+    "tipo": "imovel",
+    "codigo": "1060",
+    "titulo": "Apartamento 3 Dorms 119m² com Sacada | Santana, Porto Alegre | ImoPlace",
+    "preco": "R$ 399.000",
+    "data": "2026-12-12",
+    "momento": "2026-12-12T14:30-03:00",
+    "video": "imovel-1060.mp4",
+    "musica": "maw.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1191217280023365",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "instagram",
+        "id": "18509310112106696",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "youtube",
+        "id": "jy12qkM7Zhc",
+        "data": "2026-12-12"
+      }
+    ],
+    "falhas": [
+      "tiktok"
+    ]
+  },
   "https://imoplace.com.br/imoveis/apartamento-mobiliado-canoas-rs-1052/": {
     "tipo": "imovel",
     "codigo": "1052",
@@ -385,11 +415,30 @@
     "codigo": "1047",
     "titulo": "Terreno Regularizado 484m² à Venda no Bairro Niterói Canoas | ImoPlace",
     "preco": "R$ 210.000",
-    "data": "2026-12-08",
-    "momento": "2026-12-08T18:16-03:00",
+    "data": "2026-12-12",
+    "momento": "2026-12-12T14:30-03:00",
     "video": "imovel-1047.mp4",
     "musica": "losing-control-hartzmann-main-version-28400-02-21.mp3",
-    "redes": []
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1798560194534759",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "instagram",
+        "id": "18123554957047070",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "youtube",
+        "id": "IvbqCV1POBk",
+        "data": "2026-12-12"
+      }
+    ],
+    "falhas": [
+      "tiktok"
+    ]
   },
   "https://imoplace.com.br/imoveis/terreno-financiavel-225m2-mato-grande-canoas-1069/": {
     "tipo": "imovel",
@@ -446,6 +495,40 @@
         "rede": "youtube",
         "id": "PAh3sGc0IsE",
         "data": "2026-12-10"
+      }
+    ],
+    "falhas": [
+      "tiktok"
+    ]
+  },
+  "https://imoplace.com.br/noticias/aeroporto-20-de-setembro-nova-santa-rita-ne8dc84f4481b/": {
+    "tipo": "noticia",
+    "codigo": "aeroporto-20-de-setembro-nova-santa-rita-ne8dc84f4481b",
+    "titulo": "Aeroporto 20 de Setembro: o futuro de Nova Santa Rita e do mercado imobiliário",
+    "data": "2026-12-12",
+    "momento": "2026-12-12T14:29-03:00",
+    "video": "noticia-aeroporto-20-de-setembro-nova-santa-rita-ne8dc84f4481b.mp4",
+    "musica": "LowEnergy.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1676774424195471",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "instagram",
+        "id": "18124784120073207",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "youtube",
+        "id": "7Pd8fklvixw",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7537570471135969280",
+        "data": "2026-12-12"
       }
     ],
     "falhas": [
@@ -804,6 +887,40 @@
         "id": "18278541490306896",
         "data": "2026-12-08"
       }
+    ]
+  },
+  "https://imoplace.com.br/noticias/preco-metro-quadrado-porto-alegre-2026-perspectivas-2027-n1af058779fb7/": {
+    "tipo": "noticia",
+    "codigo": "preco-metro-quadrado-porto-alegre-2026-perspectivas-2027-n1af058779fb7",
+    "titulo": "Metro quadrado em 2026: vale comprar antes de 2027?",
+    "data": "2026-12-12",
+    "momento": "2026-12-12T14:29-03:00",
+    "video": "noticia-preco-metro-quadrado-porto-alegre-2026-perspectivas-2027-n1af058779fb7.mp4",
+    "musica": "music-40s-continua.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1519340663372794",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "instagram",
+        "id": "18123959512933640",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "youtube",
+        "id": "VycJ3r4Gfz4",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7537570688744919040",
+        "data": "2026-12-12"
+      }
+    ],
+    "falhas": [
+      "tiktok"
     ]
   },
   "https://imoplace.com.br/noticias/regras-fgts-compra-imovel-n8571c33a6cfe/": {
