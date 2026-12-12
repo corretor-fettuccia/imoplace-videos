@@ -138,6 +138,36 @@
       }
     ]
   },
+  "https://imoplace.com.br/imoveis/mrv-porto-chardonnay-estancia-velha-canoas-1070/": {
+    "tipo": "imovel",
+    "codigo": "1070",
+    "titulo": "MRV Porto Chardonnay | Apto 2 dorm | Estância Velha | Canoas | ImoPlace",
+    "preco": "R$ 239.900",
+    "data": "2026-12-12",
+    "momento": "2026-12-11T23:14-03:00",
+    "video": "imovel-1070.mp4",
+    "musica": "maw.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1492800893044684",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "instagram",
+        "id": "18659037799011630",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "youtube",
+        "id": "G5qubH1pXHg",
+        "data": "2026-12-12"
+      }
+    ],
+    "falhas": [
+      "tiktok"
+    ]
+  },
   "https://imoplace.com.br/imoveis/novo-imovel-1007/": {
     "tipo": "imovel",
     "codigo": "1007",
