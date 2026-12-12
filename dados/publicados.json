@@ -168,6 +168,36 @@
       "tiktok"
     ]
   },
+  "https://imoplace.com.br/imoveis/mrv-porto-dos-lirios-rio-branco-canoas-1071/": {
+    "tipo": "imovel",
+    "codigo": "1071",
+    "titulo": "MRV Porto dos Lírios | Apto 2 dorm | Rio Branco | Canoas | ImoPlace",
+    "preco": "R$ 220.990",
+    "data": "2026-12-12",
+    "momento": "2026-12-11T23:47-03:00",
+    "video": "imovel-1071.mp4",
+    "musica": "losing-control-hartzmann-main-version-28400-02-21.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1566625045292237",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "instagram",
+        "id": "18124081828759548",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "youtube",
+        "id": "PKXDxS5QqMs",
+        "data": "2026-12-12"
+      }
+    ],
+    "falhas": [
+      "tiktok"
+    ]
+  },
   "https://imoplace.com.br/imoveis/novo-imovel-1007/": {
     "tipo": "imovel",
     "codigo": "1007",
@@ -198,6 +228,36 @@
         "id": "v_inbox_file~v2.7717123272573044756",
         "data": "2026-12-09"
       }
+    ]
+  },
+  "https://imoplace.com.br/imoveis/novo-imovel-1008/": {
+    "tipo": "imovel",
+    "codigo": "1008",
+    "titulo": "MRV - Apart | Sacada + churrasqueira | Alto Petropolis | POA | ImoPlace",
+    "preco": "R$ 299.000",
+    "data": "2026-12-12",
+    "momento": "2026-12-11T23:47-03:00",
+    "video": "imovel-1008.mp4",
+    "musica": "SoulCalm.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "29868146616143569",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "instagram",
+        "id": "18007085133040911",
+        "data": "2026-12-12"
+      },
+      {
+        "rede": "youtube",
+        "id": "cTCkCd2elG4",
+        "data": "2026-12-12"
+      }
+    ],
+    "falhas": [
+      "tiktok"
     ]
   },
   "https://imoplace.com.br/imoveis/reservas-do-lago-sobrado-4-suites-vaga-carro-eletrico-nsr-1011": {
