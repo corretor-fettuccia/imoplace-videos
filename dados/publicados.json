@@ -59,6 +59,38 @@
       "tiktok"
     ]
   },
+  "https://imoplace.com.br/imoveis/area-rural-sentinela-do-sul-1019/": {
+    "tipo": "imovel",
+    "codigo": "1019",
+    "titulo": "Área rural de 8,1 hectares em Sentinela do Sul | ImoPlace",
+    "preco": "R$ 425.532",
+    "data": "2026-12-13",
+    "momento": "2026-12-13T16:28-03:00",
+    "video": "imovel-1019.mp4",
+    "musica": "maw.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1784468612653787",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "instagram",
+        "id": "18117541898461269",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "youtube",
+        "id": "6QM9BgnpHHM",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7718873892831463444",
+        "data": "2026-12-13"
+      }
+    ]
+  },
   "https://imoplace.com.br/imoveis/cobertura-2-dormitorios-terraco-menino-deus-1056/": {
     "tipo": "imovel",
     "codigo": "1056",
@@ -902,6 +934,42 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/mao-de-obra-custo-construcao-preco-imoveis-nc470f76c50ca/": {
+    "tipo": "noticia",
+    "codigo": "mao-de-obra-custo-construcao-preco-imoveis-nc470f76c50ca",
+    "titulo": "Mão de obra afeta o preço dos imóveis?",
+    "data": "2026-12-13",
+    "momento": "2026-12-13T16:28-03:00",
+    "video": "noticia-mao-de-obra-custo-construcao-preco-imoveis-nc470f76c50ca.mp4",
+    "musica": "News.emblematic.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1885157169462762",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "instagram",
+        "id": "18187170940428888",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "youtube",
+        "id": "w59TQqmbGw0",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7718874430591682580",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7537963698796191745",
+        "data": "2026-12-13"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/mcmv-subsidio-imovel-ne0e351e35ef6/": {
     "tipo": "noticia",
     "codigo": "mcmv-subsidio-imovel-ne0e351e35ef6",
@@ -964,6 +1032,42 @@
     "musica": "News.emblematic.mp3",
     "redes": []
   },
+  "https://imoplace.com.br/noticias/pausa-financiamento-minha-casa-minha-vida-desemprego-nade58521f0df/": {
+    "tipo": "noticia",
+    "codigo": "pausa-financiamento-minha-casa-minha-vida-desemprego-nade58521f0df",
+    "titulo": "Perdeu o emprego? Saiba como pausar as parcelas do Minha Casa Minha Vida",
+    "data": "2026-12-13",
+    "momento": "2026-12-13T16:27-03:00",
+    "video": "noticia-pausa-financiamento-minha-casa-minha-vida-desemprego-nade58521f0df.mp4",
+    "musica": "music-40s-continua.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1500149762180236",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "instagram",
+        "id": "17944403409402720",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "youtube",
+        "id": "A2FMIHk9JXA",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7718874580961724437",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7537964057702608896",
+        "data": "2026-12-13"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/pdf-a-assinatura-icp-brasil-registro-de-imoveis-nc1c2ee76dcc7/": {
     "tipo": "noticia",
     "codigo": "pdf-a-assinatura-icp-brasil-registro-de-imoveis-nc1c2ee76dcc7",
@@ -1017,6 +1121,42 @@
     ],
     "falhas": [
       "tiktok"
+    ]
+  },
+  "https://imoplace.com.br/noticias/quantas-parcelas-financiamento-atraso-execucao-n433ad93be640/": {
+    "tipo": "noticia",
+    "codigo": "quantas-parcelas-financiamento-atraso-execucao-n433ad93be640",
+    "titulo": "Quantas parcelas do financiamento em atraso entram em execução?",
+    "data": "2026-12-13",
+    "momento": "2026-12-13T16:26-03:00",
+    "video": "noticia-quantas-parcelas-financiamento-atraso-execucao-n433ad93be640.mp4",
+    "musica": "LowEnergy.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1189558717060251",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "instagram",
+        "id": "17998017339116585",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "youtube",
+        "id": "4PSrsbUF-Bo",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7718874617619974165",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7537964418547019776",
+        "data": "2026-12-13"
+      }
     ]
   },
   "https://imoplace.com.br/noticias/regras-fgts-compra-imovel-n8571c33a6cfe/": {
