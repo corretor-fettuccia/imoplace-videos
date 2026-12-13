@@ -91,6 +91,70 @@
       }
     ]
   },
+  "https://imoplace.com.br/imoveis/floresta-dos-platanos-1041/": {
+    "tipo": "imovel",
+    "codigo": "1041",
+    "titulo": "TERRENO - FLORESTA DOS PLATANOS - NOVA SANTA RITA | ImoPlace",
+    "preco": "R$ 106.000",
+    "data": "2026-12-13",
+    "momento": "2026-12-12T21:20-03:00",
+    "video": "imovel-1041.mp4",
+    "musica": "maw.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "3134498696895795",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "instagram",
+        "id": "17883178035565130",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "youtube",
+        "id": "pAWcp-lh_vg",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7718577291584342036",
+        "data": "2026-12-13"
+      }
+    ]
+  },
+  "https://imoplace.com.br/imoveis/galpao-comercial-niteroi-canoas-1034/": {
+    "tipo": "imovel",
+    "codigo": "1034",
+    "titulo": "Galpão à venda em Niterói, Canoas | ImoPlace",
+    "preco": "R$ 630.000",
+    "data": "2026-12-13",
+    "momento": "2026-12-12T21:20-03:00",
+    "video": "imovel-1034.mp4",
+    "musica": "losing-control-hartzmann-main-version-28400-02-21.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1875631643633777",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "instagram",
+        "id": "18122895961790094",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "youtube",
+        "id": "sRPWg7iT8hc",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7718577057755645973",
+        "data": "2026-12-13"
+      }
+    ]
+  },
   "https://imoplace.com.br/imoveis/mahara-apartamento-de-2-dormitorios-com-sacada-e-vaga-cobert-1068/": {
     "tipo": "imovel",
     "codigo": "1068",
@@ -319,6 +383,38 @@
         "rede": "tiktok",
         "id": "v_inbox_file~v2.7718382328388814866",
         "data": "2026-12-12"
+      }
+    ]
+  },
+  "https://imoplace.com.br/imoveis/paradis-canoas-1044/": {
+    "tipo": "imovel",
+    "codigo": "1044",
+    "titulo": "Paradis Canoas | Lotes a partir de 200 m² - Casa na planta | L10 - QB1 | ImoPlace",
+    "preco": "R$ 145.000",
+    "data": "2026-12-13",
+    "momento": "2026-12-12T21:20-03:00",
+    "video": "imovel-1044.mp4",
+    "musica": "SoulCalm.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1167823109316927",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "instagram",
+        "id": "17922119817540483",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "youtube",
+        "id": "IRMnKZCUxro",
+        "data": "2026-12-13"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7718577571071625236",
+        "data": "2026-12-13"
       }
     ]
   },
