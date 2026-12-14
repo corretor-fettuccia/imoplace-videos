@@ -843,6 +843,42 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/contrato-digital-barrado-sp-registro-de-imoveis-n6c86502181f3/": {
+    "tipo": "noticia",
+    "codigo": "contrato-digital-barrado-sp-registro-de-imoveis-n6c86502181f3",
+    "titulo": "Contrato digital barrado em SP - fique atento!",
+    "data": "2026-12-14",
+    "momento": "2026-12-14T17:09-03:00",
+    "video": "noticia-contrato-digital-barrado-sp-registro-de-imoveis-n6c86502181f3.mp4",
+    "musica": "News.emblematic.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1497866625614654",
+        "data": "2026-12-14"
+      },
+      {
+        "rede": "instagram",
+        "id": "18472404235184125",
+        "data": "2026-12-14"
+      },
+      {
+        "rede": "youtube",
+        "id": "GtSfOzn3oFk",
+        "data": "2026-12-14"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7719254570681108532",
+        "data": "2026-12-14"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7538334950689837056",
+        "data": "2026-12-14"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/desconto-do-primeiro-imovel-como-funciona-n9d5c94fa9b66/": {
     "tipo": "noticia",
     "codigo": "desconto-do-primeiro-imovel-como-funciona-n9d5c94fa9b66",
