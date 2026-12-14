@@ -76,10 +76,25 @@ def _ultimo(registro):
 
 
 def preco_txt(item):
+    """Valor como o site mostra: arredondado para reais (425531,91 -> 'R$ 425.532')."""
     p = item.get("preco")
     if isinstance(p, (int, float)) and p > 0:
-        return "R$ " + f"{int(p):,}".replace(",", ".")
+        return "R$ " + f"{int(round(p)):,}".replace(",", ".")
     return ""
+
+
+def narracao2(item):
+    """5.2.1: texto do 2º slide marcado no CORE ('' sem texto)."""
+    v = item.get("video") if isinstance(item.get("video"), dict) else {}
+    return str(v.get("narracao2") or "").strip() if v.get("gerar") else ""
+
+
+def preco_mudou(registrado, atual):
+    """5.2.1: compara em reais, com folga de R$ 1 (centavos arredondados não contam como mudança)."""
+    a, b = _so_digitos(registrado), _so_digitos(atual)
+    if not a or not b:
+        return False
+    return abs(int(a) - int(b)) > 1
 
 
 def pendentes_imoveis(catalogo, publicados, momento, dias=30):
@@ -97,9 +112,10 @@ def pendentes_imoveis(catalogo, publicados, momento, dias=30):
             motivo = "novo"
         elif agendado and ultimo and agendado > ultimo:
             motivo = "novo agendamento"
-        elif (reg.get("preco") or "") and preco_txt(item) and \
-                _so_digitos(reg.get("preco")) != _so_digitos(preco_txt(item)):
+        elif preco_mudou(reg.get("preco"), preco_txt(item)):
             motivo = "preço mudou"
+        elif narracao2(item) != str(reg.get("narracao2") or "").strip():
+            motivo = "narração do 2º slide mudou"
         elif ultimo is None or momento - ultimo >= timedelta(days=dias):
             motivo = f"mais de {dias} dias"
         else:

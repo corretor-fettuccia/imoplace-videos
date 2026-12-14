@@ -62,6 +62,10 @@ def registrar(imovel, arquivo_video, musica):
         "musica": musica,
         "redes": [],
     }
+    video = (imovel.get("catalogo") or {}).get("video") or {}
+    narracao = str(video.get("narracao2") or "").strip() if video.get("gerar") else ""
+    if narracao:   # 5.2.1: a agenda refaz o vídeo só se esse texto mudar
+        dados[imovel["url"]]["narracao2"] = narracao
     _gravar(PUBLICADOS, dict(sorted(dados.items())))
 
 
