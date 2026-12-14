@@ -143,6 +143,18 @@ def texto_narracao(imovel, pronuncia=None):
     return f"{titulo}. Consulte o valor no Imoplace."
 
 
+def texto_segunda(texto, pronuncia=None):
+    """5.2.0: narração do 2º slide (texto livre do CORE) pronta para a voz.
+
+    Tira marcações que a voz leria (**, ##, travessão de lista) e transforma quebras de linha em pausas."""
+    linhas = []
+    for linha in str(texto or "").replace("\r", "\n").split("\n"):
+        linha = re.sub(r"^\s*(#+|[-*•])\s+", "", linha).replace("**", "").strip()
+        if linha:
+            linhas.append(linha if linha[-1] in ".!?:;," else linha + ".")
+    return para_fala(re.sub(r"\s+", " ", " ".join(linhas)).strip(), pronuncia)
+
+
 def _numero(txt):
     m = re.search(r"\d+", txt or "")
     return int(m.group(0)) if m else None

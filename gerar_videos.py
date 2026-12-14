@@ -47,8 +47,40 @@ def baixar_fotos(urls, pasta, maximo):
     return caminhos
 
 
+def narracao_segunda(imovel):
+    """5.2.0: texto do 2º slide marcado no CORE (vem no catálogo público). Vazio = comportamento anterior."""
+    video = (imovel.get("catalogo") or {}).get("video") or {}
+    return str(video.get("narracao2") or "").strip() if video.get("gerar") else ""
+
+
+def anexar_catalogo(imovel, catalogo):
+    """Liga o imóvel lido da página ao item do catálogo (para links avulsos e o modo sitemap)."""
+    if imovel.get("catalogo"):
+        return imovel
+    alvo = imovel.get("url", "").rstrip("/")
+    for item in catalogo or []:
+        if (item.get("url") or "").rstrip("/") == alvo:
+            imovel["catalogo"] = item
+            break
+    return imovel
+
+
+def _falar(texto, config, tmp, nome, sem_voz):
+    """Devolve (palavras, duração, mp3 ou None)."""
+    if sem_voz:
+        palavras = narracao.tempos_estimados(texto, 0.42 * len(texto.split()))
+        return palavras, palavras[-1]["fim"], None
+    voz = config.get("_voz_sorteada") or _voz(config)
+    config["_voz_sorteada"] = voz   # as duas falas do vídeo com a mesma voz
+    mp3 = tmp / nome
+    palavras, dur = narracao.gerar_narracao(texto, voz, config.get("velocidade_voz", "+5%"), str(mp3))
+    return palavras, dur, mp3
+
+
 def gerar_um(imovel, fotos, config, saida, sem_voz=False):
     """Gera o MP4 e a legenda do post. Devolve (caminho do vídeo, música usada)."""
+    if narracao_segunda(imovel):
+        return gerar_com_segunda(imovel, fotos, config, saida, sem_voz)
     imovel["titulo_limpo"] = textos.limpar_titulo(imovel.get("titulo_seo", ""))
     imovel["etiquetas"] = textos.etiquetas(imovel)
     imovel["preco_tela"] = textos.preco_tela(imovel)
@@ -82,6 +114,54 @@ def gerar_um(imovel, fotos, config, saida, sem_voz=False):
         nome = f"imovel-{imovel['codigo']}"
         arquivo = saida / f"{nome}.mp4"
         audio.mixar(str(mudo), str(arquivo), total, arquivo_voz, inicio_voz, dur_voz, musica)
+
+    (saida / f"{nome}-legenda.txt").write_text(textos.legenda_post(imovel, config), encoding="utf-8")
+    print(f"  pronto: {arquivo} ({total:.1f} s)")
+    return arquivo, (musica.name if musica else None)
+
+
+def gerar_com_segunda(imovel, fotos, config, saida, sem_voz=False):
+    """5.2.0: 1º slide narra o hero (como antes); 2º slide narra o texto do CORE e fica na tela até a fala acabar."""
+    imovel["titulo_limpo"] = textos.limpar_titulo(imovel.get("titulo_seo", ""))
+    imovel["etiquetas"] = textos.etiquetas(imovel)
+    imovel["preco_tela"] = textos.preco_tela(imovel)
+    imovel["linhas_ficha"] = textos.linhas_ficha(imovel)
+    trocas_voz = config.get("pronuncia_so_voz")
+    fala = textos.so_voz(textos.texto_narracao(imovel, config.get("pronuncia")), trocas_voz)
+    fala2 = textos.so_voz(textos.texto_segunda(narracao_segunda(imovel), config.get("pronuncia")), trocas_voz)
+    print(f"  narração: {fala}")
+    print(f"  narração do 2º slide: {fala2}")
+    config.pop("_voz_sorteada", None)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        palavras, dur_voz, mp3 = _falar(fala, config, tmp, "narracao.mp3", sem_voz)
+        palavras2, dur_voz2, mp3_2 = _falar(fala2, config, tmp, "narracao2.mp3", sem_voz)
+        if config.get("_voz_sorteada"):
+            print(f"  voz: {config['_voz_sorteada']}")
+        palavras = textos.legenda_escrita(palavras, trocas_voz)
+        palavras2 = textos.legenda_escrita(palavras2, trocas_voz)
+
+        inicio_voz = 1.0
+        video = render.Video(imovel, fotos, palavras, inicio_voz, dur_voz, config,
+                             segunda={"palavras": palavras2, "dur": dur_voz2})
+        print(f"  2º slide: fala de {dur_voz2:.1f} s a partir de {video.inicio_voz2:.1f} s; "
+              f"slide de {video.cenas[1]['dur']:.1f} s")
+        mudo = tmp / "mudo.mp4"
+        total = render.renderizar(video, str(mudo))
+
+        arquivo_voz, dur_total_voz = None, video.inicio_voz2 - inicio_voz + dur_voz2
+        if mp3 and mp3_2:
+            arquivo_voz = tmp / "vozes.wav"
+            audio.juntar_vozes(mp3, mp3_2, video.inicio_voz2 - inicio_voz, arquivo_voz)
+            arquivo_voz = str(arquivo_voz)
+
+        musica = controle.sortear_musica()
+        print(f"  música: {musica.name if musica else 'nenhuma (pasta musicas/ vazia)'}")
+        saida.mkdir(parents=True, exist_ok=True)
+        nome = f"imovel-{imovel['codigo']}"
+        arquivo = saida / f"{nome}.mp4"
+        audio.mixar(str(mudo), str(arquivo), total, arquivo_voz, inicio_voz, dur_total_voz, musica)
 
     (saida / f"{nome}-legenda.txt").write_text(textos.legenda_post(imovel, config), encoding="utf-8")
     print(f"  pronto: {arquivo} ({total:.1f} s)")
@@ -160,7 +240,7 @@ def rodar_agenda(config, saida, limite, registrar, sem_voz=False):
     return 0
 
 
-def demo(config, saida, sem_voz):
+def demo(config, saida, sem_voz, narracao2=""):
     from PIL import Image, ImageDraw
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -188,6 +268,8 @@ def demo(config, saida, sem_voz):
             "tipo": "Apartamento", "area": "65.0 m²", "dormitorios": "2", "vagas": "1",
             "bairro": "Petrópolis", "cidade": "Porto Alegre", "preco": "R$ 250.000",
         }
+        if narracao2:   # 5.2.0: simula a narração do 2º slide vinda do CORE
+            imovel["catalogo"] = {"video": {"gerar": True, "quando": "agora", "narracao2": narracao2}}
         gerar_um(imovel, fotos, config, saida, sem_voz=sem_voz)
 
 
@@ -200,6 +282,7 @@ def main():
     ap.add_argument("--demo", action="store_true", help="vídeo de teste com fotos fictícias")
     ap.add_argument("--sem-voz", action="store_true", help="não chama o Edge TTS (só para teste)")
     ap.add_argument("--voz", help="força uma voz do Edge TTS (sem isso, sorteia entre as de 'vozes')")
+    ap.add_argument("--narracao2", default="", help="5.2.0: com --demo, texto narrado no 2º slide")
     ap.add_argument("--agenda", action="store_true", help="5.0.0: imóveis e notícias marcados para vídeo no CORE")
     args = ap.parse_args()
 
@@ -209,13 +292,15 @@ def main():
     marca.preparar(config)
     saida = Path(args.saida)
     if args.demo:
-        demo(config, saida, args.sem_voz)
+        demo(config, saida, args.sem_voz, args.narracao2)
         return 0
     if args.agenda and not args.url:
         return rodar_agenda(config, saida, args.limite, args.registrar, args.sem_voz)
 
     gerados = 0
+    catalogo, _ = agenda.carregar(config.get("site_url", "https://imoplace.com.br"))   # 5.2.0: narração do 2º slide
     for imovel in escolher_imoveis(config, args.url, args.limite):
+        anexar_catalogo(imovel, catalogo)
         print(f"Imóvel {imovel['codigo']}: {imovel.get('titulo_seo')}")
         if not imovel["imagens"]:
             print("  sem fotos, pulando")

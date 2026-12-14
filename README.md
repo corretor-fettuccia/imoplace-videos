@@ -21,6 +21,15 @@ ou *Agendado*, com data e hora de Brasília). Desmarcado = sem vídeo.
   última postagem). Precisa ter imagem de capa.
 - No máximo 4 vídeos por execução; o resto sai na seguinte.
 
+**Narração do segundo slide (Imoplace 5.2.0, só imóveis):** no CORE, com
+*Gerar vídeo de postagem* marcado, o campo opcional **Narração do segundo
+slide** (texto livre: preço, entrada, parcela, diferencial) vai no catálogo
+como `video.narracao2`. O primeiro slide continua narrando o título (hero); o
+segundo slide narra esse texto com a mesma voz e fica na tela o tempo previsto
+ou, se a fala for mais longa, até ela terminar (o vídeo cresce junto). Campo
+vazio = vídeo como antes. Teste local: `python gerar_videos.py --demo
+--narracao2 "Entrada de 20 mil reais."`.
+
 **Vídeo da notícia** (`videos/noticia.py`): só a imagem de capa; barra laranja
 de abertura, título palavra por palavra, capa que vira miniatura com a
 descrição em destaque, pergunta de gancho (o primeiro subtítulo `##` da

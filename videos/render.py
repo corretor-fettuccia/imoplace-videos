@@ -134,8 +134,13 @@ def camada_degrade():
 
 # ---------------------------------------------------------------- vídeo
 
+ENTRADA_VOZ_2 = 0.35    # 5.2.0: a fala do 2º slide começa logo depois da troca de cena (s)
+FOLGA_VOZ = 0.6         # tempo na tela depois que a fala termina (s)
+
+
 class Video:
-    def __init__(self, imovel, fotos, palavras, narr_inicio, narr_dur, config):
+    def __init__(self, imovel, fotos, palavras, narr_inicio, narr_dur, config, segunda=None):
+        """segunda (5.2.0): {"palavras", "dur"} da narração do segundo slide; None = comportamento anterior."""
         self.cfg = config
         self.destaque = cor(config.get("cor_destaque", "#F5B700"))
         self.texto_destaque = cor(config.get("cor_texto_destaque", "#111111"))
@@ -150,16 +155,28 @@ class Video:
         self.preco = imovel["preco_tela"]
         self.linhas_ficha = imovel["linhas_ficha"]
         self.fotos = [preparar_foto(f) for f in fotos]
-        self.palavras = [dict(p, inicio=p["inicio"] + narr_inicio, fim=p["fim"] + narr_inicio) for p in palavras]
-        self.grupos = self._agrupar_legenda()
+        self.palavras = [dict(p, inicio=p["inicio"] + narr_inicio, fim=p["fim"] + narr_inicio, parte=1) for p in palavras]
         self.degrade = camada_degrade()
 
         n = len(self.fotos)
         precisa = narr_inicio + narr_dur + 0.8
         por_foto = max(2.3, min(3.0, precisa / n))
-        if por_foto * n < precisa:
-            por_foto = precisa / n
-        self.cenas = [{"tipo": "foto", "i": i, "dur": por_foto} for i in range(n)]
+        self.inicio_voz2 = None
+        if segunda:
+            # 5.2.0: 1º slide = hero (título, como antes); 2º slide = narração livre do CORE.
+            # Cada slide fica na tela o tempo previsto ou, se a fala for maior, até ela terminar.
+            slide1 = max(por_foto, narr_inicio + narr_dur + FOLGA_VOZ)
+            self.inicio_voz2 = slide1 + ENTRADA_VOZ_2
+            slide2 = max(por_foto, ENTRADA_VOZ_2 + segunda["dur"] + FOLGA_VOZ)
+            self.cenas = [{"tipo": "foto", "i": 0, "dur": slide1}, {"tipo": "foto", "i": 1 % n, "dur": slide2}]
+            self.cenas += [{"tipo": "foto", "i": i, "dur": por_foto} for i in range(2, n)]
+            self.palavras += [dict(p, inicio=p["inicio"] + self.inicio_voz2, fim=p["fim"] + self.inicio_voz2, parte=2)
+                              for p in segunda["palavras"]]
+        else:
+            if por_foto * n < precisa:
+                por_foto = precisa / n
+            self.cenas = [{"tipo": "foto", "i": i, "dur": por_foto} for i in range(n)]
+        self.grupos = self._agrupar_legenda()
         self.cenas += [{"tipo": "ficha", "dur": 4.5}, {"tipo": "fim", "dur": 3.5}]
         t = 0.0
         for c in self.cenas:
@@ -217,7 +234,8 @@ class Video:
         for p in self.palavras:
             teste = " ".join(x["texto"] for x in atual + [p])
             if atual and (f.getlength(teste) > W - 2 * MARGEM or len(atual) >= 4
-                          or atual[-1]["texto"].endswith((".", ",", "!", "?"))):
+                          or atual[-1]["texto"].endswith((".", ",", "!", "?"))
+                          or atual[-1].get("parte") != p.get("parte")):
                 grupos.append(atual)
                 atual = []
             atual.append(p)
@@ -334,6 +352,8 @@ class Video:
         grupo = None
         for i, g in enumerate(self.grupos):
             prox = self.grupos[i + 1][0]["inicio"] if i + 1 < len(self.grupos) else g[-1]["fim"] + 0.5
+            if i + 1 < len(self.grupos) and self.grupos[i + 1][0].get("parte") != g[-1].get("parte"):
+                prox = min(prox, g[-1]["fim"] + 0.5)   # 5.2.0: a legenda do hero não fica parada até a 2ª fala
             if g[0]["inicio"] - 0.05 <= t < prox:
                 grupo = g
                 break

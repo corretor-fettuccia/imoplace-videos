@@ -43,3 +43,13 @@ def mixar(video_mudo, saida, total, narracao=None, narr_inicio=1.0, narr_dur=0.0
             "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.2f}",
             "-movflags", "+faststart", saida]
     subprocess.run(cmd, check=True)
+
+
+def juntar_vozes(primeira, segunda, atraso, saida):
+    """5.2.0: uma trilha de voz só, com a 2ª narração começando `atraso` segundos depois da 1ª.
+
+    Assim a música continua baixando uma vez para as duas falas (mixar não muda)."""
+    ms = int(round(atraso * 1000))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(primeira), "-i", str(segunda),
+                    "-filter_complex", f"[1:a]adelay={ms}:all=1[b];[0:a][b]amix=inputs=2:normalize=0:duration=longest[a]",
+                    "-map", "[a]", "-ar", "44100", "-ac", "1", str(saida)], check=True)
