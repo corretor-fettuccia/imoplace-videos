@@ -571,31 +571,30 @@
     "codigo": "1069",
     "titulo": "Terreno financiável de 225 m² no Mato Grande | Canoas | ImoPlace",
     "preco": "R$ 127.200",
-    "data": "2026-12-10",
-    "momento": "2026-12-10T15:28-03:00",
+    "data": "2026-12-14",
+    "momento": "2026-12-14T14:17-03:00",
     "video": "imovel-1069.mp4",
-    "musica": "losing-control-hartzmann-main-version-28400-02-21.mp3",
+    "musica": "maw.mp3",
     "redes": [
       {
         "rede": "facebook",
-        "id": "1163518896160475",
-        "data": "2026-12-10"
+        "id": "1133614356143698",
+        "data": "2026-12-14"
       },
       {
         "rede": "instagram",
-        "id": "18174562498464495",
-        "data": "2026-12-10"
+        "id": "18096961283198542",
+        "data": "2026-12-14"
       },
       {
         "rede": "youtube",
-        "id": "7flg65qxbI8",
-        "data": "2026-12-10"
-      },
-      {
-        "rede": "tiktok",
-        "id": "v_inbox_file~v2.7717743627111303169",
-        "data": "2026-12-10"
+        "id": "WnQIH0bW3ZY",
+        "data": "2026-12-14"
       }
+    ],
+    "narracao2": "Cansou de dividir espaço no condomínio? Que tal um pátio só seu? No Mato Grande, em Canoas, você pode financiar o terreno e a construção da sua casa juntos pelo Minha Casa Minha Vida. Me chama pra simular.",
+    "falhas": [
+      "tiktok"
     ]
   },
   "https://imoplace.com.br/noticias/a-prefeitura-cobrou-itbi-maior-que-o-contrato-n4e4efcca1423/": {
