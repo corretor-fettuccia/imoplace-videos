@@ -65,10 +65,31 @@
     "titulo": "Área rural de 8,1 hectares em Sentinela do Sul | ImoPlace",
     "preco": "R$ 425.532",
     "data": "2026-12-14",
-    "momento": "2026-12-14T11:38-03:00",
+    "momento": "2026-12-14T12:03-03:00",
     "video": "imovel-1019.mp4",
-    "musica": "maw.mp3",
-    "redes": []
+    "musica": "SoulCalm.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "29379575491709549",
+        "data": "2026-12-14"
+      },
+      {
+        "rede": "instagram",
+        "id": "18064282283802564",
+        "data": "2026-12-14"
+      },
+      {
+        "rede": "youtube",
+        "id": "Q_A96nVrGsc",
+        "data": "2026-12-14"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7719175749944805397",
+        "data": "2026-12-14"
+      }
+    ]
   },
   "https://imoplace.com.br/imoveis/cobertura-2-dormitorios-terraco-menino-deus-1056/": {
     "tipo": "imovel",
