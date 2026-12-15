@@ -891,6 +891,42 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/comprar-imovel-na-planta-vale-a-pena-n98e2e8b213e7/": {
+    "tipo": "noticia",
+    "codigo": "comprar-imovel-na-planta-vale-a-pena-n98e2e8b213e7",
+    "titulo": "Comprar imóvel na planta é bom negócio?",
+    "data": "2026-12-15",
+    "momento": "2026-12-15T10:44-03:00",
+    "video": "noticia-comprar-imovel-na-planta-vale-a-pena-n98e2e8b213e7.mp4",
+    "musica": "News.emblematic.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1119592714416913",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "instagram",
+        "id": "18112423268247527",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "youtube",
+        "id": "xiiSV5oOFrg",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7719526193399580679",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7538600270419865601",
+        "data": "2026-12-15"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/contrato-digital-barrado-sp-registro-de-imoveis-n6c86502181f3/": {
     "tipo": "noticia",
     "codigo": "contrato-digital-barrado-sp-registro-de-imoveis-n6c86502181f3",
@@ -1113,6 +1149,40 @@
     "musica": "News.emblematic.mp3",
     "redes": []
   },
+  "https://imoplace.com.br/noticias/pausa-financiamento-habitacional-calamidade-publica-nf63d51ae4c43/": {
+    "tipo": "noticia",
+    "codigo": "pausa-financiamento-habitacional-calamidade-publica-nf63d51ae4c43",
+    "titulo": "Calamidade pública: pretende financiar? Saiba quando é possível pausar as parcelas",
+    "data": "2026-12-15",
+    "momento": "2026-12-15T10:42-03:00",
+    "video": "noticia-pausa-financiamento-habitacional-calamidade-publica-nf63d51ae4c43.mp4",
+    "musica": "LowEnergy.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1487971549350115",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "instagram",
+        "id": "18151068556571294",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "youtube",
+        "id": "C2VY5eZlTNo",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7538600733869305856",
+        "data": "2026-12-15"
+      }
+    ],
+    "falhas": [
+      "tiktok"
+    ]
+  },
   "https://imoplace.com.br/noticias/pausa-financiamento-minha-casa-minha-vida-desemprego-nade58521f0df/": {
     "tipo": "noticia",
     "codigo": "pausa-financiamento-minha-casa-minha-vida-desemprego-nade58521f0df",
@@ -1274,6 +1344,40 @@
         "id": "urn:li:ugcPost:7537294768112820224",
         "data": "2026-12-11"
       }
+    ]
+  },
+  "https://imoplace.com.br/noticias/sac-e-price-no-financiamento-imobiliario-o-que-muda-na-parce-na03f1a91c7f3/": {
+    "tipo": "noticia",
+    "codigo": "sac-e-price-no-financiamento-imobiliario-o-que-muda-na-parce-na03f1a91c7f3",
+    "titulo": "SAC e Price no financiamento imobiliário: o que muda na parcela e no valor financiado?",
+    "data": "2026-12-15",
+    "momento": "2026-12-15T10:44-03:00",
+    "video": "noticia-sac-e-price-no-financiamento-imobiliario-o-que-muda-na-parce-na03f1a91c7f3.mp4",
+    "musica": "music-40s-continua.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "988247330778571",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "instagram",
+        "id": "18111967355116041",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "youtube",
+        "id": "pZyEk5_Z8t4",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7538601246174339072",
+        "data": "2026-12-15"
+      }
+    ],
+    "falhas": [
+      "tiktok"
     ]
   }
 }
