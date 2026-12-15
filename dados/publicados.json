@@ -89,6 +89,39 @@
       "tiktok"
     ]
   },
+  "https://imoplace.com.br/imoveis/arte-cidade-nilo-bela-vista-porto-alegre-1064/": {
+    "tipo": "imovel",
+    "codigo": "1064",
+    "titulo": "Arte Cidade Nilo Melnick | 273 a 330m² | Bela Vista POA | Imoplace",
+    "preco": "R$ 8.630.186",
+    "data": "2026-12-15",
+    "momento": "2026-12-15T00:03-03:00",
+    "video": "imovel-1064.mp4",
+    "musica": "maw.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "991425123764174",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "instagram",
+        "id": "18582499780074973",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "youtube",
+        "id": "Ke4s-bNSTmQ",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7719361183869847573",
+        "data": "2026-12-15"
+      }
+    ],
+    "narracao2": "Últimas unidades no Cidade do Nilo, um empreendimento com o padrão Melnick.\nAproveite a oportunidade de fazer parte desse excelente investimento, entãoConsulte as condições exclusivas e flexíveis direto com a incorporadora!"
+  },
   "https://imoplace.com.br/imoveis/cobertura-2-dormitorios-terraco-menino-deus-1056/": {
     "tipo": "imovel",
     "codigo": "1056",
@@ -693,20 +726,35 @@
     "tipo": "noticia",
     "codigo": "aquisicao-terreno-construcao-como-funciona-nec8dd0ad283d",
     "titulo": "como funciona aquisição de terreno e construção pela caixa",
-    "data": "2026-12-07",
-    "momento": "2026-12-07T20:50-03:00",
+    "data": "2026-12-15",
+    "momento": "2026-12-15T00:02-03:00",
     "video": "noticia-aquisicao-terreno-construcao-como-funciona-nec8dd0ad283d.mp4",
-    "musica": "losing-control-hartzmann-main-version-28400-02-21.mp3",
+    "musica": "music-40s-continua.mp3",
     "redes": [
       {
         "rede": "facebook",
-        "id": "1526004302760117",
-        "data": "2026-12-07"
+        "id": "1185778451040858",
+        "data": "2026-12-15"
       },
       {
         "rede": "instagram",
-        "id": "17992168766878707",
-        "data": "2026-12-07"
+        "id": "18135040921696647",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "youtube",
+        "id": "Assg_iTWvF8",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7719361264375777300",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7538439270609485824",
+        "data": "2026-12-15"
       }
     ]
   },
