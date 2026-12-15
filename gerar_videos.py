@@ -47,6 +47,34 @@ def baixar_fotos(urls, pasta, maximo):
     return caminhos
 
 
+NAVEGADOR = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                  "Chrome/131.0 Safari/537.36",
+    "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+    "Accept-Language": "pt-BR,pt;q=0.9",
+}
+
+
+def baixar_capa_navegador(url, pasta):
+    """2ª tentativa da capa da notícia com cabeçalho de navegador (alguns sites oficiais bloqueiam robôs)."""
+    import requests
+    from urllib.parse import urlsplit
+    if not url:
+        return []
+    partes = urlsplit(url)
+    try:
+        r = requests.get(url, headers={**NAVEGADOR, "Referer": f"{partes.scheme}://{partes.netloc}/"}, timeout=40)
+        r.raise_for_status()
+        if not r.headers.get("content-type", "image").startswith("image"):
+            raise ValueError(f"não é imagem ({r.headers.get('content-type')})")
+    except Exception as erro:
+        print(f"  capa também falhou como navegador ({erro})")
+        return []
+    destino = pasta / f"capa{Path(partes.path).suffix or '.jpg'}"
+    destino.write_bytes(r.content)
+    return [destino]
+
+
 def narracao_segunda(imovel):
     """5.2.0: texto do 2º slide marcado no CORE (vem no catálogo público). Vazio = comportamento anterior."""
     video = (imovel.get("catalogo") or {}).get("video") or {}
@@ -211,10 +239,10 @@ def rodar_agenda(config, saida, limite, registrar, sem_voz=False):
                 tmp = Path(tmp)
                 if tipo == "noticia":
                     print(f"Notícia {item['codigo']} ({motivo}): {item.get('titulo')}")
-                    capa = baixar_fotos([item["capa"]], tmp, 1)
+                    capa = baixar_fotos([item["capa"]], tmp, 1) or baixar_capa_navegador(item["capa"], tmp)
                     if not capa:
-                        print("  capa não baixou, pulando")
-                        continue
+                        print("  capa bloqueada pelo site de origem; usando a capa da marca")
+                        capa = [noticia.capa_reserva(tmp / "capa_reserva.jpg", config)]
                     musica = controle.sortear_musica(controle.PASTA_MUSICAS_NOTICIAS)
                     print(f"  música: {musica.name if musica else 'nenhuma'}")
                     arquivo = noticia.gerar(item, capa[0], config, saida, musica=musica, sem_voz=sem_voz, voz=_voz(config))

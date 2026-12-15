@@ -116,6 +116,33 @@ def roteiro(artigo):
 
 
 # ---------------------------------------------------------------- desenho
+def capa_reserva(destino, config):
+    """Capa de marca para quando o site de origem bloqueia a foto da notícia (ex.: 403 da Caixa).
+    Fundo azul da marca em degradê com o logo no centro; o vídeo segue normalmente."""
+    w, h = 1600, 1000
+    topo, base = (1, 69, 155), (8, 30, 70)
+    img = Image.new("RGB", (w, h))
+    px = img.load()
+    for y in range(h):
+        k = y / (h - 1)
+        cor = tuple(int(topo[i] + (base[i] - topo[i]) * k) for i in range(3))
+        for x in range(w):
+            px[x, y] = cor
+    logo_path = config.get("_logo") or str(Path(__file__).resolve().parent.parent / "assets" / "logo.png")
+    try:
+        logo = Image.open(logo_path).convert("RGBA")
+        # o logo vem em fundo branco: deixa o quase-branco transparente para assentar no azul
+        logo.putdata([(r, g, b, 0) if min(r, g, b) > 238 else (r, g, b, a) for r, g, b, a in logo.getdata()])
+        lw = int(w * 0.15)   # pequeno: o vídeo recorta a capa em 9:16 e em cartão 16:10
+        logo = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
+        img.paste(logo, ((w - logo.width) // 2, (h - logo.height) // 2), logo)
+    except Exception as erro:  # sem logo, fica só o fundo
+        print(f"  capa reserva sem logo ({erro})")
+    destino = Path(destino)
+    img.save(destino, quality=90)
+    return destino
+
+
 def _capa(caminho):
     img = Image.open(caminho)
     img = ImageOps.exif_transpose(img).convert("RGB")
