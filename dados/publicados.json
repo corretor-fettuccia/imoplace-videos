@@ -1412,5 +1412,41 @@
     "falhas": [
       "tiktok"
     ]
+  },
+  "https://imoplace.com.br/noticias/terreno-e-construcao-ou-apartamento-n992d2e6b6b2c/": {
+    "tipo": "noticia",
+    "codigo": "terreno-e-construcao-ou-apartamento-n992d2e6b6b2c",
+    "titulo": "Por que a aquisição de terreno e construção pode sair muito mais em conta do que um apartamento?",
+    "data": "2026-12-15",
+    "momento": "2026-12-15T19:15-03:00",
+    "video": "noticia-terreno-e-construcao-ou-apartamento-n992d2e6b6b2c.mp4",
+    "musica": "music-40s-continua.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "2078654449482977",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "instagram",
+        "id": "17918515002577448",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "youtube",
+        "id": "g8tMvNGzT_Q",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7719657978408699910",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7538729029110157312",
+        "data": "2026-12-15"
+      }
+    ]
   }
 }
