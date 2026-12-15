@@ -496,6 +496,39 @@
       }
     ]
   },
+  "https://imoplace.com.br/imoveis/residencial-boa-vista-gramado-mcmv-1073/": {
+    "tipo": "imovel",
+    "codigo": "1073",
+    "titulo": "Residencial Boa Vista Gramado | Apartamentos na planta | Imoplace",
+    "preco": "R$ 353.524",
+    "data": "2026-12-15",
+    "momento": "2026-12-15T18:23-03:00",
+    "video": "imovel-1073.mp4",
+    "musica": "SoulCalm.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1523765306333121",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "instagram",
+        "id": "18375827278243803",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "youtube",
+        "id": "gFzvqcOH8pM",
+        "data": "2026-12-15"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7719644310492301320",
+        "data": "2026-12-15"
+      }
+    ],
+    "narracao2": "Entrada 20% restante parcelado em 36X, Já pensou no investimento em Gramado, ainda pode financiar 90% pela CAIXA!"
+  },
   "https://imoplace.com.br/imoveis/sobrado-671m2-total-330m2-privativo-nova-santa-rita-1012/": {
     "tipo": "imovel",
     "codigo": "1012",
