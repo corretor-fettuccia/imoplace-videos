@@ -1364,6 +1364,42 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/reforma-tributaria-impacto-preco-imoveis-ibs-cbs-n0be3c163eb62/": {
+    "tipo": "noticia",
+    "codigo": "reforma-tributaria-impacto-preco-imoveis-ibs-cbs-n0be3c163eb62",
+    "titulo": "Reforma Tributária pode mudar o preço dos imóveis?",
+    "data": "2026-12-16",
+    "momento": "2026-12-16T16:04-03:00",
+    "video": "noticia-reforma-tributaria-impacto-preco-imoveis-ibs-cbs-n0be3c163eb62.mp4",
+    "musica": "LowEnergy.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1479664200346981",
+        "data": "2026-12-16"
+      },
+      {
+        "rede": "instagram",
+        "id": "18133988596922467",
+        "data": "2026-12-16"
+      },
+      {
+        "rede": "youtube",
+        "id": "G2r9Ymfh6_0",
+        "data": "2026-12-16"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7719980172702861333",
+        "data": "2026-12-16"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7539043445189988353",
+        "data": "2026-12-16"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/regras-fgts-compra-imovel-n8571c33a6cfe/": {
     "tipo": "noticia",
     "codigo": "regras-fgts-compra-imovel-n8571c33a6cfe",
