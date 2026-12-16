@@ -594,13 +594,34 @@
   "https://imoplace.com.br/imoveis/terreno-407-m2-centro-canoas-1067/": {
     "tipo": "imovel",
     "codigo": "1067",
-    "titulo": "Terreno 407 m² no Centro de Canoas, 11m x 37m | ImoPlace",
+    "titulo": "Terreno 407 m² no Centro de Canoas, 11m x 37m | Imoplace",
     "preco": "R$ 740.000",
-    "data": "2026-12-09",
-    "momento": "2026-12-09T09:28-03:00",
+    "data": "2026-12-16",
+    "momento": "2026-12-16T11:06-03:00",
     "video": "imovel-1067.mp4",
-    "musica": "limitless-desert-hartzmann-main-version-20855-02-28.mp3",
-    "redes": []
+    "musica": "losing-control-hartzmann-main-version-28400-02-21.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1517531563625099",
+        "data": "2026-12-16"
+      },
+      {
+        "rede": "instagram",
+        "id": "18111507200363827",
+        "data": "2026-12-16"
+      },
+      {
+        "rede": "youtube",
+        "id": "Gp5UlsWuwyQ",
+        "data": "2026-12-16"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7719902952127940616",
+        "data": "2026-12-16"
+      }
+    ]
   },
   "https://imoplace.com.br/imoveis/terreno-484m2-canoas-niteroi-1047/": {
     "tipo": "imovel",
@@ -1446,6 +1467,42 @@
         "rede": "linkedin",
         "id": "urn:li:ugcPost:7538729029110157312",
         "data": "2026-12-15"
+      }
+    ]
+  },
+  "https://imoplace.com.br/noticias/vendedor-faleceu-antes-registro-imovel-n658bf81ed70c/": {
+    "tipo": "noticia",
+    "codigo": "vendedor-faleceu-antes-registro-imovel-n658bf81ed70c",
+    "titulo": "Comprei um imóvel e o vendedor faleceu antes do registro. E agora?",
+    "data": "2026-12-16",
+    "momento": "2026-12-16T11:05-03:00",
+    "video": "noticia-vendedor-faleceu-antes-registro-imovel-n658bf81ed70c.mp4",
+    "musica": "News.emblematic.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "2606630979846092",
+        "data": "2026-12-16"
+      },
+      {
+        "rede": "instagram",
+        "id": "18105595355194711",
+        "data": "2026-12-16"
+      },
+      {
+        "rede": "youtube",
+        "id": "4BOZ747vom4",
+        "data": "2026-12-16"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7719903393355696135",
+        "data": "2026-12-16"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7538968440007454720",
+        "data": "2026-12-16"
       }
     ]
   }
