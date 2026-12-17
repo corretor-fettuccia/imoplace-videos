@@ -875,6 +875,42 @@
       "tiktok"
     ]
   },
+  "https://imoplace.com.br/noticias/alteracoes-minha-casa-minha-vida-dezembro-2026-n586b754fd11f/": {
+    "tipo": "noticia",
+    "codigo": "alteracoes-minha-casa-minha-vida-dezembro-2026-n586b754fd11f",
+    "titulo": "Alterações no Minha Casa Minha Vida - Dezembro 2026",
+    "data": "2026-12-17",
+    "momento": "2026-12-17T20:26-03:00",
+    "video": "noticia-alteracoes-minha-casa-minha-vida-dezembro-2026-n586b754fd11f.mp4",
+    "musica": "music-40s-continua.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1167322079019036",
+        "data": "2026-12-17"
+      },
+      {
+        "rede": "instagram",
+        "id": "17930071887446431",
+        "data": "2026-12-17"
+      },
+      {
+        "rede": "youtube",
+        "id": "NM2l9mbN_is",
+        "data": "2026-12-17"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7720418297098864661",
+        "data": "2026-12-17"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7539471528065794049",
+        "data": "2026-12-17"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/aquisicao-terreno-construcao-como-funciona-nec8dd0ad283d/": {
     "tipo": "noticia",
     "codigo": "aquisicao-terreno-construcao-como-funciona-nec8dd0ad283d",
