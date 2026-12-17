@@ -62,6 +62,39 @@
       "tiktok"
     ]
   },
+  "https://imoplace.com.br/imoveis/apartamento-mobiliado-2-dormitorios-centro-tramandai-1074/": {
+    "tipo": "imovel",
+    "codigo": "1074",
+    "titulo": "Apartamento mobiliado 2 dormitórios no Centro de Tramandaí | Imoplace",
+    "preco": "R$ 413.000",
+    "data": "2026-12-17",
+    "momento": "2026-12-17T17:30-03:00",
+    "video": "imovel-1074.mp4",
+    "musica": "losing-control-hartzmann-main-version-28400-02-21.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "2199364537374194",
+        "data": "2026-12-17"
+      },
+      {
+        "rede": "instagram",
+        "id": "18113277065223890",
+        "data": "2026-12-17"
+      },
+      {
+        "rede": "youtube",
+        "id": "uYNWweE_tFE",
+        "data": "2026-12-17"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7720373234123491349",
+        "data": "2026-12-17"
+      }
+    ],
+    "narracao2": "Excelente localização, mobiliado e pronto para morar"
+  },
   "https://imoplace.com.br/imoveis/apartamento-mobiliado-canoas-rs-1052/": {
     "tipo": "imovel",
     "codigo": "1052",
