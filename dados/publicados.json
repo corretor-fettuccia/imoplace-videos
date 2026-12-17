@@ -1240,6 +1240,42 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/mcmv-comprar-imovel-usado-com-financiamento-ativo-n2416f59c64c7/": {
+    "tipo": "noticia",
+    "codigo": "mcmv-comprar-imovel-usado-com-financiamento-ativo-n2416f59c64c7",
+    "titulo": "Posso comprar imóvel usado e ainda financiado pelo MCMV?",
+    "data": "2026-12-17",
+    "momento": "2026-12-17T19:28-03:00",
+    "video": "noticia-mcmv-comprar-imovel-usado-com-financiamento-ativo-n2416f59c64c7.mp4",
+    "musica": "LowEnergy.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1178410254600703",
+        "data": "2026-12-17"
+      },
+      {
+        "rede": "instagram",
+        "id": "18106337642650103",
+        "data": "2026-12-17"
+      },
+      {
+        "rede": "youtube",
+        "id": "SOqdPcOUgA0",
+        "data": "2026-12-17"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7720403864909957127",
+        "data": "2026-12-17"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7539457120363057152",
+        "data": "2026-12-17"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/mcmv-subsidio-imovel-ne0e351e35ef6/": {
     "tipo": "noticia",
     "codigo": "mcmv-subsidio-imovel-ne0e351e35ef6",
