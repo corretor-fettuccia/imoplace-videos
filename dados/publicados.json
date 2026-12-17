@@ -1,4 +1,37 @@
 {
+  "https://imoplace.com.br/imoveis/apartamento-203m2-mobiliado-tres-figueiras-capitulo-1-1063/": {
+    "tipo": "imovel",
+    "codigo": "1063",
+    "titulo": "Apartamento 203m² Mobiliado Três Figueiras | Capítulo 1 | Imoplace",
+    "preco": "R$ 3.650.000",
+    "data": "2026-12-17",
+    "momento": "2026-12-17T08:53-03:00",
+    "video": "imovel-1063.mp4",
+    "musica": "SoulCalm.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1539170114796735",
+        "data": "2026-12-17"
+      },
+      {
+        "rede": "instagram",
+        "id": "18136270369836710",
+        "data": "2026-12-17"
+      },
+      {
+        "rede": "youtube",
+        "id": "2bxcvBHuDkY",
+        "data": "2026-12-17"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7720239981662455826",
+        "data": "2026-12-17"
+      }
+    ],
+    "narracao2": "Projeto arquitetônico marcante com 203 m² com 3 dormitórios e 3 vagas, pronto para morar e já mobiliado com automação."
+  },
   "https://imoplace.com.br/imoveis/apartamento-3-dormitorios-sacada-santana-porto-alegre-1060/": {
     "tipo": "imovel",
     "codigo": "1060",
