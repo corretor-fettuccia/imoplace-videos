@@ -1260,6 +1260,42 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/imoveis-rurais-alteracao-legislacao-parcelamento-pl-6088-202-na5771580c062/": {
+    "tipo": "noticia",
+    "codigo": "imoveis-rurais-alteracao-legislacao-parcelamento-pl-6088-202-na5771580c062",
+    "titulo": "Imóveis Rurais - alteração na legislação significativa para o setor imobiliário.",
+    "data": "2026-12-18",
+    "momento": "2026-12-18T12:42-03:00",
+    "video": "noticia-imoveis-rurais-alteracao-legislacao-parcelamento-pl-6088-202-na5771580c062.mp4",
+    "musica": "LowEnergy.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "29207408592264081",
+        "data": "2026-12-18"
+      },
+      {
+        "rede": "instagram",
+        "id": "18148889308608995",
+        "data": "2026-12-18"
+      },
+      {
+        "rede": "youtube",
+        "id": "J0KqgnJc0GA",
+        "data": "2026-12-18"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7720670082489288710",
+        "data": "2026-12-18"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7539717264359645184",
+        "data": "2026-12-18"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/isencao-itbi-canoas-n41d363232e45/": {
     "tipo": "noticia",
     "codigo": "isencao-itbi-canoas-n41d363232e45",
