@@ -1116,6 +1116,42 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/comprei-imovel-sem-registro-sou-proprietario-nee14480fa900/": {
+    "tipo": "noticia",
+    "codigo": "comprei-imovel-sem-registro-sou-proprietario-nee14480fa900",
+    "titulo": "Comprei um imóvel, mas não registrei. Sou realmente o proprietário?",
+    "data": "2026-12-18",
+    "momento": "2026-12-18T08:04-03:00",
+    "video": "noticia-comprei-imovel-sem-registro-sou-proprietario-nee14480fa900.mp4",
+    "musica": "music-40s-continua.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1491846512449956",
+        "data": "2026-12-18"
+      },
+      {
+        "rede": "instagram",
+        "id": "18123049982327277",
+        "data": "2026-12-18"
+      },
+      {
+        "rede": "youtube",
+        "id": "Cz46v6uLVsI",
+        "data": "2026-12-18"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7720598593299826709",
+        "data": "2026-12-18"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7539647329692246017",
+        "data": "2026-12-18"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/contrato-digital-barrado-sp-registro-de-imoveis-n6c86502181f3/": {
     "tipo": "noticia",
     "codigo": "contrato-digital-barrado-sp-registro-de-imoveis-n6c86502181f3",
@@ -1149,6 +1185,42 @@
         "rede": "linkedin",
         "id": "urn:li:ugcPost:7538334950689837056",
         "data": "2026-12-14"
+      }
+    ]
+  },
+  "https://imoplace.com.br/noticias/criptoativos-fragilidade-seguranca-patrimonial-n6282639bb1be/": {
+    "tipo": "noticia",
+    "codigo": "criptoativos-fragilidade-seguranca-patrimonial-n6282639bb1be",
+    "titulo": "Criptoativos: a fragilidade que vai além da volatilidade",
+    "data": "2026-12-18",
+    "momento": "2026-12-18T08:03-03:00",
+    "video": "noticia-criptoativos-fragilidade-seguranca-patrimonial-n6282639bb1be.mp4",
+    "musica": "News.emblematic.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1976207107083582",
+        "data": "2026-12-18"
+      },
+      {
+        "rede": "instagram",
+        "id": "18357953974265589",
+        "data": "2026-12-18"
+      },
+      {
+        "rede": "youtube",
+        "id": "8w2EF7l2Btc",
+        "data": "2026-12-18"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7720598989292374036",
+        "data": "2026-12-18"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7539647854806720512",
+        "data": "2026-12-18"
       }
     ]
   },
@@ -1216,6 +1288,42 @@
         "rede": "tiktok",
         "id": "v_inbox_file~v2.7717403759059601416",
         "data": "2026-12-09"
+      }
+    ]
+  },
+  "https://imoplace.com.br/noticias/itbi-ou-itcd-diferencas-transmissao-imovel-n1af40a9b23bc/": {
+    "tipo": "noticia",
+    "codigo": "itbi-ou-itcd-diferencas-transmissao-imovel-n1af40a9b23bc",
+    "titulo": "ITBI ou ITCD: as diferenças práticas na transmissão do imóvel",
+    "data": "2026-12-18",
+    "momento": "2026-12-18T08:04-03:00",
+    "video": "noticia-itbi-ou-itcd-diferencas-transmissao-imovel-n1af40a9b23bc.mp4",
+    "musica": "LowEnergy.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1543258581042026",
+        "data": "2026-12-18"
+      },
+      {
+        "rede": "instagram",
+        "id": "18125222498047824",
+        "data": "2026-12-18"
+      },
+      {
+        "rede": "youtube",
+        "id": "iy7ov2lIpmg",
+        "data": "2026-12-18"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7720599345209280533",
+        "data": "2026-12-18"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7539648212773654530",
+        "data": "2026-12-18"
       }
     ]
   },
