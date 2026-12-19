@@ -1518,6 +1518,42 @@
     "musica": "News.emblematic.mp3",
     "redes": []
   },
+  "https://imoplace.com.br/noticias/parcelamento-direto-imovel-sem-banco-como-avaliar-ncd2da26de870/": {
+    "tipo": "noticia",
+    "codigo": "parcelamento-direto-imovel-sem-banco-como-avaliar-ncd2da26de870",
+    "titulo": "Parcelamento direto sem banco: quando faz sentido?",
+    "data": "2026-12-19",
+    "momento": "2026-12-19T17:08-03:00",
+    "video": "noticia-parcelamento-direto-imovel-sem-banco-como-avaliar-ncd2da26de870.mp4",
+    "musica": "LowEnergy.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1118433021211338",
+        "data": "2026-12-19"
+      },
+      {
+        "rede": "instagram",
+        "id": "18372413944301417",
+        "data": "2026-12-19"
+      },
+      {
+        "rede": "youtube",
+        "id": "dDy32sqQ8xA",
+        "data": "2026-12-19"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7721109416103381012",
+        "data": "2026-12-19"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7540146428313038848",
+        "data": "2026-12-19"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/pausa-financiamento-habitacional-calamidade-publica-nf63d51ae4c43/": {
     "tipo": "noticia",
     "codigo": "pausa-financiamento-habitacional-calamidade-publica-nf63d51ae4c43",
