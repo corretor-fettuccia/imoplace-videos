@@ -1751,6 +1751,42 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/riscos-investimentos-imoveis-acoes-criptoativos-renda-fixa-nba749596ba52/": {
+    "tipo": "noticia",
+    "codigo": "riscos-investimentos-imoveis-acoes-criptoativos-renda-fixa-nba749596ba52",
+    "titulo": "Investimentos e construção patrimonial: diferentes ativos, diferentes riscos",
+    "data": "2026-12-19",
+    "momento": "2026-12-19T08:43-03:00",
+    "video": "noticia-riscos-investimentos-imoveis-acoes-criptoativos-renda-fixa-nba749596ba52.mp4",
+    "musica": "music-40s-continua.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1040293955794772",
+        "data": "2026-12-19"
+      },
+      {
+        "rede": "instagram",
+        "id": "17941731444414716",
+        "data": "2026-12-19"
+      },
+      {
+        "rede": "youtube",
+        "id": "7c_KsQz3Agk",
+        "data": "2026-12-19"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7720979848378304533",
+        "data": "2026-12-19"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7540019738605834240",
+        "data": "2026-12-19"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/sac-e-price-no-financiamento-imobiliario-o-que-muda-na-parce-na03f1a91c7f3/": {
     "tipo": "noticia",
     "codigo": "sac-e-price-no-financiamento-imobiliario-o-que-muda-na-parce-na03f1a91c7f3",
@@ -1783,6 +1819,42 @@
     ],
     "falhas": [
       "tiktok"
+    ]
+  },
+  "https://imoplace.com.br/noticias/sfh-vai-acabar-credito-imobiliario-2027-n7eca5abf4d0a/": {
+    "tipo": "noticia",
+    "codigo": "sfh-vai-acabar-credito-imobiliario-2027-n7eca5abf4d0a",
+    "titulo": "O SFH vai acabar? O que muda no financiamento imobiliário em 2027",
+    "data": "2026-12-19",
+    "momento": "2026-12-19T08:44-03:00",
+    "video": "noticia-sfh-vai-acabar-credito-imobiliario-2027-n7eca5abf4d0a.mp4",
+    "musica": "News.emblematic.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "2773410533117176",
+        "data": "2026-12-19"
+      },
+      {
+        "rede": "instagram",
+        "id": "18180464014459356",
+        "data": "2026-12-19"
+      },
+      {
+        "rede": "youtube",
+        "id": "OZoaHpauNNI",
+        "data": "2026-12-19"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7720980114707744789",
+        "data": "2026-12-19"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7540020134753755136",
+        "data": "2026-12-19"
+      }
     ]
   },
   "https://imoplace.com.br/noticias/terreno-e-construcao-ou-apartamento-n992d2e6b6b2c/": {
