@@ -1152,6 +1152,42 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/contrato-de-gaveta-riscos-imovel-n14f5a9bee995/": {
+    "tipo": "noticia",
+    "codigo": "contrato-de-gaveta-riscos-imovel-n14f5a9bee995",
+    "titulo": "Contrato de gaveta: uma economia que pode custar o imóvel",
+    "data": "2026-12-20",
+    "momento": "2026-12-20T12:09-03:00",
+    "video": "noticia-contrato-de-gaveta-riscos-imovel-n14f5a9bee995.mp4",
+    "musica": "music-40s-continua.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1072785301888512",
+        "data": "2026-12-20"
+      },
+      {
+        "rede": "instagram",
+        "id": "18657690370050099",
+        "data": "2026-12-20"
+      },
+      {
+        "rede": "youtube",
+        "id": "W4CWH57HKMc",
+        "data": "2026-12-20"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7721403869867182100",
+        "data": "2026-12-20"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7540433755904143360",
+        "data": "2026-12-20"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/contrato-digital-barrado-sp-registro-de-imoveis-n6c86502181f3/": {
     "tipo": "noticia",
     "codigo": "contrato-digital-barrado-sp-registro-de-imoveis-n6c86502181f3",
