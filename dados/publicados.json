@@ -1538,6 +1538,42 @@
     "musica": "imoplace-noticia-manchete-108bpm.mp3",
     "redes": []
   },
+  "https://imoplace.com.br/noticias/mecanizacao-industrializacao-construcao-civil-bim-n14812988b5a8/": {
+    "tipo": "noticia",
+    "codigo": "mecanizacao-industrializacao-construcao-civil-bim-n14812988b5a8",
+    "titulo": "A construção civil será a próxima a acelerar a mecanização?",
+    "data": "2026-12-21",
+    "momento": "2026-12-21T15:45-03:00",
+    "video": "noticia-mecanizacao-industrializacao-construcao-civil-bim-n14812988b5a8.mp4",
+    "musica": "LowEnergy.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1643890096988262",
+        "data": "2026-12-21"
+      },
+      {
+        "rede": "instagram",
+        "id": "18103236467422381",
+        "data": "2026-12-21"
+      },
+      {
+        "rede": "youtube",
+        "id": "-xH8izIKgII",
+        "data": "2026-12-21"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7721830314138224661",
+        "data": "2026-12-21"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7540850479279439873",
+        "data": "2026-12-21"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/mercado-alto-padrao-como-esta-em-tempos-de-crise-n35bf6eb183ce/": {
     "tipo": "noticia",
     "codigo": "mercado-alto-padrao-como-esta-em-tempos-de-crise-n35bf6eb183ce",
