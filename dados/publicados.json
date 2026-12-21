@@ -1332,6 +1332,42 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/imovel-ou-criptoativo-riscos-liquidez-investimento-nd725bdc24aee/": {
+    "tipo": "noticia",
+    "codigo": "imovel-ou-criptoativo-riscos-liquidez-investimento-nd725bdc24aee",
+    "titulo": "Imóvel ou criptoativo: o que pesa na escolha?",
+    "data": "2026-12-21",
+    "momento": "2026-12-20T22:56-03:00",
+    "video": "noticia-imovel-ou-criptoativo-riscos-liquidez-investimento-nd725bdc24aee.mp4",
+    "musica": "News.emblematic.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "2617965068708851",
+        "data": "2026-12-21"
+      },
+      {
+        "rede": "instagram",
+        "id": "18118931861165663",
+        "data": "2026-12-21"
+      },
+      {
+        "rede": "youtube",
+        "id": "MAyLfX34bLA",
+        "data": "2026-12-21"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7721568671377852437",
+        "data": "2026-12-21"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7540596621001129984",
+        "data": "2026-12-21"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/isencao-itbi-canoas-n41d363232e45/": {
     "tipo": "noticia",
     "codigo": "isencao-itbi-canoas-n41d363232e45",
