@@ -1116,6 +1116,42 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/comprei-imovel-divida-iptu-quem-paga-nca32988a48fe/": {
+    "tipo": "noticia",
+    "codigo": "comprei-imovel-divida-iptu-quem-paga-nca32988a48fe",
+    "titulo": "Comprei um imóvel com dívidas de IPTU. Quem paga?",
+    "data": "2026-12-22",
+    "momento": "2026-12-22T08:58-03:00",
+    "video": "noticia-comprei-imovel-divida-iptu-quem-paga-nca32988a48fe.mp4",
+    "musica": "music-40s-continua.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "2300140327582132",
+        "data": "2026-12-22"
+      },
+      {
+        "rede": "instagram",
+        "id": "17933744772185247",
+        "data": "2026-12-22"
+      },
+      {
+        "rede": "youtube",
+        "id": "IfpXWbjZVC8",
+        "data": "2026-12-22"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7722096968356628498",
+        "data": "2026-12-22"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7541110517910867968",
+        "data": "2026-12-22"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/comprei-imovel-sem-registro-sou-proprietario-nee14480fa900/": {
     "tipo": "noticia",
     "codigo": "comprei-imovel-sem-registro-sou-proprietario-nee14480fa900",
