@@ -725,32 +725,35 @@
   "https://imoplace.com.br/imoveis/terreno-484m2-canoas-niteroi-1047/": {
     "tipo": "imovel",
     "codigo": "1047",
-    "titulo": "Terreno Regularizado 484m² à Venda no Bairro Niterói Canoas | ImoPlace",
+    "titulo": "Terreno Regularizado 484m² à Venda no Bairro Niterói Canoas | Imoplace",
     "preco": "R$ 210.000",
-    "data": "2026-12-12",
-    "momento": "2026-12-12T14:30-03:00",
+    "data": "2026-12-22",
+    "momento": "2026-12-22T13:42-03:00",
     "video": "imovel-1047.mp4",
     "musica": "losing-control-hartzmann-main-version-28400-02-21.mp3",
     "redes": [
       {
         "rede": "facebook",
-        "id": "1798560194534759",
-        "data": "2026-12-12"
+        "id": "1204841225395562",
+        "data": "2026-12-22"
       },
       {
         "rede": "instagram",
-        "id": "18123554957047070",
-        "data": "2026-12-12"
+        "id": "18137309641790596",
+        "data": "2026-12-22"
       },
       {
         "rede": "youtube",
-        "id": "IvbqCV1POBk",
-        "data": "2026-12-12"
+        "id": "JI2go3MkhZs",
+        "data": "2026-12-22"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7722169680970041345",
+        "data": "2026-12-22"
       }
     ],
-    "falhas": [
-      "tiktok"
-    ]
+    "narracao2": "Excelente potencial para aquisição de terreno e construção, pensou em casa sem dividir espaço com ninguém ?"
   },
   "https://imoplace.com.br/imoveis/terreno-financiavel-225m2-mato-grande-canoas-1069/": {
     "tipo": "imovel",
@@ -965,6 +968,42 @@
         "rede": "instagram",
         "id": "18183625102446664",
         "data": "2026-12-08"
+      }
+    ]
+  },
+  "https://imoplace.com.br/noticias/avaliacao-bancaria-acima-do-preco-entrada-imovel-nf4713cf09169/": {
+    "tipo": "noticia",
+    "codigo": "avaliacao-bancaria-acima-do-preco-entrada-imovel-nf4713cf09169",
+    "titulo": "Imóvel 100% financiado: como funciona na prática?",
+    "data": "2026-12-22",
+    "momento": "2026-12-22T13:41-03:00",
+    "video": "noticia-avaliacao-bancaria-acima-do-preco-entrada-imovel-nf4713cf09169.mp4",
+    "musica": "News.emblematic.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1209622024779770",
+        "data": "2026-12-22"
+      },
+      {
+        "rede": "instagram",
+        "id": "18139244596665681",
+        "data": "2026-12-22"
+      },
+      {
+        "rede": "youtube",
+        "id": "tnMo9Nz5umM",
+        "data": "2026-12-22"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7722169990191695878",
+        "data": "2026-12-22"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7541182113534881793",
+        "data": "2026-12-22"
       }
     ]
   },
