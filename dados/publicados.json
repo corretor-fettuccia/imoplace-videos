@@ -755,6 +755,39 @@
     ],
     "narracao2": "Excelente potencial para aquisição de terreno e construção, pensou em casa sem dividir espaço com ninguém ?"
   },
+  "https://imoplace.com.br/imoveis/terreno-a-venda-residencial-jardins-centro-nova-santa-rita-c-1077/": {
+    "tipo": "imovel",
+    "codigo": "1077",
+    "titulo": "Terreno de esquina no Residencial Jardins | Nova Santa Rita | Imoplace",
+    "preco": "R$ 302.400",
+    "data": "2026-12-22",
+    "momento": "2026-12-22T16:52-03:00",
+    "video": "imovel-1077.mp4",
+    "musica": "SoulCalm.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1829411238285167",
+        "data": "2026-12-22"
+      },
+      {
+        "rede": "instagram",
+        "id": "18130902604918975",
+        "data": "2026-12-22"
+      },
+      {
+        "rede": "youtube",
+        "id": "rSu2ryXe0aU",
+        "data": "2026-12-22"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7722218690573551668",
+        "data": "2026-12-22"
+      }
+    ],
+    "narracao2": "Para quem procura um local exuberante para desfrutar de terreno e construção"
+  },
   "https://imoplace.com.br/imoveis/terreno-financiavel-225m2-mato-grande-canoas-1069/": {
     "tipo": "imovel",
     "codigo": "1069",
