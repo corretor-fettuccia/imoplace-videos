@@ -1,4 +1,37 @@
 {
+  "https://imoplace.com.br/imoveis/apartamento-2-dormitorios-nossa-senhora-das-gracas-canoas-1036/": {
+    "tipo": "imovel",
+    "codigo": "1036",
+    "titulo": "Apartamento 2 dormitórios e escritório à venda em Canoas | Imoplace",
+    "preco": "R$ 318.000",
+    "data": "2026-12-23",
+    "momento": "2026-12-23T12:31-03:00",
+    "video": "imovel-1036.mp4",
+    "musica": "losing-control-hartzmann-main-version-28400-02-21.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1503487421968350",
+        "data": "2026-12-23"
+      },
+      {
+        "rede": "instagram",
+        "id": "18119418311127014",
+        "data": "2026-12-23"
+      },
+      {
+        "rede": "youtube",
+        "id": "5CexDdRdBdY",
+        "data": "2026-12-23"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7722522702543669254",
+        "data": "2026-12-23"
+      }
+    ],
+    "narracao2": "Quando a oportunidade vai além do preço!"
+  },
   "https://imoplace.com.br/imoveis/apartamento-203m2-mobiliado-tres-figueiras-capitulo-1-1063/": {
     "tipo": "imovel",
     "codigo": "1063",
@@ -754,6 +787,39 @@
       }
     ],
     "narracao2": "Excelente potencial para aquisição de terreno e construção, pensou em casa sem dividir espaço com ninguém ?"
+  },
+  "https://imoplace.com.br/imoveis/terreno-a-venda-residencial-jardins-centro-nova-santa-rita-1078/": {
+    "tipo": "imovel",
+    "codigo": "1078",
+    "titulo": "Terreno de amplo no Residencial Jardins | Nova Santa Rita | Imoplace",
+    "preco": "R$ 170.000",
+    "data": "2026-12-23",
+    "momento": "2026-12-23T12:30-03:00",
+    "video": "imovel-1078.mp4",
+    "musica": "maw.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1491439263101275",
+        "data": "2026-12-23"
+      },
+      {
+        "rede": "instagram",
+        "id": "18088472390398408",
+        "data": "2026-12-23"
+      },
+      {
+        "rede": "youtube",
+        "id": "HQ9saoSfPdw",
+        "data": "2026-12-23"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7722523037844817921",
+        "data": "2026-12-23"
+      }
+    ],
+    "narracao2": "Para quem deseja casa com pátio sem precisar dividir espaço, a escolha é esta!"
   },
   "https://imoplace.com.br/imoveis/terreno-a-venda-residencial-jardins-centro-nova-santa-rita-c-1077/": {
     "tipo": "imovel",
