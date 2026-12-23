@@ -1734,6 +1734,40 @@
     "musica": "News.emblematic.mp3",
     "redes": []
   },
+  "https://imoplace.com.br/noticias/minha-casa-minha-vida-faixa-5-opiniao-custo-construcao-nf558a0fcad18/": {
+    "tipo": "noticia",
+    "codigo": "minha-casa-minha-vida-faixa-5-opiniao-custo-construcao-nf558a0fcad18",
+    "titulo": "Criação da Faixa 5 do Minha Casa, Minha Vida — uma opinião sincera!",
+    "data": "2026-12-23",
+    "momento": "2026-12-22T21:01-03:00",
+    "video": "noticia-minha-casa-minha-vida-faixa-5-opiniao-custo-construcao-nf558a0fcad18.mp4",
+    "musica": "music-40s-continua.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "2260556821554864",
+        "data": "2026-12-23"
+      },
+      {
+        "rede": "instagram",
+        "id": "18106819691386703",
+        "data": "2026-12-23"
+      },
+      {
+        "rede": "youtube",
+        "id": "29DyQ3NjKgg",
+        "data": "2026-12-23"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7541292286219976704",
+        "data": "2026-12-23"
+      }
+    ],
+    "falhas": [
+      "tiktok"
+    ]
+  },
   "https://imoplace.com.br/noticias/parcelamento-direto-imovel-sem-banco-como-avaliar-ncd2da26de870/": {
     "tipo": "noticia",
     "codigo": "parcelamento-direto-imovel-sem-banco-como-avaliar-ncd2da26de870",
