@@ -756,6 +756,39 @@
       }
     ]
   },
+  "https://imoplace.com.br/imoveis/terreno-1909-m2-sitio-proximo-a-cidade-1030/": {
+    "tipo": "imovel",
+    "codigo": "1030",
+    "titulo": "Terreno 1.909 m² à Venda | Ideal para Sítio Próximo Cidade | Imoplace",
+    "preco": "R$ 250.000",
+    "data": "2026-12-24",
+    "momento": "2026-12-24T13:15-03:00",
+    "video": "imovel-1030.mp4",
+    "musica": "litesaturation-groovy-rock-109948.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1472104174589340",
+        "data": "2026-12-24"
+      },
+      {
+        "rede": "instagram",
+        "id": "18112971467205762",
+        "data": "2026-12-24"
+      },
+      {
+        "rede": "youtube",
+        "id": "mU1rfJbAZIY",
+        "data": "2026-12-24"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7722905054479255604",
+        "data": "2026-12-24"
+      }
+    ],
+    "narracao2": "Excelente propriedade a venda, pode comprar ainda financiando o terreno e a casa juntos."
+  },
   "https://imoplace.com.br/imoveis/terreno-407-m2-centro-canoas-1067/": {
     "tipo": "imovel",
     "codigo": "1067",
