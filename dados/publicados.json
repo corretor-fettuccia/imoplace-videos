@@ -427,6 +427,39 @@
       }
     ]
   },
+  "https://imoplace.com.br/imoveis/mondrian-art-residences-bold-estancia-velha-canoas-1080/": {
+    "tipo": "imovel",
+    "codigo": "1080",
+    "titulo": "Mondrian Art Residences | 3 dormitórios em Canoas | Imoplace",
+    "preco": "R$ 1.180.781",
+    "data": "2026-12-24",
+    "momento": "2026-12-24T09:34-03:00",
+    "video": "imovel-1080.mp4",
+    "musica": "SoulCalm.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1817792745979342",
+        "data": "2026-12-24"
+      },
+      {
+        "rede": "instagram",
+        "id": "18121088174606209",
+        "data": "2026-12-24"
+      },
+      {
+        "rede": "youtube",
+        "id": "YUodekMqHbo",
+        "data": "2026-12-24"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7722848579463645191",
+        "data": "2026-12-24"
+      }
+    ],
+    "narracao2": "Entrada a partir de 19mil planos de pagamento flexíveis, agende sua visita!"
+  },
   "https://imoplace.com.br/imoveis/mrv-porto-chardonnay-estancia-velha-canoas-1070/": {
     "tipo": "imovel",
     "codigo": "1070",
@@ -821,6 +854,39 @@
     ],
     "narracao2": "Para quem deseja casa com pátio sem precisar dividir espaço, a escolha é esta!"
   },
+  "https://imoplace.com.br/imoveis/terreno-a-venda-residencial-jardins-centro-nova-santa-rita-1079/": {
+    "tipo": "imovel",
+    "codigo": "1079",
+    "titulo": "Terreno de amplo no Residencial Jardins | Nova Santa Rita | Imoplace",
+    "preco": "R$ 159.900",
+    "data": "2026-12-24",
+    "momento": "2026-12-24T09:34-03:00",
+    "video": "imovel-1079.mp4",
+    "musica": "maw.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1677008560883144",
+        "data": "2026-12-24"
+      },
+      {
+        "rede": "instagram",
+        "id": "18110292530382364",
+        "data": "2026-12-24"
+      },
+      {
+        "rede": "youtube",
+        "id": "C7z4fDfWZ1c",
+        "data": "2026-12-24"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7722848218162055175",
+        "data": "2026-12-24"
+      }
+    ],
+    "narracao2": "Se você está procurando casa, se o preço tem sido obstáculo, então conheça sobre terreno e construção.! financia o terreno e a casa juntos."
+  },
   "https://imoplace.com.br/imoveis/terreno-a-venda-residencial-jardins-centro-nova-santa-rita-c-1077/": {
     "tipo": "imovel",
     "codigo": "1077",
@@ -1010,6 +1076,42 @@
         "rede": "linkedin",
         "id": "urn:li:ugcPost:7539471528065794049",
         "data": "2026-12-17"
+      }
+    ]
+  },
+  "https://imoplace.com.br/noticias/apocalipse-bancario-sociedade-sem-bancos-investir-em-imoveis-n74d72b28f9cc/": {
+    "tipo": "noticia",
+    "codigo": "apocalipse-bancario-sociedade-sem-bancos-investir-em-imoveis-n74d72b28f9cc",
+    "titulo": "Apocalipse bancário: e se a gente pudesse viver sem bancos?",
+    "data": "2026-12-24",
+    "momento": "2026-12-24T09:33-03:00",
+    "video": "noticia-apocalipse-bancario-sociedade-sem-bancos-investir-em-imoveis-n74d72b28f9cc.mp4",
+    "musica": "LowEnergy.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1673890287535470",
+        "data": "2026-12-24"
+      },
+      {
+        "rede": "instagram",
+        "id": "18104126132082389",
+        "data": "2026-12-24"
+      },
+      {
+        "rede": "youtube",
+        "id": "HK78o667P9E",
+        "data": "2026-12-24"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7722848916949927954",
+        "data": "2026-12-24"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7541845120829067265",
+        "data": "2026-12-24"
       }
     ]
   },
@@ -1324,6 +1426,40 @@
         "id": "urn:li:ugcPost:7539647329692246017",
         "data": "2026-12-18"
       }
+    ]
+  },
+  "https://imoplace.com.br/noticias/construcao-nao-averbada-imovel-regularizacao-nc0afac127ab0/": {
+    "tipo": "noticia",
+    "codigo": "construcao-nao-averbada-imovel-regularizacao-nc0afac127ab0",
+    "titulo": "Comprei um imóvel e descobri que a construção não está averbada",
+    "data": "2026-12-24",
+    "momento": "2026-12-24T09:33-03:00",
+    "video": "noticia-construcao-nao-averbada-imovel-regularizacao-nc0afac127ab0.mp4",
+    "musica": "music-40s-continua.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1965388944842407",
+        "data": "2026-12-24"
+      },
+      {
+        "rede": "instagram",
+        "id": "18132483328847140",
+        "data": "2026-12-24"
+      },
+      {
+        "rede": "youtube",
+        "id": "T6-7uqn-DeE",
+        "data": "2026-12-24"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7541845378015313921",
+        "data": "2026-12-24"
+      }
+    ],
+    "falhas": [
+      "tiktok"
     ]
   },
   "https://imoplace.com.br/noticias/contrato-de-gaveta-riscos-imovel-n14f5a9bee995/": {
