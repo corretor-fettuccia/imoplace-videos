@@ -254,6 +254,39 @@
     ],
     "narracao2": "Cliente ganha bônus na documentação, no valor de dois mil reais!"
   },
+  "https://imoplace.com.br/imoveis/casa-tua-santos-ferreira-encorp-marechal-rondon-canoas-1081/": {
+    "tipo": "imovel",
+    "codigo": "1081",
+    "titulo": "Casa Tua Santos Ferreira | Casas em condomínio em Canoas | Imoplace",
+    "preco": "R$ 735.500",
+    "data": "2026-12-25",
+    "momento": "2026-12-25T13:23-03:00",
+    "video": "imovel-1081.mp4",
+    "musica": "losing-control-hartzmann-main-version-28400-02-21.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "4650537225161454",
+        "data": "2026-12-25"
+      },
+      {
+        "rede": "instagram",
+        "id": "18097116449702192",
+        "data": "2026-12-25"
+      },
+      {
+        "rede": "youtube",
+        "id": "ckARpdSoB-o",
+        "data": "2026-12-25"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7723277820390541333",
+        "data": "2026-12-25"
+      }
+    ],
+    "narracao2": "tipologias com 3 e 4 dormitórios, agora se pensou em financiar 90%?\ndesconto associativo de até 50mil!  Chame agora para saber mais!"
+  },
   "https://imoplace.com.br/imoveis/cobertura-2-dormitorios-terraco-menino-deus-1056/": {
     "tipo": "imovel",
     "codigo": "1056",
