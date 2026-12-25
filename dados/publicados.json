@@ -1744,6 +1744,42 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/imovel-rocha-solida-tempos-de-crise-n09631883644d/": {
+    "tipo": "noticia",
+    "codigo": "imovel-rocha-solida-tempos-de-crise-n09631883644d",
+    "titulo": "Imóvel é a rocha sólida em tempos de crise?",
+    "data": "2026-12-25",
+    "momento": "2026-12-25T18:29-03:00",
+    "video": "noticia-imovel-rocha-solida-tempos-de-crise-n09631883644d.mp4",
+    "musica": "music-40s-continua.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1484036156590853",
+        "data": "2026-12-25"
+      },
+      {
+        "rede": "instagram",
+        "id": "18060749420607402",
+        "data": "2026-12-25"
+      },
+      {
+        "rede": "youtube",
+        "id": "azm4oJUSmBo",
+        "data": "2026-12-25"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7723357193307179016",
+        "data": "2026-12-25"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7542341221193678848",
+        "data": "2026-12-25"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/isencao-itbi-canoas-n41d363232e45/": {
     "tipo": "noticia",
     "codigo": "isencao-itbi-canoas-n41d363232e45",
