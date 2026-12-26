@@ -113,7 +113,10 @@ def ler_imovel(url, imagens_sitemap=None):
                 dados[chave] = valor
 
     if "preco" not in dados:
-        m = re.search(r"R\$\s?[\d\.]+(?:,\d{2})?", " ".join(linhas))
+        # Só o valor do próprio anúncio (topo da página). Nunca procurar "R$" no resto da página: a tabela
+        # de imóveis relacionados e a descrição têm valores que não são deste imóvel.
+        destaque = sopa.select_one(".fi-valor .price")
+        m = re.search(r"R\$\s?[\d\.]+(?:,\d{2})?", destaque.get_text(" ") if destaque else "")
         if m:
             dados["preco"] = m.group(0)
 
