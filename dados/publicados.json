@@ -387,30 +387,30 @@
     "tipo": "imovel",
     "codigo": "1082",
     "titulo": "Hi Canoas | Pré-lançamento Open | 2 e 3 dormitórios | Imoplace",
-    "preco": "R$ 500.000",
+    "preco": "",
     "data": "2026-12-26",
-    "momento": "2026-12-26T12:10-03:00",
+    "momento": "2026-12-26T16:37-03:00",
     "video": "imovel-1082.mp4",
-    "musica": "SoulCalm.mp3",
+    "musica": "maw.mp3",
     "redes": [
       {
         "rede": "facebook",
-        "id": "1011467841665879",
+        "id": "3734165750065944",
         "data": "2026-12-26"
       },
       {
         "rede": "instagram",
-        "id": "17923413549547723",
+        "id": "17963997357336063",
         "data": "2026-12-26"
       },
       {
         "rede": "youtube",
-        "id": "tAy-iIAXt7Y",
+        "id": "arSEYR0WFbQ",
         "data": "2026-12-26"
       },
       {
         "rede": "tiktok",
-        "id": "v_inbox_file~v2.7723630505022752820",
+        "id": "v_inbox_file~v2.7723699605761787956",
         "data": "2026-12-26"
       }
     ],
