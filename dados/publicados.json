@@ -383,6 +383,39 @@
       }
     ]
   },
+  "https://imoplace.com.br/imoveis/hi-canoas-open-pre-lancamento-nossa-senhora-das-gracas-1082/": {
+    "tipo": "imovel",
+    "codigo": "1082",
+    "titulo": "Hi Canoas | Pré-lançamento Open | 2 e 3 dormitórios | Imoplace",
+    "preco": "R$ 500.000",
+    "data": "2026-12-26",
+    "momento": "2026-12-26T12:10-03:00",
+    "video": "imovel-1082.mp4",
+    "musica": "SoulCalm.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1011467841665879",
+        "data": "2026-12-26"
+      },
+      {
+        "rede": "instagram",
+        "id": "17923413549547723",
+        "data": "2026-12-26"
+      },
+      {
+        "rede": "youtube",
+        "id": "tAy-iIAXt7Y",
+        "data": "2026-12-26"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7723630505022752820",
+        "data": "2026-12-26"
+      }
+    ],
+    "narracao2": "Quer ser o primeiro a saber os detalhes? Chame agora!"
+  },
   "https://imoplace.com.br/imoveis/mahara-apartamento-de-2-dormitorios-com-sacada-e-vaga-cobert-1068/": {
     "tipo": "imovel",
     "codigo": "1068",
@@ -1271,6 +1304,42 @@
         "rede": "linkedin",
         "id": "urn:li:ugcPost:7541182113534881793",
         "data": "2026-12-22"
+      }
+    ]
+  },
+  "https://imoplace.com.br/noticias/banco-aprovou-financiamento-seguranca-juridica-n6fc9d62ff033/": {
+    "tipo": "noticia",
+    "codigo": "banco-aprovou-financiamento-seguranca-juridica-n6fc9d62ff033",
+    "titulo": "O banco aprovou o financiamento. Isso garante a segurança jurídica da compra?",
+    "data": "2026-12-26",
+    "momento": "2026-12-26T12:10-03:00",
+    "video": "noticia-banco-aprovou-financiamento-seguranca-juridica-n6fc9d62ff033.mp4",
+    "musica": "News.emblematic.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1197830879770417",
+        "data": "2026-12-26"
+      },
+      {
+        "rede": "instagram",
+        "id": "18137371078747914",
+        "data": "2026-12-26"
+      },
+      {
+        "rede": "youtube",
+        "id": "1eXkzrqIlUw",
+        "data": "2026-12-26"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7723630835701712916",
+        "data": "2026-12-26"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7542608598749708288",
+        "data": "2026-12-26"
       }
     ]
   },
