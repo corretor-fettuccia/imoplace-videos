@@ -712,6 +712,39 @@
       }
     ]
   },
+  "https://imoplace.com.br/imoveis/quartiere-giardino-condominio-fechado-lotes-igara-canoas-1083/": {
+    "tipo": "imovel",
+    "codigo": "1083",
+    "titulo": "Quartiere Canoas | Condomínio fechado de lotes no Igara | Imoplace",
+    "preco": "R$ 325.446",
+    "data": "2026-12-27",
+    "momento": "2026-12-27T13:55-03:00",
+    "video": "imovel-1083.mp4",
+    "musica": "SoulCalm.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1193039986550157",
+        "data": "2026-12-27"
+      },
+      {
+        "rede": "instagram",
+        "id": "18117906869247584",
+        "data": "2026-12-27"
+      },
+      {
+        "rede": "youtube",
+        "id": "dlgQn1nOyc4",
+        "data": "2026-12-27"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7724028395956340788",
+        "data": "2026-12-27"
+      }
+    ],
+    "narracao2": "Você pode financiar e construir uma casa pensada para o seu estilo de vida, suas necessidades e seus sonhos, contate para saber mais!"
+  },
   "https://imoplace.com.br/imoveis/reservas-do-lago-sobrado-4-suites-vaga-carro-eletrico-nsr-1011": {
     "codigo": "1011",
     "titulo": "Reservas do Lago | Sobrado com 4 Suítes em Nova Santa Rita | ImoPlace",
@@ -1913,6 +1946,42 @@
         "rede": "linkedin",
         "id": "urn:li:ugcPost:7539648212773654530",
         "data": "2026-12-18"
+      }
+    ]
+  },
+  "https://imoplace.com.br/noticias/juro-de-obra-no-financiamento-de-terreno-e-construcao-ne8843e733dd9/": {
+    "tipo": "noticia",
+    "codigo": "juro-de-obra-no-financiamento-de-terreno-e-construcao-ne8843e733dd9",
+    "titulo": "Juro de obra no financiamento de terreno e construção",
+    "data": "2026-12-27",
+    "momento": "2026-12-27T13:54-03:00",
+    "video": "noticia-juro-de-obra-no-financiamento-de-terreno-e-construcao-ne8843e733dd9.mp4",
+    "musica": "music-40s-continua.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1814949853968532",
+        "data": "2026-12-27"
+      },
+      {
+        "rede": "instagram",
+        "id": "18185945608452927",
+        "data": "2026-12-27"
+      },
+      {
+        "rede": "youtube",
+        "id": "rOQnONId1mg",
+        "data": "2026-12-27"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7724028656234039297",
+        "data": "2026-12-27"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7542997311812050945",
+        "data": "2026-12-27"
       }
     ]
   },
