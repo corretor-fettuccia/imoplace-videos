@@ -2141,6 +2141,42 @@
       "tiktok"
     ]
   },
+  "https://imoplace.com.br/noticias/o-que-e-juro-de-obra-em-um-financiamento-nd2349d0bd9c7/": {
+    "tipo": "noticia",
+    "codigo": "o-que-e-juro-de-obra-em-um-financiamento-nd2349d0bd9c7",
+    "titulo": "O que é juro de obra em um financiamento?",
+    "data": "2026-12-27",
+    "momento": "2026-12-26T23:48-03:00",
+    "video": "noticia-o-que-e-juro-de-obra-em-um-financiamento-nd2349d0bd9c7.mp4",
+    "musica": "News.emblematic.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1978512223117950",
+        "data": "2026-12-27"
+      },
+      {
+        "rede": "instagram",
+        "id": "18194552884410782",
+        "data": "2026-12-27"
+      },
+      {
+        "rede": "youtube",
+        "id": "HNJHpq6yArk",
+        "data": "2026-12-27"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7723810090788128789",
+        "data": "2026-12-27"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7542783969117777920",
+        "data": "2026-12-27"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/parcelamento-direto-imovel-sem-banco-como-avaliar-ncd2da26de870/": {
     "tipo": "noticia",
     "codigo": "parcelamento-direto-imovel-sem-banco-como-avaliar-ncd2da26de870",
