@@ -449,6 +449,37 @@
     ],
     "narracao2": "Quer ser o primeiro a saber os detalhes? Chame agora!"
   },
+  "https://imoplace.com.br/imoveis/loteamento-do-parque-terrenos-centro-nova-santa-rita-1088/": {
+    "tipo": "imovel",
+    "codigo": "1088",
+    "titulo": "Loteamento do Parque | Terrenos em Nova Santa Rita, RS | Imoplace",
+    "preco": "R$ 321.000",
+    "data": "2026-12-28",
+    "momento": "2026-12-28T19:20-03:00",
+    "video": "imovel-1088.mp4",
+    "musica": "maw.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "2212749302670390",
+        "data": "2026-12-28"
+      },
+      {
+        "rede": "instagram",
+        "id": "17961063612343535",
+        "data": "2026-12-28"
+      },
+      {
+        "rede": "youtube",
+        "id": "aoNZBWOTYjE",
+        "data": "2026-12-28"
+      }
+    ],
+    "narracao2": "Agenda visita para conferir essa vista! Lote alto e aceita financiamento do terreno e da obra juntos, chame agora para saber mais.",
+    "falhas": [
+      "tiktok"
+    ]
+  },
   "https://imoplace.com.br/imoveis/mahara-apartamento-de-2-dormitorios-com-sacada-e-vaga-cobert-1068/": {
     "tipo": "imovel",
     "codigo": "1068",
@@ -720,30 +751,29 @@
     "titulo": "NAU Marina & Moradas | Terrenos em Osório, RS | Imoplace",
     "preco": "R$ 236.000",
     "data": "2026-12-28",
-    "momento": "2026-12-28T16:11-03:00",
+    "momento": "2026-12-28T19:21-03:00",
     "video": "imovel-1027.mp4",
-    "musica": "losing-control-hartzmann-main-version-28400-02-21.mp3",
+    "musica": "litesaturation-groovy-rock-109948.mp3",
     "redes": [
       {
         "rede": "facebook",
-        "id": "1261499462867985",
+        "id": "1810623246705629",
         "data": "2026-12-28"
       },
       {
         "rede": "instagram",
-        "id": "18107023190552673",
+        "id": "17922672798491011",
         "data": "2026-12-28"
       },
       {
         "rede": "youtube",
-        "id": "352G888aLd0",
-        "data": "2026-12-28"
-      },
-      {
-        "rede": "tiktok",
-        "id": "v_inbox_file~v2.7724434665486305286",
+        "id": "ZRNa4_tZd-A",
         "data": "2026-12-28"
       }
+    ],
+    "narracao2": "Já pensou em estacionar sua lancha no quintal de casa e navegar sem muito estresse para colocar na água? Essa é a proposta, venha conhecer, agende sua visita.",
+    "falhas": [
+      "tiktok"
     ]
   },
   "https://imoplace.com.br/imoveis/paradis-canoas-1044/": {
