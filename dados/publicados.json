@@ -717,32 +717,32 @@
   "https://imoplace.com.br/imoveis/novo-imovel-1027/": {
     "tipo": "imovel",
     "codigo": "1027",
-    "titulo": "NAU Marina & Moradas | Terrenos em Osório, RS | ImoPlace",
-    "preco": "R$ 300.000",
-    "data": "2026-12-12",
-    "momento": "2026-12-12T08:46-03:00",
+    "titulo": "NAU Marina & Moradas | Terrenos em Osório, RS | Imoplace",
+    "preco": "R$ 236.000",
+    "data": "2026-12-28",
+    "momento": "2026-12-28T16:11-03:00",
     "video": "imovel-1027.mp4",
-    "musica": "maw.mp3",
+    "musica": "losing-control-hartzmann-main-version-28400-02-21.mp3",
     "redes": [
       {
         "rede": "facebook",
-        "id": "2231877621012387",
-        "data": "2026-12-12"
+        "id": "1261499462867985",
+        "data": "2026-12-28"
       },
       {
         "rede": "instagram",
-        "id": "17895733665455505",
-        "data": "2026-12-12"
+        "id": "18107023190552673",
+        "data": "2026-12-28"
       },
       {
         "rede": "youtube",
-        "id": "FFuzf60HyP8",
-        "data": "2026-12-12"
+        "id": "352G888aLd0",
+        "data": "2026-12-28"
       },
       {
         "rede": "tiktok",
-        "id": "v_inbox_file~v2.7718382328388814866",
-        "data": "2026-12-12"
+        "id": "v_inbox_file~v2.7724434665486305286",
+        "data": "2026-12-28"
       }
     ]
   },
