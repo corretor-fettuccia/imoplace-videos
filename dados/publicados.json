@@ -319,6 +319,39 @@
       }
     ]
   },
+  "https://imoplace.com.br/imoveis/essence-abaco-condominio-clube-lotes-sao-jose-canoas-1084/": {
+    "tipo": "imovel",
+    "codigo": "1084",
+    "titulo": "Essence Condomínio Clube | Lotes em Canoas - Imoplace | Imoplace",
+    "preco": "R$ 277.470",
+    "data": "2026-12-28",
+    "momento": "2026-12-28T10:32-03:00",
+    "video": "imovel-1084.mp4",
+    "musica": "litesaturation-groovy-rock-109948.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "2231546337433167",
+        "data": "2026-12-28"
+      },
+      {
+        "rede": "instagram",
+        "id": "18420864121090047",
+        "data": "2026-12-28"
+      },
+      {
+        "rede": "youtube",
+        "id": "fCMIyA0UD9w",
+        "data": "2026-12-28"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7724347584338675764",
+        "data": "2026-12-28"
+      }
+    ],
+    "narracao2": "Casa em condomínio onde você pode financiar o imóvel na planta com projeto personalizado, chame para saber mais."
+  },
   "https://imoplace.com.br/imoveis/floresta-dos-platanos-1041/": {
     "tipo": "imovel",
     "codigo": "1041",
@@ -585,6 +618,39 @@
     "falhas": [
       "tiktok"
     ]
+  },
+  "https://imoplace.com.br/imoveis/nomad-studios-e-apartamentos-no-marechal-rondon-canoas-copia-1086/": {
+    "tipo": "imovel",
+    "codigo": "1086",
+    "titulo": "Nomad Canoas | Studios e apartamentos - Imoplace | 115,94 m² de área total · Ref. 1086 | Imoplace",
+    "preco": "R$ 525.000",
+    "data": "2026-12-28",
+    "momento": "2026-12-28T10:31-03:00",
+    "video": "imovel-1086.mp4",
+    "musica": "maw.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "5076099062617235",
+        "data": "2026-12-28"
+      },
+      {
+        "rede": "instagram",
+        "id": "17899564752621704",
+        "data": "2026-12-28"
+      },
+      {
+        "rede": "youtube",
+        "id": "k9OvDOzXJ1s",
+        "data": "2026-12-28"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7724347992500717569",
+        "data": "2026-12-28"
+      }
+    ],
+    "narracao2": "Entrada até 5 vezes, com opções de vaga coberta, contate agora e saiba mais."
   },
   "https://imoplace.com.br/imoveis/novo-imovel-1007/": {
     "tipo": "imovel",
@@ -2370,6 +2436,42 @@
         "rede": "instagram",
         "id": "18278541490306896",
         "data": "2026-12-08"
+      }
+    ]
+  },
+  "https://imoplace.com.br/noticias/posso-perder-imovel-quitado-penhora-nddd465789c59/": {
+    "tipo": "noticia",
+    "codigo": "posso-perder-imovel-quitado-penhora-nddd465789c59",
+    "titulo": "Posso perder um imóvel que já está totalmente quitado?",
+    "data": "2026-12-28",
+    "momento": "2026-12-28T10:30-03:00",
+    "video": "noticia-posso-perder-imovel-quitado-penhora-nddd465789c59.mp4",
+    "musica": "News.emblematic.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1174619548903528",
+        "data": "2026-12-28"
+      },
+      {
+        "rede": "instagram",
+        "id": "18157714798552870",
+        "data": "2026-12-28"
+      },
+      {
+        "rede": "youtube",
+        "id": "mfcpX8FdkZY",
+        "data": "2026-12-28"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7724348315105642548",
+        "data": "2026-12-28"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7543309225498808320",
+        "data": "2026-12-28"
       }
     ]
   },
