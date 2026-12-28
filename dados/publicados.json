@@ -1840,6 +1840,42 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/imoveis-retomados-em-2027-como-evitar-um-pepino-nf614a9ac4aa9/": {
+    "tipo": "noticia",
+    "codigo": "imoveis-retomados-em-2027-como-evitar-um-pepino-nf614a9ac4aa9",
+    "titulo": "Imóveis retomados em 2027: como identificar oportunidades sem arrematar um pepino",
+    "data": "2026-12-28",
+    "momento": "2026-12-28T14:43-03:00",
+    "video": "noticia-imoveis-retomados-em-2027-como-evitar-um-pepino-nf614a9ac4aa9.mp4",
+    "musica": "News.emblematic.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1616756676827284",
+        "data": "2026-12-28"
+      },
+      {
+        "rede": "instagram",
+        "id": "18146489590716473",
+        "data": "2026-12-28"
+      },
+      {
+        "rede": "youtube",
+        "id": "b_nhq9Ll6j0",
+        "data": "2026-12-28"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7724411917750355976",
+        "data": "2026-12-28"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7543371478080188416",
+        "data": "2026-12-28"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/imoveis-rurais-alteracao-legislacao-parcelamento-pl-6088-202-na5771580c062/": {
     "tipo": "noticia",
     "codigo": "imoveis-rurais-alteracao-legislacao-parcelamento-pl-6088-202-na5771580c062",
