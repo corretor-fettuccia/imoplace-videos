@@ -590,6 +590,39 @@
       }
     ]
   },
+  "https://imoplace.com.br/imoveis/moinhos-park-moinhos-de-vento-porto-alegre-1207-1116/": {
+    "tipo": "imovel",
+    "codigo": "1116",
+    "titulo": "Moinhos Park | 32,1 m² em Moinhos de Vento, Porto Alegre | Imoplace",
+    "preco": "R$ 738.500",
+    "data": "2026-12-29",
+    "momento": "2026-12-29T20:11-03:00",
+    "video": "imovel-1116.mp4",
+    "musica": "Horizons.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "29112015015142763",
+        "data": "2026-12-29"
+      },
+      {
+        "rede": "instagram",
+        "id": "18125765627098579",
+        "data": "2026-12-29"
+      },
+      {
+        "rede": "youtube",
+        "id": "8tRFHEbdIrA",
+        "data": "2026-12-29"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7724867605349222401",
+        "data": "2026-12-29"
+      }
+    ],
+    "narracao2": "últimas unidades! Studio novo com vista privilegiada para o Parcão, pronto e com vaga de garagem no Moinhos de Vento. Morar ou investir: qual seria a sua jogada?"
+  },
   "https://imoplace.com.br/imoveis/mondrian-art-residences-bold-estancia-velha-canoas-1080/": {
     "tipo": "imovel",
     "codigo": "1080",
