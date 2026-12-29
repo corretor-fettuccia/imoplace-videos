@@ -650,6 +650,39 @@
       "tiktok"
     ]
   },
+  "https://imoplace.com.br/imoveis/nomad-caza-studios-apartamentos-marechal-rondon-canoas-1085/": {
+    "tipo": "imovel",
+    "codigo": "1085",
+    "titulo": "Nomad Canoas | Studios e apartamentos - Imoplace | 25,2 m² de área útil · Ref. 1085 | Imoplace",
+    "preco": "R$ 315.362",
+    "data": "2026-12-29",
+    "momento": "2026-12-29T09:10-03:00",
+    "video": "imovel-1085.mp4",
+    "musica": "InThisMoment.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1859753798273191",
+        "data": "2026-12-29"
+      },
+      {
+        "rede": "instagram",
+        "id": "18157775746525276",
+        "data": "2026-12-29"
+      },
+      {
+        "rede": "youtube",
+        "id": "e1V8Hjj2Mrc",
+        "data": "2026-12-29"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7724697500515108870",
+        "data": "2026-12-29"
+      }
+    ],
+    "narracao2": "Já imaginou morar em um endereço estratégico de Canoas, com rooftop, coworking e facilidades no próprio condomínio? Ou investir em um imóvel pensado para locação? Chame agora o Imoplace e conheça o Nomad!"
+  },
   "https://imoplace.com.br/imoveis/nomad-studios-e-apartamentos-no-marechal-rondon-canoas-copia-1086/": {
     "tipo": "imovel",
     "codigo": "1086",
