@@ -254,6 +254,39 @@
     ],
     "narracao2": "Pensou nesta oportunidade, casa com quintal amplo, chame agora e agende visita."
   },
+  "https://imoplace.com.br/imoveis/casa-cabral-rio-branco-porto-alegre-402-1113/": {
+    "tipo": "imovel",
+    "codigo": "1113",
+    "titulo": "Casa Cabral | 200,5 m² em Rio Branco, Porto Alegre | Imoplace",
+    "preco": "R$ 3.909.360",
+    "data": "2026-12-30",
+    "momento": "2026-12-30T13:31-03:00",
+    "video": "imovel-1113.mp4",
+    "musica": "InThisMoment.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1579862180857398",
+        "data": "2026-12-30"
+      },
+      {
+        "rede": "instagram",
+        "id": "18432215521154973",
+        "data": "2026-12-30"
+      },
+      {
+        "rede": "youtube",
+        "id": "PaguyBmvEoo",
+        "data": "2026-12-30"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7725135639326427188",
+        "data": "2026-12-30"
+      }
+    ],
+    "narracao2": "E se o seu maior trânsito do dia fosse o elevador? São duzentos metros no Rio Branco em Porto Alegre, três suítes, três vagas e coworking no prédio."
+  },
   "https://imoplace.com.br/imoveis/casa-terrea-2-dormitorios-niteroi-canoas-1037/": {
     "tipo": "imovel",
     "codigo": "1037",
@@ -2253,6 +2286,40 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/la-salle-fazenda-escola-veterinaria-nova-santa-rita-nabadf4f92366/": {
+    "tipo": "noticia",
+    "codigo": "la-salle-fazenda-escola-veterinaria-nova-santa-rita-nabadf4f92366",
+    "titulo": "La Salle investe em Nova Santa Rita e inicia estudos para campus de Veterinária",
+    "data": "2026-12-30",
+    "momento": "2026-12-30T13:30-03:00",
+    "video": "noticia-la-salle-fazenda-escola-veterinaria-nova-santa-rita-nabadf4f92366.mp4",
+    "musica": "music-40s-continua.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "4550503978596818",
+        "data": "2026-12-30"
+      },
+      {
+        "rede": "instagram",
+        "id": "18128695894985380",
+        "data": "2026-12-30"
+      },
+      {
+        "rede": "youtube",
+        "id": "Fr4gMgEXV9Q",
+        "data": "2026-12-30"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7544078384230834177",
+        "data": "2026-12-30"
+      }
+    ],
+    "falhas": [
+      "tiktok"
+    ]
+  },
   "https://imoplace.com.br/noticias/lci-tesouro-direto-iof-credito-imobiliario-n8520eb53b555/": {
     "tipo": "noticia",
     "codigo": "lci-tesouro-direto-iof-credito-imobiliario-n8520eb53b555",
@@ -2512,6 +2579,40 @@
         "id": "urn:li:ugcPost:7542783969117777920",
         "data": "2026-12-27"
       }
+    ]
+  },
+  "https://imoplace.com.br/noticias/paguei-sinal-vendedor-desistiu-direitos-n96a1d4112b33/": {
+    "tipo": "noticia",
+    "codigo": "paguei-sinal-vendedor-desistiu-direitos-n96a1d4112b33",
+    "titulo": "Paguei o sinal e o vendedor desistiu. Quais são meus direitos?",
+    "data": "2026-12-30",
+    "momento": "2026-12-30T13:29-03:00",
+    "video": "noticia-paguei-sinal-vendedor-desistiu-direitos-n96a1d4112b33.mp4",
+    "musica": "News.emblematic.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "2157851188270291",
+        "data": "2026-12-30"
+      },
+      {
+        "rede": "instagram",
+        "id": "17978226939197385",
+        "data": "2026-12-30"
+      },
+      {
+        "rede": "youtube",
+        "id": "FnQXkFOwCS0",
+        "data": "2026-12-30"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7544078819733835776",
+        "data": "2026-12-30"
+      }
+    ],
+    "falhas": [
+      "tiktok"
     ]
   },
   "https://imoplace.com.br/noticias/parcelamento-direto-imovel-sem-banco-como-avaliar-ncd2da26de870/": {
