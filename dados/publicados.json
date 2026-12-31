@@ -2319,6 +2319,42 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/juros-eua-financiamento-imobiliario-brasil-nc37b4e4363d2/": {
+    "tipo": "noticia",
+    "codigo": "juros-eua-financiamento-imobiliario-brasil-nc37b4e4363d2",
+    "titulo": "Juros nos EUA podem encarecer o financiamento imobiliário no Brasil?",
+    "data": "2026-12-31",
+    "momento": "2026-12-31T16:55-03:00",
+    "video": "noticia-juros-eua-financiamento-imobiliario-brasil-nc37b4e4363d2.mp4",
+    "musica": "music-40s-continua.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "2389560885127275",
+        "data": "2026-12-31"
+      },
+      {
+        "rede": "instagram",
+        "id": "18122567246126717",
+        "data": "2026-12-31"
+      },
+      {
+        "rede": "youtube",
+        "id": "FivOKamzvcI",
+        "data": "2026-12-31"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7725559218367809537",
+        "data": "2026-12-31"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7544492056719593472",
+        "data": "2026-12-31"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/la-salle-fazenda-escola-veterinaria-nova-santa-rita-nabadf4f92366/": {
     "tipo": "noticia",
     "codigo": "la-salle-fazenda-escola-veterinaria-nova-santa-rita-nabadf4f92366",
