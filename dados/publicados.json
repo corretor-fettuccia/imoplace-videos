@@ -287,6 +287,39 @@
     ],
     "narracao2": "E se o seu maior trânsito do dia fosse o elevador? São duzentos metros no Rio Branco em Porto Alegre, três suítes, três vagas e coworking no prédio."
   },
+  "https://imoplace.com.br/imoveis/casa-cromo-residencial-jardins-nova-santa-rita-1092/": {
+    "tipo": "imovel",
+    "codigo": "1092",
+    "titulo": "Casa Cromo com suíte Residencial Jardins | Nova Santa Rita | Imoplace",
+    "preco": "R$ 398.900",
+    "data": "2026-12-31",
+    "momento": "2026-12-31T15:31-03:00",
+    "video": "imovel-1092.mp4",
+    "musica": "SoulCalm.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1676504907490010",
+        "data": "2026-12-31"
+      },
+      {
+        "rede": "instagram",
+        "id": "18124781834116026",
+        "data": "2026-12-31"
+      },
+      {
+        "rede": "youtube",
+        "id": "iv7I1v9_QlA",
+        "data": "2026-12-31"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7725537905892034578",
+        "data": "2026-12-31"
+      }
+    ],
+    "narracao2": "Aproveite agora esta oportunidade e agende agora sua visita."
+  },
   "https://imoplace.com.br/imoveis/casa-terrea-2-dormitorios-niteroi-canoas-1037/": {
     "tipo": "imovel",
     "codigo": "1037",
