@@ -2652,6 +2652,40 @@
     "musica": "News.emblematic.mp3",
     "redes": []
   },
+  "https://imoplace.com.br/noticias/minha-casa-minha-vida-2027-prova-de-fogo-fgts-n19ce9998f9c9/": {
+    "tipo": "noticia",
+    "codigo": "minha-casa-minha-vida-2027-prova-de-fogo-fgts-n19ce9998f9c9",
+    "titulo": "2027: a prova de fogo do Minha Casa, Minha Vida",
+    "data": "2027-01-01",
+    "momento": "2027-01-01T13:07-03:00",
+    "video": "noticia-minha-casa-minha-vida-2027-prova-de-fogo-fgts-n19ce9998f9c9.mp4",
+    "musica": "music-40s-continua.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "1021301443960950",
+        "data": "2027-01-01"
+      },
+      {
+        "rede": "instagram",
+        "id": "17950523109383037",
+        "data": "2027-01-01"
+      },
+      {
+        "rede": "youtube",
+        "id": "qXF2G2NbYHw",
+        "data": "2027-01-01"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7544796971048275968",
+        "data": "2027-01-01"
+      }
+    ],
+    "falhas": [
+      "tiktok"
+    ]
+  },
   "https://imoplace.com.br/noticias/minha-casa-minha-vida-faixa-5-opiniao-custo-construcao-nf558a0fcad18/": {
     "tipo": "noticia",
     "codigo": "minha-casa-minha-vida-faixa-5-opiniao-custo-construcao-nf558a0fcad18",
