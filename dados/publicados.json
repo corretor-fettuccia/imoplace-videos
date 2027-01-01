@@ -1680,6 +1680,42 @@
       }
     ]
   },
+  "https://imoplace.com.br/noticias/como-lavrar-contrato-compra-venda-imovel-organizado-n9dde5c2fd9b5/": {
+    "tipo": "noticia",
+    "codigo": "como-lavrar-contrato-compra-venda-imovel-organizado-n9dde5c2fd9b5",
+    "titulo": "Como lavrar um contrato de forma organizada",
+    "data": "2027-01-01",
+    "momento": "2027-01-01T04:30-03:00",
+    "video": "noticia-como-lavrar-contrato-compra-venda-imovel-organizado-n9dde5c2fd9b5.mp4",
+    "musica": "LowEnergy.mp3",
+    "redes": [
+      {
+        "rede": "facebook",
+        "id": "2470656916801906",
+        "data": "2027-01-01"
+      },
+      {
+        "rede": "instagram",
+        "id": "18146835247726608",
+        "data": "2027-01-01"
+      },
+      {
+        "rede": "youtube",
+        "id": "EuDRZNZu_-k",
+        "data": "2027-01-01"
+      },
+      {
+        "rede": "tiktok",
+        "id": "v_inbox_file~v2.7725738539068950546",
+        "data": "2027-01-01"
+      },
+      {
+        "rede": "linkedin",
+        "id": "urn:li:ugcPost:7544666790031708160",
+        "data": "2027-01-01"
+      }
+    ]
+  },
   "https://imoplace.com.br/noticias/composicao-de-renda-financiamento-imobiliario-n43d0d72e057f/": {
     "tipo": "noticia",
     "codigo": "composicao-de-renda-financiamento-imobiliario-n43d0d72e057f",
